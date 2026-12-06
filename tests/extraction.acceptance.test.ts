@@ -117,11 +117,56 @@ test("[fix B] jest path header: the failure block after a bare test-file path is
     diagnostics.filter((d) => d.code === "jest-path-as-file-header").map((d) => d.line),
     [34],
   );
-  // Known, not fixed here: the block runs to the next marker, so it takes in the
-  // reporter's progress lines (excerpt lines 77-78). Its text then differs from the
-  // summary copy at line 83, which is therefore kept as a separate observation.
-  assert.equal(block?.extraction?.span.endLine, 78);
-  assert.equal(failures.filter((f) => f.extraction?.method === "jest-summary-entry").length, 1);
+});
+
+test("[fix C] jest progress lines: the block ends before the dot reporter's lines, and the summary copy merges", () => {
+  const { failures, diagnostics } = extractFailures(excerpt("jest-annotation-nested-run-and-path-header.log"));
+  // The failure body ends at excerpt line 75; 77-78 are progress lines, 79-80 blank,
+  // and 81 is "Summary of all failing tests".
+  const block = failures.find((f) => f.extraction?.method === "jest-fail-block");
+  assert.deepEqual(block?.extraction?.span, { startLine: 36, endLine: 75 });
+  assert.deepEqual(
+    diagnostics.filter((d) => d.code === "jest-progress-line-ends-block").map((d) => [d.line, d.endLine]),
+    [[77, 80]],
+  );
+  // With the progress lines gone, the block's text equals the summary copy at line 83.
+  assert.equal(failures.filter((f) => f.extraction?.method === "jest-summary-entry").length, 0);
+  assert.deepEqual(
+    diagnostics.filter((d) => d.code === "duplicate-failure-block").map((d) => d.line),
+    [83],
+  );
+  assert.ok(!diagnostics.some((d) => d.code === "jest-bullet-after-progress"));
+});
+
+test("[fix C] public output: diagnostics carry endLine only on the progress-line code, and never text", () => {
+  const out = JSON.parse(
+    spawnSync(
+      process.execPath,
+      [
+        "--import",
+        "tsx",
+        "src/cli.ts",
+        "analyze",
+        `${EXCERPTS}/jest-annotation-nested-run-and-path-header.log`,
+        "--json",
+      ],
+      { encoding: "utf8", env: { ...process.env, FLAKY_FINDER_API_KEY: "", FLAKY_FINDER_RULES_FILE: "" } },
+    ).stdout,
+  ) as { diagnostics: Record<string, unknown>[] };
+  const progress = out.diagnostics.filter((d) => d.code === "jest-progress-line-ends-block");
+  assert.deepEqual(progress, [
+    {
+      code: "jest-progress-line-ends-block",
+      message:
+        "A dot-reporter progress line ends the Jest failure block; the lines from line to endLine belong to no failure.",
+      line: 77,
+      endLine: 80,
+    },
+  ]);
+  for (const d of out.diagnostics) {
+    assert.ok(!("text" in d), `${String(d.code)}: no text`);
+    if (d.code !== "jest-progress-line-ends-block") assert.ok(!("endLine" in d), `${String(d.code)}: no endLine`);
+  }
 });
 
 // The spinner test below sits in step 4: the Jest extractor ignores spinner bullets

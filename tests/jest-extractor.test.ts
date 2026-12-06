@@ -412,3 +412,242 @@ for (const file of JEST_LOGS) {
     }
   });
 }
+
+// ---- fix C: a dot-reporter progress line ends a Jest block ----
+
+const FAIL_A = ["FAIL src/a.test.js", "  ● test A", "    Assertion failed", ""];
+const jestRun = (text: string) => {
+  const { failures, diagnostics } = extractFailures(text);
+  const jest = failures.filter((f) => f.framework === "jest");
+  return {
+    names: jest.map((f) => f.testName),
+    spans: jest.map((f) => [f.extraction?.span.startLine, f.extraction?.span.endLine]),
+    progress: diagnostics.filter((d) => d.code === "jest-progress-line-ends-block").map((d) => [d.line, d.endLine]),
+    after: diagnostics.filter((d) => d.code === "jest-bullet-after-progress").map((d) => d.line),
+    diagnostics,
+    failures: jest,
+  };
+};
+
+test("progress: a [SKIP] dot line ends the block; later dot lines and blanks are in one inclusive range", () => {
+  const r = jestRun(log(...FAIL_A, "....[SKIP] Does not work on Jasmine", "......", "", SUITES));
+  assert.deepEqual(r.spans, [[2, 3]]);
+  assert.deepEqual(r.progress, [[5, 7]], "one diagnostic, lines 5-7, blank line 7 included");
+});
+
+test("progress: dots with other output glued on, and dots alone, end the block", () => {
+  const glued = jestRun(
+    log(...FAIL_A, "..Mercurial (hg) is not installed - skipping some tests", "Sapling (sl) is not installed", SUITES),
+  );
+  assert.deepEqual(glued.spans, [[2, 3]]);
+  assert.deepEqual(glued.progress, [[5, 6]]);
+  assert.deepEqual(jestRun(log(...FAIL_A, "...............", SUITES)).spans, [[2, 3]]);
+});
+
+test("progress: lines that are not progress lines stay in the block", () => {
+  const cases: [string, string][] = [
+    ["    ..indented", "indented"],
+    [".example.com was not reachable", "a single dot"],
+    ["../src/x.js:3", "two dots then /"],
+    [".../v11/8ee | Progress: resolved 1", "the maximal run (3 dots) is followed by /"],
+  ];
+  for (const [line, why] of cases) {
+    const r = jestRun(log(...FAIL_A, line, "    at test.js:42", SUITES));
+    assert.deepEqual(r.spans, [[2, 6]], why);
+    assert.deepEqual(r.progress, [], why);
+  }
+});
+
+test("progress: no blank line before it, or no body yet, and the dot line stays in the block", () => {
+  const noBlank = jestRun(log("FAIL src/a.test.js", "  ● test A", "    Assertion failed", "..more", SUITES));
+  assert.deepEqual(noBlank.spans, [[2, 4]]);
+  assert.deepEqual(noBlank.progress, []);
+  const noBody = jestRun(log("FAIL src/a.test.js", "  ● test A", "", "....", SUITES));
+  assert.deepEqual(noBody.spans, [[2, 4]]);
+  assert.deepEqual(noBody.progress, []);
+});
+
+test("progress: a dot line inside a ##[ annotation is annotation text, never a progress line", () => {
+  const r = jestRun(
+    log(
+      TS + "FAIL src/a.test.js",
+      TS + "  ● test A",
+      TS + "    Assertion failed",
+      TS + "##[error]quoted output",
+      "",
+      "....[SKIP] quoted",
+      TS + SUITES,
+    ),
+  );
+  assert.deepEqual(r.spans, [[2, 3]], "the ##[ line ends the block, as before");
+  assert.deepEqual(r.progress, []);
+});
+
+test("progress: timestamps and colour codes before the dots are cleaned first", () => {
+  const r = jestRun(
+    log(
+      TS + "FAIL src/a.test.js",
+      TS + "  ● test A",
+      TS + "    Assertion failed",
+      TS,
+      TS + "\x1b[2m....[SKIP] Does not work on Jasmine\x1b[22m",
+      TS + SUITES,
+    ),
+  );
+  assert.deepEqual(r.spans, [[2, 3]]);
+  assert.deepEqual(r.progress, [[5, 5]]);
+});
+
+test("progress: a bullet before the next marker is reported and not extracted (review example)", () => {
+  const r = jestRun(
+    log(
+      ...FAIL_A,
+      "....[SKIP] Reporter output",
+      "some unrelated output",
+      "  ● another test title",
+      "    Another failure",
+      "  ● Console",
+      SUITES,
+    ),
+  );
+  assert.deepEqual(r.names, ["test A"]);
+  assert.deepEqual(r.after, [7, 9], "every bullet, Console included");
+  assert.deepEqual(r.progress, [[5, 9]]);
+  assert.ok(!r.diagnostics.some((d) => d.code === "jest-console-block"), "nothing in the range is classified");
+});
+
+test("progress: a FAIL line ends suppression, and its bullet is a failure of the new file", () => {
+  const r = jestRun(log(...FAIL_A, "....", "FAIL src/b.test.js", "  ● test B", "    boom", SUITES));
+  assert.deepEqual(r.names, ["test A", "test B"]);
+  assert.equal(r.failures[1].suiteFile, "src/b.test.js");
+  assert.deepEqual(r.progress, [[5, 5]]);
+});
+
+test("progress: an accepted path header ends suppression (the retry runs start this way)", () => {
+  const r = jestRun(log(...FAIL_A, "....", "", "/r/src/b.test.js", "", "  ● test B", "    boom", SUITES));
+  assert.deepEqual(r.names, ["test A", "test B"]);
+  assert.equal(r.failures[1].suiteFile, "/r/src/b.test.js");
+  assert.deepEqual(r.progress, [[5, 6]]);
+});
+
+test("progress: PASS ends suppression and sets the pass context, so a later bullet is not a failure", () => {
+  const r = jestRun(log(...FAIL_A, "....", "PASS src/c.test.js", "  ● stray", SUITES));
+  assert.deepEqual(r.names, ["test A"]);
+  assert.deepEqual(r.progress, [[5, 5]]);
+  assert.deepEqual(r.after, []);
+  assert.deepEqual(
+    r.diagnostics.filter((d) => d.code === "jest-bullet-outside-fail-context").map((d) => d.line),
+    [7],
+  );
+});
+
+test("progress: a ##[ marker ends suppression and is handled as before", () => {
+  const r = jestRun(log(...FAIL_A, "....", "##[group]Next step", "  ● stray", SUITES));
+  assert.deepEqual(r.names, ["test A"]);
+  assert.deepEqual(r.progress, [[5, 5]]);
+  assert.deepEqual(r.after, []);
+  assert.deepEqual(
+    r.diagnostics.filter((d) => d.code === "jest-bullet-outside-fail-context").map((d) => d.line),
+    [7],
+  );
+});
+
+test("progress: after Summary of all failing tests, the entry is read and merges with the block", () => {
+  const r = jestRun(
+    log(
+      ...FAIL_A,
+      "....",
+      "",
+      "Summary of all failing tests",
+      " FAIL src/a.test.js",
+      "  ● test A",
+      "    Assertion failed",
+      SUITES,
+    ),
+  );
+  assert.deepEqual(r.names, ["test A"]);
+  assert.deepEqual(r.progress, [[5, 6]]);
+  assert.deepEqual(
+    r.diagnostics.filter((d) => d.code === "duplicate-failure-block").map((d) => d.line),
+    [9],
+  );
+});
+
+test("progress: Test Suites ends suppression and still ends the run", () => {
+  // If the run did not advance, the summary entry would have two candidates.
+  const r = jestRun(
+    log(
+      ...FAIL_A,
+      "....",
+      SUITES,
+      "FAIL src/a.test.js",
+      "  ● test A",
+      "    Assertion failed",
+      "Summary of all failing tests",
+      " FAIL src/a.test.js",
+      "  ● test A",
+      "    Assertion failed",
+      SUITES,
+    ),
+  );
+  assert.deepEqual(r.spans, [
+    [2, 3],
+    [8, 9],
+  ]);
+  // The two runs' blocks are byte-identical, so the existing possible-duplicate flag
+  // also appears; only the merge and the absence of ambiguity are this test's point.
+  assert.deepEqual(
+    r.diagnostics.filter((d) => /duplicate-failure-block|ambiguous/.test(d.code)).map((d) => [d.code, d.line]),
+    [["duplicate-failure-block", 12]],
+  );
+});
+
+test("progress: at the end of the log, endLine is the last line, never the empty element after a final newline", () => {
+  const lines = [...FAIL_A, "...."];
+  assert.deepEqual(jestRun(log(...lines)).progress, [[5, 5]], "with a trailing newline");
+  assert.deepEqual(jestRun(lines.join("\n")).progress, [[5, 5]], "without one");
+  assert.deepEqual(jestRun(log(...lines, "")).progress, [[5, 6]], "a real blank last line counts");
+});
+
+test("progress: with no open block, or in a Console block, a dot line changes nothing", () => {
+  const none = jestRun(log("", "....x", "FAIL src/a.test.js", "  ● test A", "    boom", SUITES));
+  assert.deepEqual(none.names, ["test A"]);
+  assert.deepEqual(none.progress, []);
+  const consoleBlock = jestRun(
+    log("FAIL src/a.test.js", "  ● Console", "    log", "", "....", "  ● test B", "    boom", SUITES),
+  );
+  assert.deepEqual(consoleBlock.names, ["test B"]);
+  assert.deepEqual(consoleBlock.progress, []);
+});
+
+test("progress (accepted risk): test output starting with .. after a blank line ends the block early, visibly", () => {
+  const r = jestRun(
+    log("FAIL src/a.test.js", "  ● test A", "    Expected: 1", "", "..printed by the test", "    Received: 2", SUITES),
+  );
+  assert.deepEqual(r.spans, [[2, 3]]);
+  assert.deepEqual(r.progress, [[5, 6]], "the diagnostic shows the lines that left the block");
+});
+
+test("progress: an annotation starting during suppression ends it, and its quoted run invents nothing", () => {
+  const r = jestRun(
+    log(
+      TS + "FAIL src/a.test.js",
+      TS + "  ● test A",
+      TS + "    Assertion failed",
+      TS,
+      TS + "....[SKIP] Reporter output",
+      TS + "##[error]quoted nested output",
+      "FAIL src/b.test.js",
+      "  ● inner test",
+      "    inner failure",
+      TS + SUITES,
+    ),
+  );
+  assert.deepEqual(r.names, ["test A"], "no failure for src/b.test.js");
+  assert.deepEqual(r.progress, [[5, 5]], "the ##[ line ends suppression");
+  assert.deepEqual(r.after, [], "the quoted bullet is annotation text, not a suppressed bullet");
+  assert.deepEqual(
+    r.diagnostics.filter((d) => d.code === "jest-marker-in-annotation").map((d) => d.line),
+    [7, 8],
+  );
+});

@@ -90,6 +90,11 @@ export interface Diagnostic {
   message: string;
   /** 1-based line in the original log. */
   line?: number;
+  /**
+   * Only for a diagnostic about a range of lines: the range's last line, 1-based in the
+   * original log and inclusive, so the range is line..endLine.
+   */
+  endLine?: number;
   /** Internal only: it may hold anything, so it must never reach user-facing output. */
   text?: string;
 }
@@ -179,6 +184,8 @@ export interface PublicDiagnostic {
   code: string;
   message: string;
   line?: number;
+  /** Last line of an inclusive range line..endLine; only on diagnostics that describe one. */
+  endLine?: number;
 }
 
 export interface AnalysisResult {

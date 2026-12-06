@@ -426,11 +426,33 @@ line endings, then byte order marks, then color codes, then timestamps.
 - **Runs:** a `Test Suites:` line ends a Jest run, and the next line starts a new
   one. Each failure block and summary entry records its run, for the summary
   matching under "Duplicate removal". The run number is internal and never output.
-- **Known limitation (block end):** a block runs to the next marker, so reporter
-  progress lines printed after a failure (seen in jestjs/jest as dot lines with
-  `[SKIP]` notes) end up inside it. Its text then differs from the summary copy, so
-  the copy is not merged, and the span is wider than the failure. Not yet fixed;
-  any change to where a block ends needs its own design and review.
+- **Progress lines end a block (added 2026-12-06, after the step 8c baseline):**
+  Jest's dot reporter prints one dot per test with no newline, so in jestjs/jest a
+  failure is followed by lines such as `....[SKIP] Does not work on Jasmine`, often
+  with other output glued on. Before this rule they ran into the block, so its text
+  differed from the summary copy and its span was too wide. This is an **observed
+  reporter pattern, not a Jest convention.** A progress line is one where all hold:
+  1. it starts, after cleaning, with the maximal run of 2 or more dots, and the
+     character after that run is not `/` (`^\.{2,}(?![./])`), so `./x`, `../x`,
+     `.../x`, `.vscode` and `.env` never count;
+  2. the line before it is blank;
+  3. an open failure block or summary entry already has a non-blank body line;
+  4. it is not inside an annotation span.
+
+  It closes the block and **suppresses** extraction until the next `FAIL`, `PASS`,
+  `Summary of all failing tests`, `Test Suites:`, `##[` marker or accepted path
+  header, which is then handled as usual. File context and run do not change. A
+  bullet in the suppressed range is not a failure, whatever its text, and is
+  reported as `jest-bullet-after-progress`. The excluded range is reported as
+  `jest-progress-line-ends-block` with `line` and `endLine`, inclusive, blank lines
+  included; at the end of the log it ends at the last line (a final newline adds
+  none).
+  - **Recall trade-off:** a genuine failure printed only inside a suppressed range
+    is not extracted. The tool abstains rather than attach it to the wrong file or
+    run; its line is reported.
+  - **Accepted risk:** a test that prints unindented text starting with `..` after
+    a blank line, inside its own failure body, ends the block early. None of the 49
+    logs has this; the diagnostic makes each case visible.
 
 ### Playwright
 

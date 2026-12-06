@@ -22,6 +22,11 @@ const VALIDATION_WARNING_RE = /^Validation Warning/;
 // reporters (seen in jestjs/jest's own CI) print this instead of `FAIL <file>` before a
 // failure. No spaces in the path; files not named *.test.* or *.spec.* are not covered.
 const TEST_PATH_RE = /^ ?(\S*[^\s/\\]\.(?:test|spec)\.(?:js|jsx|ts|tsx|mjs|cjs|mts|cts))$/;
+// A progress line of Jest's dot reporter, as seen in jestjs/jest's own CI: the maximal
+// run of 2 or more dots at column 0, not followed by "/" (a path such as ../x). The
+// reporter prints no newline after its dots, so other output is often glued on. This is
+// an observed pattern, not a Jest convention; the other conditions are in extractJest.
+const PROGRESS_RE = /^\.{2,}(?![./])/;
 
 type FileContext = "none" | "fail" | "pass";
 
@@ -70,6 +75,25 @@ export function extractJest(
   // a bullet with no failure context) is still "open", so that its lines are consumed
   // and cannot be attached to the failure before it.
   let block: OpenBlock | "ignored" | null = null;
+  // Set when a progress line ended a block: the 0-based index of that line. Until the
+  // next marker, no bullet starts a block. File context and run are left unchanged.
+  let suppressedFrom: number | null = null;
+  // A log ending with a newline has no line after it: split gives an empty last element.
+  const lastLine = lines.length > 0 && lines[lines.length - 1] === "" ? lines.length - 1 : lines.length;
+
+  /** Ends suppression; `lastExcluded` is the 1-based last line of the excluded range. */
+  const endSuppression = (lastExcluded: number): void => {
+    if (suppressedFrom === null) return;
+    diagnostics.push({
+      code: "jest-progress-line-ends-block",
+      message:
+        "A dot-reporter progress line ends the Jest failure block; the lines from line to endLine belong to no failure.",
+      line: suppressedFrom + 1,
+      endLine: lastExcluded,
+      text: lines[suppressedFrom].trimEnd(),
+    });
+    suppressedFrom = null;
+  };
 
   const closeBlock = (endExclusive: number, boundary: BoundaryState): void => {
     const current = block;
@@ -103,6 +127,22 @@ export function extractJest(
     const line = lines[i].trimEnd();
     const bullet = BULLET_RE.exec(line);
 
+    // A progress line ends an open failure block or summary entry when it follows a blank
+    // line and the block already has a body. Its lines, and everything up to the next
+    // marker, belong to no block.
+    if (
+      block !== null &&
+      block !== "ignored" &&
+      PROGRESS_RE.test(line) &&
+      lines[i - 1].trim() === "" &&
+      !inAnnotation(i) &&
+      lines.slice(block.start + 1, i).some((l) => l.trim() !== "")
+    ) {
+      closeBlock(i, "complete");
+      suppressedFrom = i;
+      continue;
+    }
+
     // A test-file path counts as a file header only when the next non-blank line is a
     // failure bullet, checked before any state changes. Otherwise it is ordinary text.
     const pathMatch = TEST_PATH_RE.exec(line);
@@ -110,6 +150,7 @@ export function extractJest(
       let j = i + 1;
       while (j < lines.length && lines[j].trim() === "") j++;
       if (j < lines.length && !inAnnotation(j) && failureBulletName(lines[j]) !== null) {
+        endSuppression(i);
         closeBlock(i, "complete");
         context = "fail";
         currentFile = pathMatch[1];
@@ -143,6 +184,22 @@ export function extractJest(
         text: line,
       });
       continue;
+    }
+
+    // While suppressed, a bullet is reported and attached to nothing; any other marker
+    // ends suppression and is then handled as usual.
+    if (suppressedFrom !== null) {
+      if (bullet !== null) {
+        diagnostics.push({
+          code: "jest-bullet-after-progress",
+          message:
+            "A bullet after a dot-reporter progress line, before the next marker, cannot be tied to a file and run, so it is not treated as a failure.",
+          line: i + 1,
+          text: line,
+        });
+        continue;
+      }
+      endSuppression(i);
     }
 
     closeBlock(i, "complete");
@@ -201,6 +258,7 @@ export function extractJest(
     }
   }
 
+  endSuppression(lastLine);
   // The log ended while a block was still open, so its end was never seen.
   closeBlock(lines.length, "truncated");
   return { failures, diagnostics };

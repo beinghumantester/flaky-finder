@@ -7,7 +7,12 @@ import type { Diagnostic, PublicDiagnostic } from "./types.js";
 // Adding an output path later means going through this function, not around it.
 
 export function toPublicDiagnostic(d: Diagnostic): PublicDiagnostic {
-  return { code: d.code, message: d.message, ...(d.line !== undefined ? { line: d.line } : {}) };
+  return {
+    code: d.code,
+    message: d.message,
+    ...(d.line !== undefined ? { line: d.line } : {}),
+    ...(d.endLine !== undefined ? { endLine: d.endLine } : {}),
+  };
 }
 
 export function toPublicDiagnostics(diagnostics: Diagnostic[]): PublicDiagnostic[] {
