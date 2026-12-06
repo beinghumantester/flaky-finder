@@ -192,6 +192,20 @@ test("a repeat of an ambiguous failure is itself ambiguous", () => {
   assert.equal(rep.duplicates.repeatCases, 0);
 });
 
+test("a repeat is ambiguous when any label in its chain is ambiguous, not only the first one", () => {
+  // Like a retry: attempt 1 (certain) <- attempt 2 (ambiguous) <- attempt 2's summary (certain).
+  const labels = [
+    label({ id: "a#1", startLine: 10, endLine: 20 }),
+    label({ id: "a#2", startLine: 30, endLine: 40, repeatOf: "a#1", labelStatus: "ambiguous" }),
+    label({ id: "a#3", startLine: 50, endLine: 50, evidenceLines: [50], repeatOf: "a#2" }),
+  ];
+  const rep = scoreExtraction(input(labels, [result(10, 20), result(50, 50)]));
+  assert.equal(rep.total.observationOutcomes["excluded-ambiguous-label"], 1);
+  assert.equal(rep.total.observationOutcomes.duplicate, 0);
+  assert.deepEqual([rep.total.precision.num, rep.total.precision.den], [1, 1]);
+  assert.equal(rep.duplicates.repeatCases, 0);
+});
+
 test("an observation matching a certain and an ambiguous label is scored against the certain one", () => {
   const labels = [
     label({ id: "a#1", startLine: 10, endLine: 20 }),

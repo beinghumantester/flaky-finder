@@ -320,9 +320,10 @@ export function scoreExtraction(input: ScoreInput): ScoreReport {
   // Labels sorted so nothing depends on file order.
   const labels = [...labelFile.labels].sort(byLogThenLine((l) => l.startLine * 1e6 + l.endLine));
   const byId = new Map(labels.map((l) => [l.id, l]));
-  const root = (l: Label): Label => (l.repeatOf === null ? l : root(byId.get(l.repeatOf)!));
-  // A label counts as certain only when it and the failure it repeats are both certain.
-  const effectivelyCertain = (l: Label) => l.labelStatus === "certain" && root(l).labelStatus === "certain";
+  // A label counts as certain only when every label in its repeatOf chain is certain:
+  // a repeat of an ambiguous label is ambiguous too, wherever it sits in the chain.
+  const effectivelyCertain = (l: Label): boolean =>
+    l.labelStatus === "certain" && (l.repeatOf === null || effectivelyCertain(byId.get(l.repeatOf)!));
   const isPrimary = (l: Label) => l.repeatOf === null && l.labelStatus === "certain";
 
   const observations: ObservationScore[] = [];
