@@ -6,7 +6,7 @@ import type { Rule, Failure, AnalysisResult, LineSpan, RuleMatch } from "./types
 // a change in actually-observed test behavior — re-classifying old evidence
 // with a new ruleset version is a deliberate, visible action, not something
 // that happens silently by re-running history analysis.
-export const RULESET_VERSION = 1;
+export const RULESET_VERSION = 2;
 
 // Every rule fires on a SPECIFIC, well-known non-product failure signature —
 // never on a bare assertion mismatch. A rule that fired on "expected 1 to
@@ -59,7 +59,9 @@ export const RULES: Rule[] = [
     category: "network",
     verdict: "ENVIRONMENT_SIGNAL_DETECTED",
     matchStrength: "strong",
-    pattern: /ENOTFOUND|getaddrinfo (?:EAI_AGAIN|ENOTFOUND)/i,
+    // ENOTFOUND only as a whole word, in both alternatives: with /i and no boundary it matched inside identifiers,
+    // ModuleNotFoundError being "Modul-eNotFound-Error" (ruleset version 2).
+    pattern: /\bENOTFOUND\b|getaddrinfo (?:EAI_AGAIN|\bENOTFOUND\b)/i,
     explain: (line) => `DNS resolution failed (${line.trim()}).`,
   },
   {

@@ -109,3 +109,8 @@ the signals that decided nothing (`rule x count @ first line`).
 | `playwright-load-failure.log` | 1 generic result | `boundary: "unknown"`, with no invented test name | 1 result, UNVERIFIED (boundary-unknown) |
 | `unknown-format-shell-script.log` | `resource-exhaustion` | `boundary: "unknown"`. `out of memory` is an unattributed signal and decides no verdict | 1 result, UNVERIFIED (boundary-unknown); `resource-exhaustion` x1 @3 |
 | `unknown-format-signal-among-passing-tests.log` | `network-reset` | `boundary: "unknown"`. `socket hang up` is an unattributed signal and decides no verdict | 1 result, UNVERIFIED (boundary-unknown); `network-reset` x1 @4 |
+
+**Since then (2026-12-06):** `pytest-collection-error-short-header.log` gives 1 result,
+UNVERIFIED (no-rule-matched), with no `dns-resolution` signal. The DNS rule had
+matched `eNotFound` inside `ModuleNotFoundError`; it now needs `ENOTFOUND` as a whole
+word (ruleset version 2).

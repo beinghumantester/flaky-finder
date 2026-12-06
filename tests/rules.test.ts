@@ -172,3 +172,35 @@ test("alsoMatched is an empty list (not missing) when only one rule matched, and
   assert.deepEqual(classifyWithRules(failure("ECONNRESET")).alsoMatched, []);
   assert.equal(classifyWithRules(failure("assert 200 == 180")).alsoMatched, undefined);
 });
+
+// ---- DNS false positive (ruleset version 2): ENOTFOUND only as a whole word ----
+
+test("dns-resolution: ENOTFOUND inside another word is not a DNS failure", () => {
+  for (const line of [
+    "E   ModuleNotFoundError: No module named 'rich'",
+    "FileNotFoundError: [Errno 2] No such file or directory: 'config.yaml'",
+    "tests/test_set_milestone.py::TestGetMilestoneNotFoundComment::test_not_found_comment PASSED",
+    "MODULENOTFOUNDERROR",
+    "XENOTFOUND",
+    "getaddrinfo ENOTFOUNDfoo",
+  ]) {
+    const result = classifyWithRules(failure(line));
+    assert.notEqual(result.ruleId, "dns-resolution", line);
+    assert.notEqual(result.verdict, "ENVIRONMENT_SIGNAL_DETECTED", line);
+  }
+});
+
+test("dns-resolution: real DNS errors still match", () => {
+  for (const line of [
+    "Error: getaddrinfo ENOTFOUND api.example.com",
+    "Error: getaddrinfo EAI_AGAIN registry.npmjs.org",
+    "  code: 'ENOTFOUND',",
+    "FetchError: request to https://example.com/ failed, reason: getaddrinfo ENOTFOUND example.com",
+    "ENOTFOUND: lookup failed",
+    "[ENOTFOUND] example.com",
+  ]) {
+    const result = classifyWithRules(failure(line));
+    assert.equal(result.ruleId, "dns-resolution", line);
+    assert.equal(result.verdict, "ENVIRONMENT_SIGNAL_DETECTED", line);
+  }
+});

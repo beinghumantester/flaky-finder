@@ -55,6 +55,18 @@ test("[step 3] pytest collection error: short header found, phase collection, bl
   assert.ok(!failures[0].rawText.includes("generated xml file"));
 });
 
+test("[DNS fix] the ModuleNotFoundError collection error gives no environment verdict from any rule (CLI)", () => {
+  // MVP release gate (docs/mvp.md): "The known ModuleNotFoundError case gives no
+  // environment verdict." dns-resolution matched "eNotFound" inside the word.
+  const out = cliJson(`${EXCERPTS}/pytest-collection-error-short-header.log`);
+  assert.ok(out.results.length > 0);
+  for (const r of out.results) {
+    assert.notEqual(r.verdict, "ENVIRONMENT_SIGNAL_DETECTED", "no rule, DNS or other, gives an environment verdict");
+    assert.notEqual(r.ruleId, "dns-resolution");
+  }
+  assert.ok(!(out.unattributedSignals ?? []).some((s) => s.ruleId === "dns-resolution"));
+});
+
 test("[step 3] pytest nested session: one outer failure, and the inner session's tests create no observations", () => {
   const failures = parseLog(excerpt("pytest-nested-session.log"));
   assert.deepEqual(

@@ -770,6 +770,13 @@ behaviour.
 ### Negative matching (step 3, listed here so it is not forgotten)
 
 - `ModuleNotFoundError` and `FileNotFoundError` do not trigger DNS detection.
+  **Done 2026-12-06** (ruleset version 2): `dns-resolution` matched `eNotFound`
+  inside these words, because its `ENOTFOUND` alternative ignored case and had no
+  word boundary. `ENOTFOUND` now needs a word boundary on both sides, in both
+  alternatives, including after `getaddrinfo `; `EAI_AGAIN` is unchanged. In the 49 logs the old pattern matched
+  3 lines, all false (this excerpt, and `TestGetMilestoneNotFoundComment` twice in
+  airflow); the 49 logs contain no real DNS failure, so real detection is covered by
+  tests only.
 - A shell command containing `out of memory` does not trigger an OOM verdict.
 
 Test fixtures are small excerpts in `fixtures/real-excerpts/`, with their sources,
