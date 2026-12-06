@@ -18,6 +18,10 @@ const ACTIONS_MARKER_RE = /^##\[/;
 const BULLET_RE = /^ {0,2}●\s+(\S.*)$/;
 const CONSOLE_RE = /^Console\b/;
 const VALIDATION_WARNING_RE = /^Validation Warning/;
+// A line that is only a path to a Jest test file, with at most 1 leading space. Some
+// reporters (seen in jestjs/jest's own CI) print this instead of `FAIL <file>` before a
+// failure. No spaces in the path; files not named *.test.* or *.spec.* are not covered.
+const TEST_PATH_RE = /^ ?(\S*[^\s/\\]\.(?:test|spec)\.(?:js|jsx|ts|tsx|mjs|cjs|mts|cts))$/;
 
 type FileContext = "none" | "fail" | "pass";
 
@@ -29,6 +33,16 @@ interface OpenBlock {
   method: "jest-fail-block" | "jest-summary-entry";
   /** The file from the FAIL line this bullet sits under, for merge.ts's identity check. */
   file: string | undefined;
+  /** The Jest run this bullet was printed in, for merge.ts. */
+  run: number;
+}
+
+/** A bullet that names a failure: not `Console` or `Validation Warning`. */
+function failureBulletName(line: string): string | null {
+  const bullet = BULLET_RE.exec(line.trimEnd());
+  if (bullet === null) return null;
+  const name = bullet[1].trim();
+  return CONSOLE_RE.test(name) || VALIDATION_WARNING_RE.test(name) ? null : name;
 }
 
 /**
@@ -50,6 +64,8 @@ export function extractJest(
   // by its own file's FAIL line (Jest prints one per entry), so this is also the
   // summary entry's own file when we're inSummary.
   let currentFile: string | undefined;
+  // Incremented after each Test Suites: line, the end of a Jest run.
+  let run = 0;
   // The bullet being read. A block that is not a failure (Console, Validation Warning,
   // a bullet with no failure context) is still "open", so that its lines are consumed
   // and cannot be attached to the failure before it.
@@ -72,6 +88,7 @@ export function extractJest(
       rawText: segment.text,
       segments: [segment],
       ...(current.file !== undefined ? { suiteFile: current.file } : {}),
+      jestRun: current.run,
       extraction: {
         method: current.method,
         boundary,
@@ -85,6 +102,26 @@ export function extractJest(
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trimEnd();
     const bullet = BULLET_RE.exec(line);
+
+    // A test-file path counts as a file header only when the next non-blank line is a
+    // failure bullet, checked before any state changes. Otherwise it is ordinary text.
+    const pathMatch = TEST_PATH_RE.exec(line);
+    if (pathMatch && !inAnnotation(i)) {
+      let j = i + 1;
+      while (j < lines.length && lines[j].trim() === "") j++;
+      if (j < lines.length && !inAnnotation(j) && failureBulletName(lines[j]) !== null) {
+        closeBlock(i, "complete");
+        context = "fail";
+        currentFile = pathMatch[1];
+        diagnostics.push({
+          code: "jest-path-as-file-header",
+          message: "A test-file path followed by a failure bullet is read as that file's FAIL line.",
+          line: i + 1,
+          text: line,
+        });
+        continue;
+      }
+    }
 
     const isMarker =
       FAIL_RE.test(line) ||
@@ -125,9 +162,11 @@ export function extractJest(
         inSummary = true;
         context = "none";
       } else {
-        // Test Suites: or a ##[ marker ends everything before it.
+        // Test Suites: or a ##[ marker ends everything before it. Test Suites: also
+        // ends the run.
         inSummary = false;
         context = "none";
+        if (SUITES_RE.test(line)) run++;
       }
       continue;
     }
@@ -150,7 +189,7 @@ export function extractJest(
       });
       block = "ignored";
     } else if (context === "fail" || inSummary) {
-      block = { start: i, name, method: inSummary ? "jest-summary-entry" : "jest-fail-block", file: currentFile };
+      block = { start: i, name, method: inSummary ? "jest-summary-entry" : "jest-fail-block", file: currentFile, run };
     } else {
       diagnostics.push({
         code: "jest-bullet-outside-fail-context",

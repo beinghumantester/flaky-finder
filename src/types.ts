@@ -74,6 +74,13 @@ export interface Failure {
    * location in `testName` and do not set this.
    */
   suiteFile?: string;
+  /**
+   * Which Jest run printed this observation (Jest only): 0 for the first, plus one
+   * after each `Test Suites:` line. A summary entry repeats only a failure of its own
+   * run, so merge.ts matches within one run. Internal matching data like `suiteFile`:
+   * never part of identity elsewhere, never copied onto AnalysisResult or any public output.
+   */
+  jestRun?: number;
 }
 
 /** Something extraction declined to treat as a failure. Never read by the classifier. */

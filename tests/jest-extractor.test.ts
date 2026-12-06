@@ -309,6 +309,78 @@ test("an ordinary line with no timestamp is not treated as annotation text", () 
   );
 });
 
+// ---- fix B: a test-file path line as a file header ----
+
+const names = (text: string) =>
+  extractFailures(text)
+    .failures.filter((f) => f.framework === "jest")
+    .map((f) => f.testName);
+
+test("path header: a test-file path, blank lines, then a failure bullet is a failure of that file", () => {
+  const { failures, diagnostics } = extractFailures(
+    log("/home/runner/work/r/r/e2e/x.test.ts", "", "  ● Test suite failed to run", "    boom", SUITES),
+  );
+  assert.deepEqual(
+    failures.map((f) => [f.testName, f.suiteFile, f.extraction?.span.startLine]),
+    [["Test suite failed to run", "/home/runner/work/r/r/e2e/x.test.ts", 3]],
+  );
+  assert.deepEqual(
+    diagnostics.filter((d) => d.code === "jest-path-as-file-header").map((d) => d.line),
+    [1],
+  );
+});
+
+test("path header: one leading space is accepted, two are not", () => {
+  assert.deepEqual(names(log(" src/x.test.js", "  ● t", "    boom", SUITES)), ["t"]);
+  assert.deepEqual(names(log("  src/x.test.js", "  ● t", "    boom", SUITES)), []);
+});
+
+test("path header: a Console bullet after the path is not a failure, and the path changes nothing", () => {
+  const { failures, diagnostics } = extractFailures(log("src/x.test.js", "  ● Console", "    log", SUITES));
+  assert.deepEqual(
+    failures.map((f) => f.framework),
+    ["generic"],
+  );
+  assert.ok(!diagnostics.some((d) => d.code === "jest-path-as-file-header"));
+});
+
+test("path header: a Validation Warning bullet after the path is not a failure, and the path changes nothing", () => {
+  const { failures, diagnostics } = extractFailures(
+    log("src/x.test.js", "  ● Validation Warning:", "    Unknown option", SUITES),
+  );
+  assert.deepEqual(
+    failures.map((f) => f.framework),
+    ["generic"],
+  );
+  assert.ok(!diagnostics.some((d) => d.code === "jest-path-as-file-header"));
+});
+
+test("path header: only the next non-blank line counts; other text before the bullet cancels it", () => {
+  assert.deepEqual(names(log("src/x.test.js", "", "some text", "  ● t", "    boom", SUITES)), []);
+  assert.deepEqual(names(log("src/x.test.js", "some text", "  ● t", "    boom", SUITES)), []);
+});
+
+test("path header: a path that is not a *.test.* or *.spec.* file is not a header", () => {
+  assert.deepEqual(names(log("src/x.ts", "  ● t", "    boom", SUITES)), []);
+  assert.deepEqual(names(log("src/x.spec.tsx", "  ● t", "    boom", SUITES)), ["t"]);
+  assert.deepEqual(names(log("C:\\a\\x.test.ts", "  ● t", "    boom", SUITES)), ["t"]);
+});
+
+test("path header: inside an annotation it has no effect", () => {
+  const TSP = "2026-11-03T12:09:30.8405940Z ";
+  const { failures } = extractFailures(
+    log(TSP + "##[error]quoted", "src/x.test.js", "  ● t", "    boom", TSP + SUITES),
+  );
+  assert.deepEqual(
+    failures.map((f) => f.framework),
+    ["generic"],
+  );
+});
+
+test("path header: a later PASS line ends its file context, like after FAIL", () => {
+  assert.deepEqual(names(log("src/x.test.js", "  ● a", "    boom", "PASS src/y.test.js", "  ● b", SUITES)), ["a"]);
+});
+
 test("extractFailures and parseLog return the same failures", () => {
   const text = readFileSync("fixtures/jest-sample.log", "utf8");
   assert.deepEqual(parseLog(text), extractFailures(text).failures);

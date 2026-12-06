@@ -107,6 +107,23 @@ test("[fix A] jest annotation: the nested run quoted in a ##[error] annotation c
   assert.ok(failures.every((f) => f.extraction!.span.startLine > 32));
 });
 
+test("[fix B] jest path header: the failure block after a bare test-file path is found", () => {
+  const { failures, diagnostics } = extractFailures(excerpt("jest-annotation-nested-run-and-path-header.log"));
+  const block = failures.find((f) => f.extraction?.method === "jest-fail-block");
+  assert.equal(block?.testName, "formatting a mapped stack does not retain the environment");
+  assert.equal(block?.extraction?.span.startLine, 36);
+  assert.equal(block?.suiteFile, "/Users/runner/work/jest/jest/e2e/__tests__/detectLeaksSourceMaps.test.ts");
+  assert.deepEqual(
+    diagnostics.filter((d) => d.code === "jest-path-as-file-header").map((d) => d.line),
+    [34],
+  );
+  // Known, not fixed here: the block runs to the next marker, so it takes in the
+  // reporter's progress lines (excerpt lines 77-78). Its text then differs from the
+  // summary copy at line 83, which is therefore kept as a separate observation.
+  assert.equal(block?.extraction?.span.endLine, 78);
+  assert.equal(failures.filter((f) => f.extraction?.method === "jest-summary-entry").length, 1);
+});
+
 // The spinner test below sits in step 4: the Jest extractor ignores spinner bullets
 // (indented 6 or more spaces), so the log falls through to Playwright by then.
 // ---- step 5: Playwright extractor ----
