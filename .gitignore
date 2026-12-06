@@ -4,3 +4,4 @@ dist/
 *.log.local
 .flaky-finder/
 coverage/
+__pycache__/
