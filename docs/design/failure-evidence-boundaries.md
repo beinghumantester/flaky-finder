@@ -470,6 +470,23 @@ line endings, then byte order marks, then color codes, then timestamps.
 - **Item:** a number and `)`, followed by text containing `›` and a `file:line:col` location.
   A shell line such as `124) echo` matches neither.
 - **Block end:** the next item, a count line such as `1 failed`, or a `##[` marker.
+- **Header padding (added 2026-12-06, after the step 8c baseline):** Playwright
+  pads a failure header with `─` (U+2500), after one space, up to
+  `min(100, terminal width)` characters, counted as the string length without colour
+  codes (`separator()` in `packages/playwright/src/reporters/base.ts`, checked at
+  microsoft/playwright `50b9a9c`, the commit of the job in the 49 logs). In the
+  observed CI logs the width falls back to 100. Playwright can also use the
+  terminal's own width (stdout columns) or one set by `PLAYWRIGHT_FORCE_TTY`, so
+  other widths are possible. So when the **whole
+  cleaned line, indent and `1) ` included, is exactly 100 characters** and ends in a
+  space and a run of `─`, that run is not part of the test name. Only the name, the
+  identity used for matching and grouping, changes; the evidence keeps the padded
+  line. This is an observed reporter pattern: one padded item in the 49 logs, and 7
+  `Retry #N` lines padded the same way across 4 projects. **Known limitations:** a
+  log printed at another width keeps the padding in the name; and a title that itself
+  ends in ` ─` loses it if the line is 100 characters only because something after
+  Playwright trimmed its trailing space. Playwright always adds that space, even with
+  no padding, so its own output is not affected; such trimming has not been observed.
 - **Retries:** a `Retry #N` line stays inside the item and starts a new span in
   `attempts`.
 - **Load failures (known gap):** a spec file can crash on import, so no numbered

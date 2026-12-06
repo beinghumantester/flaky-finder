@@ -12,6 +12,15 @@ const LOCATION_RE = /\S+:\d+:\d+/;
 const COUNT_RE = /^ {0,2}\d+ (?:failed|passed|skipped|flaky|did not run|interrupted|not run)\b/;
 const ACTIONS_MARKER_RE = /^##\[/;
 const RETRY_RE = /^\s*Retry #\d+\b/;
+// Playwright pads a failure header with "─" (U+2500), after one space, up to
+// min(100, terminal width) columns, measured as the string length without colour codes
+// (separator() in packages/playwright/src/reporters/base.ts). In the observed CI logs the
+// width falls back to 100; Playwright can also use the terminal's own width or one set by
+// PLAYWRIGHT_FORCE_TTY, so other widths are possible. Only a whole cleaned line of exactly
+// HEADER_WIDTH characters has its trailing run removed from the name. An observed
+// reporter pattern: other widths keep the padding in the name.
+const HEADER_WIDTH = 100;
+const HEADER_PADDING_RE = / ─+$/;
 
 interface OpenItem {
   /** 0-based index of the item line. */
@@ -76,7 +85,10 @@ export function extractPlaywright(lines: string[]): { failures: Failure[]; diagn
       const title = numbered[1];
       if (title.includes("›") && LOCATION_RE.test(title)) {
         closeItem(i, "complete");
-        item = { start: i, name: title.trim(), retryStarts: [] };
+        // The length is that of the whole line, indent and "1) " included, as Playwright counts it.
+        const padded = lines[i].length === HEADER_WIDTH && HEADER_PADDING_RE.test(lines[i]);
+        const name = padded ? title.replace(HEADER_PADDING_RE, "") : title;
+        item = { start: i, name: name.trim(), retryStarts: [] };
       } else {
         // A shell case such as `124) echo ...`, or a list inside an item's own text.
         diagnostics.push({
