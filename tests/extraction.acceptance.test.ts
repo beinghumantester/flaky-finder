@@ -93,6 +93,20 @@ test("[step 4] jest validation warning: warnings and indented nested output are 
   );
 });
 
+test("[fix A] jest annotation: the nested run quoted in a ##[error] annotation creates no failure", () => {
+  // Original lines 280-405 of jestjs/jest job 125907554046 (README). Excerpt line =
+  // original line - 279.
+  const { failures, diagnostics } = extractFailures(excerpt("jest-annotation-nested-run-and-path-header.log"));
+  assert.ok(failures.every((f) => !f.testName.startsWith("Test suite failed to run")));
+  assert.deepEqual(
+    diagnostics.filter((d) => d.code === "jest-marker-in-annotation").map((d) => d.line),
+    [8, 17, 18, 27],
+  );
+  // The indented nested run inside the real failure block stays inside it (excerpt
+  // lines 36-75) and is never a marker either.
+  assert.ok(failures.every((f) => f.extraction!.span.startLine > 32));
+});
+
 // The spinner test below sits in step 4: the Jest extractor ignores spinner bullets
 // (indented 6 or more spaces), so the log falls through to Playwright by then.
 // ---- step 5: Playwright extractor ----

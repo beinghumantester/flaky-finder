@@ -242,6 +242,73 @@ test("a pytest log is still read as pytest even when it also prints Jest-looking
   );
 });
 
+// A multi-line GitHub Actions annotation quoting a nested Jest run, unindented.
+const TS = "2026-11-03T12:09:30.8405940Z ";
+const ANNOTATED = [
+  TS + "##[error]expect(received).toMatch(expected)",
+  "",
+  'Received string:  "FAIL __tests__/b.test.js',
+  "  ● Test suite failed to run",
+  "    leaking memory",
+  "FAIL __tests__/a.test.js",
+  "  ● Test suite failed to run",
+  "    leaking memory",
+  'Test Suites: 2 failed, 2 total"',
+  "    at Object.toMatch (e2e/__tests__/x.test.ts:50:18)",
+  TS + "FAIL e2e/__tests__/real.test.ts",
+  TS + "  ● the real test",
+  TS + "    expect(received).toBe(expected)",
+  TS + SUITES,
+];
+
+test("markers inside a multi-line ##[ annotation are annotation text, not failures", () => {
+  const { failures, diagnostics } = extractFailures(log(...ANNOTATED));
+  assert.deepEqual(
+    failures.map((f) => [f.testName, f.extraction?.span.startLine]),
+    [["the real test", 12]],
+  );
+  assert.deepEqual(
+    diagnostics.filter((d) => d.code === "jest-marker-in-annotation").map((d) => d.line),
+    [4, 6, 7, 9],
+  );
+});
+
+test("PASS, FAIL and bullet lines inside an annotation are all skipped, each with its line", () => {
+  const { failures, diagnostics } = extractFailures(
+    log(TS + "##[error]quoted run", "PASS __tests__/c.test.js", "FAIL __tests__/d.test.js", "  ● inner", TS + SUITES),
+  );
+  assert.deepEqual(
+    failures.map((f) => f.framework),
+    ["generic"],
+    "no Jest failure, so the log is unrecognized",
+  );
+  assert.deepEqual(
+    diagnostics.filter((d) => d.code === "jest-marker-in-annotation").map((d) => [d.line, d.text]),
+    [
+      [2, "PASS __tests__/c.test.js"],
+      [3, "FAIL __tests__/d.test.js"],
+      [4, "  ● inner"],
+    ],
+  );
+});
+
+test("without timestamps nothing marks the annotation's end, so behaviour is unchanged (known limitation)", () => {
+  const plain = ANNOTATED.map((l) => (l.startsWith(TS) ? l.slice(TS.length) : l));
+  const { failures, diagnostics } = extractFailures(log(...plain));
+  assert.ok(failures.some((f) => f.testName === "Test suite failed to run"));
+  assert.ok(!diagnostics.some((d) => d.code === "jest-marker-in-annotation"));
+});
+
+test("an ordinary line with no timestamp is not treated as annotation text", () => {
+  const { failures } = extractFailures(
+    log(TS + "some step output", "FAIL src/a.test.js", "  ● real", "    boom", TS + SUITES),
+  );
+  assert.deepEqual(
+    failures.map((f) => f.testName),
+    ["real"],
+  );
+});
+
 test("extractFailures and parseLog return the same failures", () => {
   const text = readFileSync("fixtures/jest-sample.log", "utf8");
   assert.deepEqual(parseLog(text), extractFailures(text).failures);

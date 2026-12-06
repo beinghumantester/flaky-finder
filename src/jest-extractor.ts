@@ -1,4 +1,4 @@
-import type { BoundaryState, Diagnostic, EvidenceSegment, Failure } from "./types.js";
+import type { BoundaryState, Diagnostic, EvidenceSegment, Failure, LineSpan } from "./types.js";
 
 // The Jest extractor. Its rules are in docs/design/failure-evidence-boundaries.md,
 // section "Jest". Like the pytest extractor it reads cleaned lines (one to one with
@@ -31,8 +31,18 @@ interface OpenBlock {
   file: string | undefined;
 }
 
-export function extractJest(lines: string[]): { failures: Failure[]; diagnostics: Diagnostic[] } {
+/**
+ * `annotationSpans`: continuation lines of multi-line GitHub Actions `##[...]` entries
+ * (log-cleaning.ts, annotationContinuationSpans). A `FAIL`, `PASS` or `●` line there is
+ * text of the annotation, often an assertion message quoting a nested Jest run, printed
+ * without the indentation that would otherwise mark it as nested. It is never a marker.
+ */
+export function extractJest(
+  lines: string[],
+  annotationSpans: LineSpan[] = [],
+): { failures: Failure[]; diagnostics: Diagnostic[] } {
   const failures: Failure[] = [];
+  const inAnnotation = (i: number) => annotationSpans.some((s) => s.startLine <= i + 1 && i + 1 <= s.endLine);
   const diagnostics: Diagnostic[] = [];
   let context: FileContext = "none";
   let inSummary = false;
@@ -84,6 +94,19 @@ export function extractJest(lines: string[]): { failures: Failure[]; diagnostics
       ACTIONS_MARKER_RE.test(line) ||
       bullet !== null;
     if (!isMarker) continue;
+
+    // The `##[` line that starts the annotation already closed any open block and reset
+    // the context, so skipping here attaches these lines to nothing.
+    if (inAnnotation(i)) {
+      diagnostics.push({
+        code: "jest-marker-in-annotation",
+        message:
+          "A Jest marker inside a multi-line GitHub Actions annotation is text of that annotation, not Jest's own report.",
+        line: i + 1,
+        text: line,
+      });
+      continue;
+    }
 
     closeBlock(i, "complete");
     block = null;

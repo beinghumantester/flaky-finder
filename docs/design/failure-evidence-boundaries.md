@@ -398,6 +398,16 @@ line endings, then byte order marks, then color codes, then timestamps.
   sessions. They are indented 4 or more spaces, so they stay in the outer block.
 - **Risk to check:** a real failure printed with no `FAIL` line would be lost.
   The comparison run must report every `●` line this rule drops.
+- **Annotation text (added 2026-12-06, after the step 8c baseline):** a GitHub
+  Actions `##[...]` command can carry a multi-line message, and only its first line
+  has a timestamp. In jestjs/jest, `##[error]` repeats an assertion message that
+  quotes a nested Jest run **without indentation**, so the indentation rule above
+  cannot see it is nested. Lines that continue such a message (no timestamp, after a
+  timestamped `##[` line, up to the next timestamped line or the end of the log) are
+  never Jest markers. Each skipped marker is reported as `jest-marker-in-annotation`.
+  Only the Jest extractor reads these spans; cleaning and the other extractors are
+  unchanged. **Known limitation:** a log without timestamps has no such spans, so an
+  unindented nested run quoted in an annotation is still read as markers there.
 
 ### Playwright
 

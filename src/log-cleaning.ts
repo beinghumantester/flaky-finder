@@ -1,3 +1,5 @@
+import type { LineSpan } from "./types.js";
+
 // Real CI logs are rarely the clean text a test runner prints to a local
 // terminal. GitHub Actions and GitLab both force color output on by default
 // (so every line can carry ANSI escape codes), and a log downloaded from the
@@ -40,4 +42,45 @@ const LINE_START_BOM_RE = /^\ufeff/gm;
 export function cleanLog(raw: string): string {
   const lf = raw.replace(/\r\n/g, "\n");
   return stripAnsi(lf.replace(LINE_START_BOM_RE, "")).replace(CI_TIMESTAMP_PREFIX_RE, "");
+}
+
+// A GitHub Actions command such as `##[error]` can carry a multi-line message. In the
+// downloaded log, only its first line has a timestamp; the lines that continue it have
+// none (seen in all 49 real logs: every multi-line `##[...]` entry looks like this).
+// Those lines are text of the annotation, for example an assertion message quoting a
+// nested test run, not output of the step.
+const TIMESTAMP_START_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z /;
+
+/**
+ * The continuation lines of every multi-line `##[...]` entry, as 1-based inclusive
+ * spans in original line numbers. A span starts on the line after a timestamped line
+ * whose message starts with `##[`, includes blank lines, and ends before the next
+ * timestamped line or at the end of the log. A log without timestamps has none: there
+ * is no way to tell where such a message ends. Reads the raw log and changes nothing;
+ * cleanLog is unaffected.
+ */
+export function annotationContinuationSpans(raw: string): LineSpan[] {
+  const lines = raw.replace(/\r\n/g, "\n").split("\n");
+  // A trailing newline ends the last line; it does not start another.
+  if (lines.length > 0 && lines[lines.length - 1] === "") lines.pop();
+  const spans: LineSpan[] = [];
+  let inAnnotation = false;
+  let open: LineSpan | null = null;
+  const close = () => {
+    if (open !== null) spans.push(open);
+    open = null;
+  };
+  lines.forEach((rawLine, i) => {
+    const line = rawLine.replace(/^\ufeff/, "");
+    if (TIMESTAMP_START_RE.test(line)) {
+      close();
+      inAnnotation = stripAnsi(line.replace(TIMESTAMP_START_RE, "")).startsWith("##[");
+      return;
+    }
+    if (!inAnnotation) return;
+    if (open === null) open = { startLine: i + 1, endLine: i + 1 };
+    else open.endLine = i + 1;
+  });
+  close();
+  return spans;
 }
