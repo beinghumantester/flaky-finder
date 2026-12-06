@@ -651,3 +651,85 @@ test("progress: an annotation starting during suppression ends it, and its quote
     [7, 8],
   );
 });
+
+// ---- fix D: the duration Jest adds to a FAIL line is not part of the path ----
+
+const merged = (r: ReturnType<typeof jestRun>) =>
+  r.diagnostics.filter((d) => d.code === "duplicate-failure-block").map((d) => d.line);
+
+test("duration: removed from the FAIL line in a run; evidence text and lines unchanged", () => {
+  const r = jestRun(log("FAIL src/a.test.ts (5.787 s)", "  ● test A", "    boom", SUITES));
+  assert.equal(r.failures[0].suiteFile, "src/a.test.ts");
+  assert.deepEqual(r.spans, [[2, 3]]);
+  assert.equal(r.failures[0].rawText, "  ● test A\n    boom");
+});
+
+test("duration: removed from the summary's FAIL line too, so the copy merges (absolute vs relative)", () => {
+  const r = jestRun(
+    log(
+      "FAIL /workspace/jest/src/a.test.ts",
+      "  ● test A",
+      "    boom",
+      "Summary of all failing tests",
+      " FAIL src/a.test.ts (5.787 s)",
+      "  ● test A",
+      "    boom",
+      SUITES,
+    ),
+  );
+  assert.deepEqual(r.names, ["test A"]);
+  assert.deepEqual(merged(r), [6]);
+});
+
+test("duration: different durations on the two FAIL lines give the same file", () => {
+  const r = jestRun(
+    log(
+      "FAIL /workspace/jest/src/a.test.ts (5.787 s)",
+      "  ● test A",
+      "    boom",
+      "Summary of all failing tests",
+      " FAIL src/a.test.ts (6.123 s)",
+      "  ● test A",
+      "    boom",
+      SUITES,
+    ),
+  );
+  assert.equal(r.failures[0].suiteFile, "/workspace/jest/src/a.test.ts");
+  assert.deepEqual(merged(r), [6]);
+});
+
+test("duration: a whole number of seconds is removed too", () => {
+  assert.equal(
+    jestRun(log("FAIL src/a.test.ts (5 s)", "  ● t", "    boom", SUITES)).failures[0].suiteFile,
+    "src/a.test.ts",
+  );
+});
+
+test("duration: other endings stay part of the path, and the copy is not merged", () => {
+  for (const ending of [" (5.787 ms)", " (slow)", " (5.787s)"]) {
+    const r = jestRun(
+      log(
+        `FAIL src/a.test.ts${ending}`,
+        "  ● test A",
+        "    boom",
+        "Summary of all failing tests",
+        " FAIL src/a.test.ts",
+        "  ● test A",
+        "    boom",
+        SUITES,
+      ),
+    );
+    assert.equal(r.failures[0].suiteFile, `src/a.test.ts${ending}`, ending);
+    assert.deepEqual(merged(r), [], ending);
+  }
+});
+
+test("duration: parentheses elsewhere in the path are untouched", () => {
+  const r = jestRun(log("FAIL src/(group)/a.test.ts", "  ● t", "    boom", SUITES));
+  assert.equal(r.failures[0].suiteFile, "src/(group)/a.test.ts");
+});
+
+test("duration: a project-name prefix is not removed (known limitation)", () => {
+  const r = jestRun(log("FAIL Core upload  admin/src/a.test.tsx (112.728 s)", "  ● t", "    boom", SUITES));
+  assert.equal(r.failures[0].suiteFile, "Core upload  admin/src/a.test.tsx");
+});

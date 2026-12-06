@@ -27,6 +27,9 @@ const TEST_PATH_RE = /^ ?(\S*[^\s/\\]\.(?:test|spec)\.(?:js|jsx|ts|tsx|mjs|cjs|m
 // reporter prints no newline after its dots, so other output is often glued on. This is
 // an observed pattern, not a Jest convention; the other conditions are in extractJest.
 const PROGRESS_RE = /^\.{2,}(?![./])/;
+// The time Jest adds after a slow test file on its FAIL line, as in `FAIL a.test.ts (5.787 s)`.
+// Only this observed form, anchored at the end; it is not part of the file's path.
+const FAIL_DURATION_RE = / \(\d+(?:\.\d+)? s\)$/;
 
 type FileContext = "none" | "fail" | "pass";
 
@@ -209,7 +212,8 @@ export function extractJest(
       const failMatch = FAIL_RE.exec(line);
       if (failMatch) {
         context = "fail";
-        currentFile = failMatch[1].trim();
+        // Used for FAIL lines in runs and in the summary alike, so both get the same path.
+        currentFile = failMatch[1].trim().replace(FAIL_DURATION_RE, "");
       } else if (PASS_RE.test(line)) {
         // The summary lists only failing files, so a PASS line means a new run has
         // started and summary mode is over.

@@ -423,6 +423,17 @@ line endings, then byte order marks, then color codes, then timestamps.
   text and changes nothing. Each accepted path is reported as
   `jest-path-as-file-header`. **Known limitations:** paths with spaces, and test
   files named another way, are not recognised.
+- **Duration on a FAIL line (added 2026-12-06, after the step 8c baseline):** Jest
+  adds the time after a slow test file, as in `FAIL e2e/x.test.ts (5.787 s)` (3 of
+  the 28 FAIL lines in the 49 logs). One trailing ` (N s)`, N a whole or decimal
+  number, is not part of the file's path. This applies to FAIL lines in a run and in
+  the summary alike, so a summary copy and its block get the same file. Only this
+  form is removed: `(5.787 ms)`, `(5.787s)` and `(slow)` stay part of the path.
+  Evidence text and line numbers are unchanged; only the internal file changes.
+  **Known limitations:** a file whose name really ends in ` (N s)` would lose it;
+  and a Jest project name before the path, as in `FAIL Core upload  admin/src/…`
+  (strapi), stays part of the path, because nothing in the line shows where the
+  name ends.
 - **Runs:** a `Test Suites:` line ends a Jest run, and the next line starts a new
   one. Each failure block and summary entry records its run, for the summary
   matching under "Duplicate removal". The run number is internal and never output.
