@@ -42,17 +42,33 @@ queries = []  # every API path called, in order, for collection-report.md
 summaries = []  # per workflow: runs returned, runs in window, logs, 1,000-limit flag
 API_SEARCH_LIMIT = 1000  # GitHub Docs, "List workflow runs for a workflow"
 NOT_AVAILABLE_RE = re.compile(rb"\(HTTP (?:404|410)\)")
+# Transient: a 5xx ("gh: Server Error (HTTP 502)") or a transport error, which gh prints as
+# 'Get "https://api.github.com/…": <reason>' (e.g. connection refused); no HTTP status then.
+TRANSIENT_RE = re.compile(r'\(HTTP 5\d\d\)|^Get "https://')
 ZIP_SIGNATURE = b"PK\x03\x04"  # the job-logs endpoint returns plain text; a ZIP stops the collection
 IN_PROGRESS = "COLLECTION-IN-PROGRESS"  # present while a collection runs; left behind if it stops part way
 USAGE = "usage: collect_holdout.py <out_dir> [--reserve jest|playwright]"
 
 
 def api_json(path):
-    queries.append(path)
-    r = subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=60)
-    if r.returncode != 0:
-        raise RuntimeError(f"API call failed: {path}: {r.stderr.strip()[:200]}")
-    return json.loads(r.stdout)
+    """A run or job listing call. Transient failures (HTTP 5xx, connection error, timeout)
+    are tried up to 3 times, 60 s apart, with the same path (dated note 2026-12-06 in
+    SELECTION.md). Any other error, malformed JSON or a missing field stops at once."""
+    for attempt in range(3):
+        if attempt:
+            time.sleep(60)
+        queries.append(path)
+        try:
+            r = subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=60)
+        except subprocess.TimeoutExpired:
+            error = "timed out after 60 s"
+            continue
+        if r.returncode == 0:
+            return json.loads(r.stdout)  # malformed JSON raises here and is not retried
+        error = r.stderr.strip()[:200]
+        if not TRANSIENT_RE.search(error):
+            raise RuntimeError(f"API call failed: {path}: {error}")
+    raise RuntimeError(f"API call failed 3 times: {path}: {error}")
 
 
 def all_pages(path, key):

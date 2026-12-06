@@ -188,3 +188,25 @@ Workflow files and the `package.json` / `project.json` / `runE2E.ts` files named
 on 2026-12-06 through the GitHub API (`GET /repos/{owner}/{repo}/contents/{path}`, on
 the default branch). For each job, the command was followed until it reaches `jest` or
 `playwright test`. No run or log was read.
+
+## Dated notes
+
+### 2026-12-06: retry for listing calls
+
+**What happened.** The first collection, at commit `9a41310`, stopped part way: GitHub
+returned `HTTP 502` while the collector listed the jobs of a twentyhq/twenty run. It had
+reached 4 of the 10 repositories. Downloads were retried (rule 6), but run and job
+listings were not. `COLLECTION-IN-PROGRESS` stayed in place, so the folder is not used.
+It is kept, renamed to `~/Downloads/flaky-finder-holdout-2026-12-06-partial-1/`, and
+none of its logs is opened.
+
+**Change.** Run and job listing calls (rules 1 and 4) are now tried up to 3 times, 60
+seconds apart, with the same path and page, only for transient failures: an HTTP 5xx, a
+transport error (connection refused or similar, with no HTTP status), or a timeout. Any
+other error (for example HTTP 401, 404 or 422), malformed JSON or a missing field stops
+the collection at once. If all 3 tries fail, the collection stops as before.
+
+**Unchanged.** The repositories, workflows, window, ordering, caps, job filter,
+download rules and thresholds. The whole collection is run again from the start into a
+new folder, by the same rules. A run rerun on GitHub since the first attempt is taken at
+its latest attempt then (rule 3).

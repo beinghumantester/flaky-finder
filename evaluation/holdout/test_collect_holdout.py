@@ -16,6 +16,8 @@ spec.loader.exec_module(ch)
 
 START, END = ch.WINDOW_START, ch.WINDOW_END
 LOG = b"x" * 600
+TIMEOUT, BAD_JSON, NO_FIELD = object(), object(), object()
+E502 = "gh: Server Error (HTTP 502)"
 
 
 def run(rid, created, attempt=1, conclusion="failure"):
@@ -28,14 +30,26 @@ def job(jid, name="test", conclusion="failure"):
 
 class FakeApi:
     """runs: list of run dicts; jobs: {(run_id, attempt): [job]}; logs: {job_id: [result, ...]}.
-    A log result is bytes (success) or a str (stderr of a failed call)."""
+    A log result is bytes (success) or a str (stderr of a failed call).
+    fail: [(path substring, result)] for listing calls, each used once, in order; result is a
+    stderr str, TIMEOUT, BAD_JSON or NO_FIELD."""
 
-    def __init__(self, runs, jobs, logs=None):
+    def __init__(self, runs, jobs, logs=None, fail=None):
         self.runs, self.jobs, self.logs, self.calls = runs, jobs, logs or {}, []
+        self.fail = list(fail or [])
 
     def __call__(self, args, **kw):
         path = args[2]
         self.calls.append(path)
+        if self.fail and self.fail[0][0] in path and "/logs" not in path:
+            result = self.fail.pop(0)[1]
+            if result is TIMEOUT:
+                raise subprocess.TimeoutExpired(args, kw.get("timeout"))
+            if result is BAD_JSON:
+                return subprocess.CompletedProcess(args, 0, "<html>not json", "")
+            if result is NO_FIELD:
+                return subprocess.CompletedProcess(args, 0, json.dumps({"total_count": 1}), "")
+            return subprocess.CompletedProcess(args, 1, "", result)
         m = re.search(r"[?&]page=(\d+)", path)
         page = int(m.group(1)) if m else 1
         if "/logs" in path:
@@ -132,6 +146,65 @@ class TestRuns(Base):
         runs = [run(i, "2026-12-01T00:00:00Z") for i in range(1, 1000)]
         self.collect(FakeApi(runs, {}))
         self.assertFalse(ch.summaries[0]["at_limit"])
+
+
+class TestListingRetry(Base):
+    RUNS = [run(1, "2026-12-01T00:00:00Z")]
+    JOBS = {(1, 1): [job(11)]}
+
+    def test_run_listing_502_once_then_succeeds_with_same_path(self):
+        api = FakeApi(self.RUNS, self.JOBS, fail=[("/workflows/", E502)])
+        manifest, _ = self.collect(api)
+        self.assertEqual(self.sleeps, [60])
+        self.assertEqual(api.calls[0], api.calls[1])  # same path and page on the retry
+        self.assertEqual(len(manifest), 1)
+
+    def test_job_listing_502_once_then_succeeds(self):
+        api = FakeApi(self.RUNS, self.JOBS, fail=[("/attempts/", E502)])
+        manifest, _ = self.collect(api)
+        job_calls = [c for c in api.calls if "/attempts/" in c]
+        self.assertEqual(job_calls[0], job_calls[1])
+        self.assertEqual(self.sleeps, [60])
+        self.assertEqual(len(manifest), 1)
+
+    def test_second_page_retried_without_restarting_pagination(self):
+        runs = [run(i, "2026-12-01T00:00:00Z") for i in range(1, 106)]
+        api = FakeApi(runs, {}, fail=[("&page=2", E502)])
+        self.collect(api)
+        pages = [c.rsplit("page=", 1)[1] for c in api.calls if "/workflows/" in c]
+        self.assertEqual(pages, ["1", "2", "2", "3"])
+        self.assertEqual(ch.summaries[0]["returned"], 105)
+
+    def test_timeout_and_transport_error_are_retried(self):
+        transport = 'Get "https://api.github.com/x": dial tcp 1.2.3.4:443: connect: connection refused'
+        api = FakeApi(self.RUNS, self.JOBS, fail=[("/workflows/", TIMEOUT), ("/workflows/", transport)])
+        manifest, _ = self.collect(api)
+        self.assertEqual(self.sleeps, [60, 60])
+        self.assertEqual(len(manifest), 1)
+
+    def test_three_failures_stop_the_collection(self):
+        api = FakeApi(self.RUNS, self.JOBS, fail=[("/attempts/", E502)] * 3)
+        with self.assertRaises(RuntimeError) as e:
+            self.collect(api)
+        self.assertIn("failed 3 times", str(e.exception))
+        self.assertEqual(self.sleeps, [60, 60])
+
+    def test_permanent_errors_are_not_retried(self):
+        for err in ("gh: Bad credentials (HTTP 401)", "gh: Not Found (HTTP 404)", "gh: Validation Failed (HTTP 422)"):
+            self.sleeps.clear()
+            with self.assertRaises(RuntimeError):
+                self.collect(FakeApi(self.RUNS, self.JOBS, fail=[("/workflows/", err)]))
+            self.assertEqual(self.sleeps, [], err)
+
+    def test_malformed_json_is_not_retried(self):
+        with self.assertRaises(json.JSONDecodeError):
+            self.collect(FakeApi(self.RUNS, self.JOBS, fail=[("/workflows/", BAD_JSON)]))
+        self.assertEqual(self.sleeps, [])
+
+    def test_missing_field_is_not_retried(self):
+        with self.assertRaises(KeyError):
+            self.collect(FakeApi(self.RUNS, self.JOBS, fail=[("/attempts/", NO_FIELD)]))
+        self.assertEqual(self.sleeps, [])
 
 
 class TestCaps(Base):
@@ -298,6 +371,14 @@ class TestMain(Base):
         self.assertIn("ZIP archive", str(e.exception))
         self.assertTrue(os.path.exists(os.path.join(out, ch.IN_PROGRESS)))
         self.assertEqual(os.listdir(os.path.join(out, "logs", "jest")), [])  # the archive is not saved
+        self.assertFalse(os.path.exists(os.path.join(out, "manifest.json")))
+
+    def test_listing_failing_three_times_leaves_marker(self):
+        out = os.path.join(self.tmp, "fresh")
+        api = FakeApi([run(1, "2026-12-01T00:00:00Z")], {(1, 1): [job(11)]}, fail=[("/attempts/", E502)] * 3)
+        with self.assertRaises(RuntimeError):
+            self.main([out], api)
+        self.assertTrue(os.path.exists(os.path.join(out, ch.IN_PROGRESS)))
         self.assertFalse(os.path.exists(os.path.join(out, "manifest.json")))
 
     def test_complete_collection_removes_marker_and_escapes_job_names(self):
