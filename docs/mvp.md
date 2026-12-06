@@ -237,3 +237,65 @@ threshold changes. The scoring script is `evaluation/score-extraction.ts`.
      invalid input.
    - "Blank" is decided on the log after the same cleaning the tool applies (timestamps
      and colour codes removed).
+
+### 2026-12-06: step 8 results, fixes, and freeze before the holdout
+
+Recorded after the step 8 baseline, the fixes it led to, and an official rerun of the
+development set. No threshold changes. Scoring script `c33c21e` and labels `ecc6c16`
+are the same in every run below.
+
+1. **Baseline** (tool code `733900d`): precision 42/56 (75.0%), recall 42/47 (89.4%),
+   evidence 42/42, duplicate handling 57/61 (93.4%). Three extraction problems were
+   found: Jest output quoted in multi-line `##[error]` annotations was read as
+   failures; jestjs/jest's retry runs introduce a failure with a bare test-file path
+   instead of a `FAIL` line, so the failure was missed; a Playwright test name kept
+   the reporter's `─` padding.
+2. **Fixes**, each designed, reviewed, tested and measured on the development set on
+   its own, in this order (rules in
+   [the extraction design](design/failure-evidence-boundaries.md)):
+   - `64d56ce` Jest markers inside multi-line `##[` annotations are annotation text.
+   - `2042218` a test-file path before a failure bullet acts as its `FAIL` line; a
+     summary entry merges only with one failure of its own run, same file, same text.
+   - `89e50c8` a dot-reporter progress line ends a Jest block; the excluded range is
+     reported (`jest-progress-line-ends-block`, with the new optional `endLine`).
+   - `35ab045` the duration on a Jest `FAIL` line is not part of the file's path.
+   - `9471182` Playwright's padding after a 100-column header is not part of the name.
+   - `4cd2bf2` the DNS release gate: `ENOTFOUND` must be a whole word, so
+     `ModuleNotFoundError` and `FileNotFoundError` no longer give a DNS environment
+     verdict (ruleset version 2). Order step 2 above.
+3. **Official development-set run at `4cd2bf2`:** precision 47/47, recall 47/47,
+   evidence 47/47, duplicate handling 61/61. Against the baseline, 7 of 49 outputs
+   changed (the 4 jestjs logs, 1 Playwright log, and the 2 logs with false DNS
+   matches), and every change was inspected. The known `ModuleNotFoundError` case
+   now gives `UNVERIFIED`. Run records are kept outside the repository, because they
+   contain log text.
+4. **What this does not show.** Every fix above was designed against these 49 logs,
+   so 100% here measures the fixes on the logs that shaped them, not accuracy on new
+   logs. The development set contains no real DNS failure: DNS detection is covered
+   by tests only. The Jest and Playwright samples stay below 10 labelled failures, so
+   their recall is not decided.
+5. **Freeze.** From this amendment until the holdout has run once, the evaluated tool
+   code (`4cd2bf2`, the whole tool, CLI included), its extraction logic and
+   classification rules, the scoring script, the development labels, this evaluation
+   contract and the thresholds are frozen. If something must change before the
+   holdout run, it is recorded here first with the reason, and the development set is
+   rerun. The new tool version is then frozen again, by commit, before the holdout
+   runs, and the holdout labels stay unseen during that change. A change made because
+   of a holdout result makes the holdout a development set, as "Datasets" says:
+   problems the holdout shows are recorded as findings, not fixed before it is scored.
+6. **Holdout, next.** 20 to 30 new logs, chosen by repository and framework only,
+   never by running the tool first. The chosen repositories and log file names, with
+   the logs' checksums, are recorded before the tool runs. At least 10 labelled Jest
+   failures and 10 labelled Playwright failures, counted as labelled failures, not as
+   logs. Labels are written and committed before the tool runs on any of these logs.
+   The holdout is run once, at the frozen code. Its report gives the number of
+   labelled failures per framework, and each framework's results separately; a
+   framework below 10 labelled failures stays "sample too small to decide".
+7. **Open questions, after the holdout:**
+   - Error-code boundaries: check whether `ECONNRESET`, `EADDRINUSE`, `ETIMEDOUT` and
+     the other error-code rules can match inside unrelated words or ordinary text.
+     Review each rule against real log examples before changing its pattern, each as
+     its own change.
+   - Jest: a project name before the path on a `FAIL` line (`FAIL Core upload  admin/…`)
+     stays part of the file's path.
+   - Playwright: header padding at a width other than 100 stays in the name.
