@@ -385,8 +385,8 @@ line endings, then byte order marks, then color codes, then timestamps.
   This rule is for Jest only. It is not a general rule for other runners.
 - **Indentation is necessary, not sufficient.** A correctly indented line still
   has to mean a failure, as the next two rules state.
-- **Context:** a `●` line counts only under a `FAIL <file>` line or inside
-  `Summary of all failing tests`.
+- **Context:** a `●` line counts only under a `FAIL <file>` line, under a
+  test-file path header (below), or inside `Summary of all failing tests`.
 - **Not failures:** `Console` and `Validation Warning` blocks, whatever their
   indentation and whether they are under `FAIL` or `PASS`.
 - **Block end:** the next `●`, `FAIL` or `PASS` line, `Test Suites:`,
@@ -408,6 +408,29 @@ line endings, then byte order marks, then color codes, then timestamps.
   Only the Jest extractor reads these spans; cleaning and the other extractors are
   unchanged. **Known limitation:** a log without timestamps has no such spans, so an
   unindented nested run quoted in an annotation is still read as markers there.
+- **Test-file path as file header (added 2026-12-06, after the step 8c baseline):**
+  in jestjs/jest's retry runs, a failure is introduced by a bare path such as
+  `/Users/runner/work/jest/jest/e2e/__tests__/x.test.ts` instead of a `FAIL` line,
+  so its `●` line was dropped as having no failure context. Such a line acts as
+  `FAIL <path>` only when all of these hold:
+  1. the line is only the path, with at most 1 leading space,
+  2. the file name ends in `.test.` or `.spec.` plus a JS or TS extension,
+  3. the next non-blank line is a failure bullet (`●` with up to 2 leading spaces,
+     not `Console` or `Validation Warning`), and
+  4. neither line is inside an annotation span.
+
+  The check happens before any state changes, so a path that fails it is ordinary
+  text and changes nothing. Each accepted path is reported as
+  `jest-path-as-file-header`. **Known limitations:** paths with spaces, and test
+  files named another way, are not recognised.
+- **Runs:** a `Test Suites:` line ends a Jest run, and the next line starts a new
+  one. Each failure block and summary entry records its run, for the summary
+  matching under "Duplicate removal". The run number is internal and never output.
+- **Known limitation (block end):** a block runs to the next marker, so reporter
+  progress lines printed after a failure (seen in jestjs/jest as dot lines with
+  `[SKIP]` notes) end up inside it. Its text then differs from the summary copy, so
+  the copy is not merged, and the span is wider than the failure. Not yet fixed;
+  any change to where a block ends needs its own design and review.
 
 ### Playwright
 
@@ -449,7 +472,22 @@ Known re-report structures:
   `possible-duplicate`. The rule is checked against other logs in step 8 before
   it is widened.
 - **Jest summary:** an entry in `Summary of all failing tests` repeats an earlier
-  failure by definition.
+  failure by definition. Which failure is decided conservatively (updated
+  2026-12-06, after the step 8c baseline). A candidate is an earlier failure block
+  with all three:
+  1. **the same run:** a retried run prints byte-identical blocks, so an entry
+     never matches a block from another run, and an entry with no known run
+     matches nothing;
+  2. **the same file:** paths compare case-sensitively, with `\` read as `/`. They
+     match if equal, or if one is absolute and the other relative and the absolute
+     one ends with `/` plus the relative one. The relative one must include a
+     folder, so a bare file name never matches. Two absolute paths, or two
+     relative ones, must be equal. A missing path is unknown and never matches;
+  3. **identical text,** after cleaning, with no further normalization.
+
+  One candidate: the entry is merged into it (`duplicate-failure-block`). None:
+  the entry is kept. Several: the entry is kept, nothing is chosen, and an
+  `ambiguous-summary-match` diagnostic lists every candidate's start line.
 
 What `airflow` shows: one `test session starts` at line 13902. The closing line
 at 15713 is `3 failed, 18819 passed, 1269 skipped, 1 xfailed, 2 warnings in
