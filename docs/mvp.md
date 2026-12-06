@@ -195,4 +195,45 @@ Per framework, with counts:
 
 ## Amendments
 
-None yet.
+### 2026-12-06: labelling decisions and scoring details, before the step 8 run
+
+Recorded after the per-failure labels were signed off and before any scoring run. No
+threshold changes. The scoring script is `evaluation/score-extraction.ts`.
+
+1. **Test name.** A name matches when it equals the label's `testName` (the runner's
+   own id, such as pytest's node id) or its `headerName` (the name in the failure's
+   own header), after trimming. Reason: the runners print both forms, and the label
+   file records both.
+2. **Labelled as ambiguous, so left out of precision and recall:** pytest rerun
+   `FLAKES (original error)` sections, pytest collection errors, the second and third
+   attempts of a job-level retry action (labelled as repeats of the first), and
+   Playwright tests listed as `flaky`. A repeat of an ambiguous label is ambiguous too.
+3. **Repeats.** GitHub `##[error]` annotations, summary entries and reprints are
+   labels with `repeatOf`. They are not failures and are not in recall. An extracted
+   failure that matches only a repeat is a **duplicate**. It stays in the precision
+   denominator, as "Extraction precision" above requires, and is reported in its own
+   count and under duplicate handling. Playwright's own `Retry #N` sections are part
+   of one failure.
+4. **One to one.** Matches are decided from the connected groups of candidate pairs
+   (extracted failure and certain, non-repeat label), using the table in "Matching an
+   extracted failure to a label". Input order never changes a result. Evidence is
+   scored only for matched failures.
+5. **Readings of existing text**, fixed now so they cannot be chosen after the results:
+   - "Another labelled failure's range" in "Correct evidence" means any other label in
+     the same log, repeats included.
+   - Extraction precision, recall and evidence attribution are decided on all three
+     frameworks together, **micro-aggregated**: counts are pooled, then divided (for
+     example 90/100, 9/10 and 8/10 give 107/120), never an average of the framework
+     percentages. Each framework's numbers are still reported separately, and its
+     recall is decided against 85% when it has at least 10 labelled failures.
+   - Duplicate handling counts, as one case each: every certain repeat label (correct
+     when no extracted failure is reported for it alone), and every certain failure
+     occurrence that shares its test name with another certain failure in the same log
+     and framework (correct only when it gets its own separate match). Three such
+     failures are three cases, not three pairs.
+   - Primary evidence counts only where it lies inside the extracted span, so an
+     evidence segment outside its own span makes the evidence incorrect. A malformed
+     span or segment (not whole line numbers from 1, or start after end) is rejected as
+     invalid input.
+   - "Blank" is decided on the log after the same cleaning the tool applies (timestamps
+     and colour codes removed).
