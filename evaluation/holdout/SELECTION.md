@@ -242,3 +242,19 @@ Playwright logs). Its output has no error and no exit line. It is kept, renamed 
 `~/Downloads/flaky-finder-holdout-2026-12-06-partial-4/`, with its output; no log in it
 is opened. Nothing in the collector or the rules changed: the fifth collection runs the
 collector as committed in `dcf5285`, from the start, into a new folder.
+
+### 2026-12-08: fifth collection stopped by a GitHub outage
+
+The fifth collection (collector unchanged since `dcf5285`, started
+2026-12-08T15:56:20Z) stopped while listing the jobs of a twentyhq/twenty run: the call
+returned `gh: Server Error (HTTP 502)` three times, 60 seconds apart, so the retry from
+the 2026-12-06 note worked as written and then stopped the collection. The same call
+succeeded three times about 20 minutes later. It is kept, renamed to
+`~/Downloads/flaky-finder-holdout-2026-12-06-partial-5/`, with its output; no log in it
+is opened. Nothing in the collector or the rules changed for the sixth collection.
+
+The counts of failed runs in the window are not fixed between collections:
+across the collections whose output was kept, prettier/prettier ranged from 26 to 28
+and mattermost/mattermost from 37 to 40. Runs created in the window can still be rerun on GitHub,
+which changes their latest attempt and result (rule 3). The collection that completes
+is the one used, and its recorded run, attempt and job ids fix the set.
