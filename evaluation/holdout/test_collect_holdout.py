@@ -182,6 +182,22 @@ class TestListingRetry(Base):
         self.assertEqual(self.sleeps, [60, 60])
         self.assertEqual(len(manifest), 1)
 
+    def test_stream_reset_is_retried_with_same_path(self):
+        reset = "stream error: stream ID 1; CANCEL; received from peer"  # seen 2026-12-08
+        api = FakeApi(self.RUNS, self.JOBS, fail=[("/attempts/", reset)])
+        manifest, _ = self.collect(api)
+        job_calls = [c for c in api.calls if "/attempts/" in c]
+        self.assertEqual(job_calls[0], job_calls[1])
+        self.assertEqual(self.sleeps, [60])
+        self.assertEqual(len(manifest), 1)
+
+    def test_other_stream_error_text_is_not_retried(self):
+        for err in ("stream error: unknown", "gh: stream error: stream ID 1; CANCEL"):
+            self.sleeps.clear()
+            with self.assertRaises(RuntimeError):
+                self.collect(FakeApi(self.RUNS, self.JOBS, fail=[("/attempts/", err)]))
+            self.assertEqual(self.sleeps, [], err)
+
     def test_three_failures_stop_the_collection(self):
         api = FakeApi(self.RUNS, self.JOBS, fail=[("/attempts/", E502)] * 3)
         with self.assertRaises(RuntimeError) as e:

@@ -44,7 +44,8 @@ API_SEARCH_LIMIT = 1000  # GitHub Docs, "List workflow runs for a workflow"
 NOT_AVAILABLE_RE = re.compile(rb"\(HTTP (?:404|410)\)")
 # Transient: a 5xx ("gh: Server Error (HTTP 502)") or a transport error, which gh prints as
 # 'Get "https://api.github.com/…": <reason>' (e.g. connection refused); no HTTP status then.
-TRANSIENT_RE = re.compile(r'\(HTTP 5\d\d\)|^Get "https://')
+# Also an HTTP/2 stream reset, seen 2026-12-08 as "stream error: stream ID 1; CANCEL; received from peer".
+TRANSIENT_RE = re.compile(r'\(HTTP 5\d\d\)|^Get "https://|^stream error: stream ID \d+; ')
 ZIP_SIGNATURE = b"PK\x03\x04"  # the job-logs endpoint returns plain text; a ZIP stops the collection
 IN_PROGRESS = "COLLECTION-IN-PROGRESS"  # present while a collection runs; left behind if it stops part way
 USAGE = "usage: collect_holdout.py <out_dir> [--reserve jest|playwright]"

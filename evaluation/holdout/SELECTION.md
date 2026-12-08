@@ -210,3 +210,26 @@ the collection at once. If all 3 tries fail, the collection stops as before.
 download rules and thresholds. The whole collection is run again from the start into a
 new folder, by the same rules. A run rerun on GitHub since the first attempt is taken at
 its latest attempt then (rule 3).
+
+### 2026-12-08: retry for a stream reset
+
+**What happened.** The second collection, at commit `6af49fc`, stopped part way, with
+12 Jest logs and 0 Playwright logs. Its error output was not saved, so its cause is not
+known. It is kept, renamed to `~/Downloads/flaky-finder-holdout-2026-12-06-partial-2/`.
+The third collection, at the same commit, with its output saved, stopped while listing
+the jobs of a payloadcms/payload run, with this error from `gh`:
+`stream error: stream ID 1; CANCEL; received from peer`. This is a transient failure,
+but the retry did not recognise this format, so the collection stopped at once. It had
+12 Jest logs and 3 Playwright logs. It is kept, renamed to
+`~/Downloads/flaky-finder-holdout-2026-12-06-partial-3/`, with its saved output. No log
+in either folder is opened.
+
+**Change.** Errors that start with `stream error: stream ID <number>; ` are now also
+treated as transient, so they are tried up to 3 times, 60 seconds apart, with the same
+path and page, as the 2026-12-06 note describes. Only this observed format was added.
+
+**Unchanged.** The repositories, workflows, window, ordering, caps, job filter,
+download rules, thresholds, the 3-try limit and the 60-second wait. Other errors (for
+example HTTP 401, 404 or 422), malformed JSON or a missing field still stop the
+collection at once. The whole collection is run again from the start into a new folder,
+by the same rules, and no log from a partial folder is reused.
