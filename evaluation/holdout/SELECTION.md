@@ -233,3 +233,12 @@ download rules, thresholds, the 3-try limit and the 60-second wait. Other errors
 example HTTP 401, 404 or 422), malformed JSON or a missing field still stop the
 collection at once. The whole collection is run again from the start into a new folder,
 by the same rules, and no log from a partial folder is reused.
+
+### 2026-12-08: fourth collection stopped by a shutdown
+
+The fourth collection, at commit `dcf5285`, started 2026-12-08T02:37:32Z, was stopped
+when the laptop shut down, while it collected payloadcms/payload (12 Jest and 3
+Playwright logs). Its output has no error and no exit line. It is kept, renamed to
+`~/Downloads/flaky-finder-holdout-2026-12-06-partial-4/`, with its output; no log in it
+is opened. Nothing in the collector or the rules changed: the fifth collection runs the
+collector as committed in `dcf5285`, from the start, into a new folder.
