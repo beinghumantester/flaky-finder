@@ -155,7 +155,7 @@ class TestListingRetry(Base):
     def test_run_listing_502_once_then_succeeds_with_same_path(self):
         api = FakeApi(self.RUNS, self.JOBS, fail=[("/workflows/", E502)])
         manifest, _ = self.collect(api)
-        self.assertEqual(self.sleeps, [60])
+        self.assertEqual(self.sleeps, [10])
         self.assertEqual(api.calls[0], api.calls[1])  # same path and page on the retry
         self.assertEqual(len(manifest), 1)
 
@@ -164,7 +164,7 @@ class TestListingRetry(Base):
         manifest, _ = self.collect(api)
         job_calls = [c for c in api.calls if "/attempts/" in c]
         self.assertEqual(job_calls[0], job_calls[1])
-        self.assertEqual(self.sleeps, [60])
+        self.assertEqual(self.sleeps, [10])
         self.assertEqual(len(manifest), 1)
 
     def test_second_page_retried_without_restarting_pagination(self):
@@ -179,7 +179,7 @@ class TestListingRetry(Base):
         transport = 'Get "https://api.github.com/x": dial tcp 1.2.3.4:443: connect: connection refused'
         api = FakeApi(self.RUNS, self.JOBS, fail=[("/workflows/", TIMEOUT), ("/workflows/", transport)])
         manifest, _ = self.collect(api)
-        self.assertEqual(self.sleeps, [60, 60])
+        self.assertEqual(self.sleeps, [10, 10])
         self.assertEqual(len(manifest), 1)
 
     def test_stream_reset_is_retried_with_same_path(self):
@@ -188,7 +188,7 @@ class TestListingRetry(Base):
         manifest, _ = self.collect(api)
         job_calls = [c for c in api.calls if "/attempts/" in c]
         self.assertEqual(job_calls[0], job_calls[1])
-        self.assertEqual(self.sleeps, [60])
+        self.assertEqual(self.sleeps, [10])
         self.assertEqual(len(manifest), 1)
 
     def test_other_stream_error_text_is_not_retried(self):
@@ -198,12 +198,19 @@ class TestListingRetry(Base):
                 self.collect(FakeApi(self.RUNS, self.JOBS, fail=[("/attempts/", err)]))
             self.assertEqual(self.sleeps, [], err)
 
-    def test_three_failures_stop_the_collection(self):
-        api = FakeApi(self.RUNS, self.JOBS, fail=[("/attempts/", E502)] * 3)
+    def test_eight_failures_stop_the_collection(self):
+        api = FakeApi(self.RUNS, self.JOBS, fail=[("/attempts/", E502)] * 8)
         with self.assertRaises(RuntimeError) as e:
             self.collect(api)
-        self.assertIn("failed 3 times", str(e.exception))
-        self.assertEqual(self.sleeps, [60, 60])
+        self.assertIn("failed 8 times", str(e.exception))
+        self.assertEqual(self.sleeps, [10] * 7)
+        self.assertEqual(len([c for c in api.calls if "/attempts/" in c]), 8)
+
+    def test_seven_failures_then_success_continues(self):
+        api = FakeApi(self.RUNS, self.JOBS, fail=[("/attempts/", E502)] * 7)
+        manifest, _ = self.collect(api)
+        self.assertEqual(self.sleeps, [10] * 7)
+        self.assertEqual(len(manifest), 1)
 
     def test_permanent_errors_are_not_retried(self):
         for err in ("gh: Bad credentials (HTTP 401)", "gh: Not Found (HTTP 404)", "gh: Validation Failed (HTTP 422)"):
@@ -389,9 +396,9 @@ class TestMain(Base):
         self.assertEqual(os.listdir(os.path.join(out, "logs", "jest")), [])  # the archive is not saved
         self.assertFalse(os.path.exists(os.path.join(out, "manifest.json")))
 
-    def test_listing_failing_three_times_leaves_marker(self):
+    def test_listing_failing_eight_times_leaves_marker(self):
         out = os.path.join(self.tmp, "fresh")
-        api = FakeApi([run(1, "2026-12-01T00:00:00Z")], {(1, 1): [job(11)]}, fail=[("/attempts/", E502)] * 3)
+        api = FakeApi([run(1, "2026-12-01T00:00:00Z")], {(1, 1): [job(11)]}, fail=[("/attempts/", E502)] * 8)
         with self.assertRaises(RuntimeError):
             self.main([out], api)
         self.assertTrue(os.path.exists(os.path.join(out, ch.IN_PROGRESS)))

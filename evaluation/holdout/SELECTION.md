@@ -258,3 +258,28 @@ across the collections whose output was kept, prettier/prettier ranged from 26 t
 and mattermost/mattermost from 37 to 40. Runs created in the window can still be rerun on GitHub,
 which changes their latest attempt and result (rule 3). The collection that completes
 is the one used, and its recorded run, attempt and job ids fix the set.
+
+### 2026-12-10: sixth collection stopped; more, shorter retries for listing calls
+
+The sixth collection (collector unchanged since `dcf5285`, started 2026-12-08T16:33:21Z)
+stopped the same way as the fifth, on a different twentyhq/twenty run:
+`API call failed 3 times: repos/twentyhq/twenty/actions/runs/46466433722/attempts/1/jobs?per_page=100&page=1: gh: Server Error (HTTP 502)`.
+It is kept, renamed to `~/Downloads/flaky-finder-holdout-2026-12-06-partial-6/`, with its
+output; no log in it is opened.
+
+**Measured on 2026-12-08.** Repeating job listing calls (no logs downloaded):
+twentyhq/twenty failed 6 of 30 times with `HTTP 502` (5 of 20 on one run, 1 of 10 on
+another), with replies taking 4 to 12 seconds; a babel/babel run failed 0 of 10 times.
+So the failures are intermittent, not an outage. With about 700 twentyhq/twenty listing
+calls per collection and about 1 in 5 failing, 3 tries in a row fail on about 0.8% of
+calls, about 5 to 6 times per collection, so the 2026-12-06 retry cannot reliably finish.
+
+**Change.** Run and job listing calls (rules 1 and 4) are now tried up to 8 times,
+10 seconds apart (`LIST_TRIES`, `LIST_WAIT` in the collector). At 1 in 5, 8 failures in a
+row is about 1 in 400,000 per call. Which errors are retried is unchanged
+(`TRANSIENT_RE`, timeouts); other errors, malformed JSON and a missing field still stop at
+once. If all 8 tries fail, the collection stops as before.
+
+**Unchanged.** Downloads (rule 6: 3 tries, 60 seconds apart), the window, repositories,
+workflows, caps, sort order, outcomes and every other rule. The seventh collection starts
+again from the beginning in a fresh folder.

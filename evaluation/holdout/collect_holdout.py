@@ -48,16 +48,21 @@ NOT_AVAILABLE_RE = re.compile(rb"\(HTTP (?:404|410)\)")
 TRANSIENT_RE = re.compile(r'\(HTTP 5\d\d\)|^Get "https://|^stream error: stream ID \d+; ')
 ZIP_SIGNATURE = b"PK\x03\x04"  # the job-logs endpoint returns plain text; a ZIP stops the collection
 IN_PROGRESS = "COLLECTION-IN-PROGRESS"  # present while a collection runs; left behind if it stops part way
+# Listing calls only (dated note 2026-12-10): twenty job listings failed ~1 in 5 times on
+# 2026-12-08, so 3 tries 60 s apart stopped runs 5 and 6. Downloads keep 3 tries, 60 s apart.
+LIST_TRIES = 8
+LIST_WAIT = 10  # seconds between listing tries
 USAGE = "usage: collect_holdout.py <out_dir> [--reserve jest|playwright]"
 
 
 def api_json(path):
     """A run or job listing call. Transient failures (HTTP 5xx, connection error, timeout)
-    are tried up to 3 times, 60 s apart, with the same path (dated note 2026-12-06 in
-    SELECTION.md). Any other error, malformed JSON or a missing field stops at once."""
-    for attempt in range(3):
+    are tried up to LIST_TRIES times, LIST_WAIT s apart, with the same path (dated notes
+    2026-12-06 and 2026-12-10 in SELECTION.md). Any other error, malformed JSON or a missing
+    field stops at once."""
+    for attempt in range(LIST_TRIES):
         if attempt:
-            time.sleep(60)
+            time.sleep(LIST_WAIT)
         queries.append(path)
         try:
             r = subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=60)
@@ -69,7 +74,7 @@ def api_json(path):
         error = r.stderr.strip()[:200]
         if not TRANSIENT_RE.search(error):
             raise RuntimeError(f"API call failed: {path}: {error}")
-    raise RuntimeError(f"API call failed 3 times: {path}: {error}")
+    raise RuntimeError(f"API call failed {LIST_TRIES} times: {path}: {error}")
 
 
 def all_pages(path, key):
