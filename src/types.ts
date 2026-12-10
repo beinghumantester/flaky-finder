@@ -74,6 +74,13 @@ export interface Failure {
    * location in `testName` and do not set this.
    */
   suiteFile?: string;
+  /**
+   * Which Jest run printed this observation (Jest only): 0 for the first, plus one
+   * after each `Test Suites:` line. A summary entry repeats only a failure of its own
+   * run, so merge.ts matches within one run. Internal matching data like `suiteFile`:
+   * never part of identity elsewhere, never copied onto AnalysisResult or any public output.
+   */
+  jestRun?: number;
 }
 
 /** Something extraction declined to treat as a failure. Never read by the classifier. */
@@ -83,6 +90,11 @@ export interface Diagnostic {
   message: string;
   /** 1-based line in the original log. */
   line?: number;
+  /**
+   * Only for a diagnostic about a range of lines: the range's last line, 1-based in the
+   * original log and inclusive, so the range is line..endLine.
+   */
+  endLine?: number;
   /** Internal only: it may hold anything, so it must never reach user-facing output. */
   text?: string;
 }
@@ -172,6 +184,8 @@ export interface PublicDiagnostic {
   code: string;
   message: string;
   line?: number;
+  /** Last line of an inclusive range line..endLine; only on diagnostics that describe one. */
+  endLine?: number;
 }
 
 export interface AnalysisResult {

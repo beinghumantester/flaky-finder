@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { cleanLog, stripAnsi } from "../src/log-cleaning.js";
+import { annotationContinuationSpans, cleanLog, stripAnsi } from "../src/log-cleaning.js";
 import { parseLog } from "../src/parser.js";
 import { parseJUnitXml } from "../src/junit-parser.js";
 import { classifyWithRules } from "../src/rules.js";
@@ -101,4 +101,46 @@ test("every bundled fixture keeps its line count through cleaning", () => {
     const raw = readFileSync(`fixtures/${file}`, "utf8");
     assert.equal(cleanLog(raw).split("\n").length, raw.split("\n").length, file);
   }
+});
+
+// ---- multi-line GitHub Actions annotations ----
+
+const T = "2026-11-03T12:09:30.8405940Z ";
+
+test("annotation continuation: lines with no timestamp after a timestamped ##[ line, blank lines included", () => {
+  const raw = [T + "before", T + "##[error]expect(x)", "", "Expected: 1", "FAIL a.test.js", T + "after"].join("\n");
+  assert.deepEqual(annotationContinuationSpans(raw), [{ startLine: 3, endLine: 5 }]);
+});
+
+test("annotation continuation: two annotations in a row are bounded separately", () => {
+  const raw = [T + "##[error]first", "body 1", T + "##[error]second", "body 2a", "body 2b", T + "x"].join("\n");
+  assert.deepEqual(annotationContinuationSpans(raw), [
+    { startLine: 2, endLine: 2 },
+    { startLine: 4, endLine: 5 },
+  ]);
+});
+
+test("annotation continuation: an annotation at the end of the log runs to the last line", () => {
+  const lines = [T + "x", T + "##[error]last", "body 1", "body 2"];
+  assert.deepEqual(annotationContinuationSpans(lines.join("\n")), [{ startLine: 3, endLine: 4 }]);
+  assert.deepEqual(annotationContinuationSpans(lines.join("\n") + "\n"), [{ startLine: 3, endLine: 4 }]);
+});
+
+test("annotation continuation: a line with no timestamp after an ordinary line is not annotation text", () => {
+  const raw = [T + "##[error]one line", T + "ordinary message", "continues without a timestamp", T + "x"].join("\n");
+  assert.deepEqual(annotationContinuationSpans(raw), []);
+});
+
+test("annotation continuation: a log without timestamps has no spans", () => {
+  assert.deepEqual(annotationContinuationSpans(["##[error]boom", "FAIL a.test.js", "  ● t"].join("\n")), []);
+});
+
+test("annotation continuation: CRLF, a byte order mark and color codes do not hide the structure", () => {
+  const raw = ["\ufeff" + T + "\x1b[31m##[error]boom", "body", T + "x"].join("\r\n");
+  assert.deepEqual(annotationContinuationSpans(raw), [{ startLine: 2, endLine: 2 }]);
+});
+
+test("annotation continuation: cleanLog output is unchanged, so other extractors see the same lines", () => {
+  const raw = [T + "##[error]boom", "FAIL a.test.js", T + "x"].join("\n");
+  assert.equal(cleanLog(raw), ["##[error]boom", "FAIL a.test.js", "x"].join("\n"));
 });

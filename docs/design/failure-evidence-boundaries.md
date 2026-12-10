@@ -385,8 +385,8 @@ line endings, then byte order marks, then color codes, then timestamps.
   This rule is for Jest only. It is not a general rule for other runners.
 - **Indentation is necessary, not sufficient.** A correctly indented line still
   has to mean a failure, as the next two rules state.
-- **Context:** a `●` line counts only under a `FAIL <file>` line or inside
-  `Summary of all failing tests`.
+- **Context:** a `●` line counts only under a `FAIL <file>` line, under a
+  test-file path header (below), or inside `Summary of all failing tests`.
 - **Not failures:** `Console` and `Validation Warning` blocks, whatever their
   indentation and whether they are under `FAIL` or `PASS`.
 - **Block end:** the next `●`, `FAIL` or `PASS` line, `Test Suites:`,
@@ -398,12 +398,95 @@ line endings, then byte order marks, then color codes, then timestamps.
   sessions. They are indented 4 or more spaces, so they stay in the outer block.
 - **Risk to check:** a real failure printed with no `FAIL` line would be lost.
   The comparison run must report every `●` line this rule drops.
+- **Annotation text (added 2026-12-06, after the step 8c baseline):** a GitHub
+  Actions `##[...]` command can carry a multi-line message, and only its first line
+  has a timestamp. In jestjs/jest, `##[error]` repeats an assertion message that
+  quotes a nested Jest run **without indentation**, so the indentation rule above
+  cannot see it is nested. Lines that continue such a message (no timestamp, after a
+  timestamped `##[` line, up to the next timestamped line or the end of the log) are
+  never Jest markers. Each skipped marker is reported as `jest-marker-in-annotation`.
+  Only the Jest extractor reads these spans; cleaning and the other extractors are
+  unchanged. **Known limitation:** a log without timestamps has no such spans, so an
+  unindented nested run quoted in an annotation is still read as markers there.
+- **Test-file path as file header (added 2026-12-06, after the step 8c baseline):**
+  in jestjs/jest's retry runs, a failure is introduced by a bare path such as
+  `/Users/runner/work/jest/jest/e2e/__tests__/x.test.ts` instead of a `FAIL` line,
+  so its `●` line was dropped as having no failure context. Such a line acts as
+  `FAIL <path>` only when all of these hold:
+  1. the line is only the path, with at most 1 leading space,
+  2. the file name ends in `.test.` or `.spec.` plus a JS or TS extension,
+  3. the next non-blank line is a failure bullet (`●` with up to 2 leading spaces,
+     not `Console` or `Validation Warning`), and
+  4. neither line is inside an annotation span.
+
+  The check happens before any state changes, so a path that fails it is ordinary
+  text and changes nothing. Each accepted path is reported as
+  `jest-path-as-file-header`. **Known limitations:** paths with spaces, and test
+  files named another way, are not recognised.
+- **Duration on a FAIL line (added 2026-12-06, after the step 8c baseline):** Jest
+  adds the time after a slow test file, as in `FAIL e2e/x.test.ts (5.787 s)` (3 of
+  the 28 FAIL lines in the 49 logs). One trailing ` (N s)`, N a whole or decimal
+  number, is not part of the file's path. This applies to FAIL lines in a run and in
+  the summary alike, so a summary copy and its block get the same file. Only this
+  form is removed: `(5.787 ms)`, `(5.787s)` and `(slow)` stay part of the path.
+  Evidence text and line numbers are unchanged; only the internal file changes.
+  **Known limitations:** a file whose name really ends in ` (N s)` would lose it;
+  and a Jest project name before the path, as in `FAIL Core upload  admin/src/…`
+  (strapi), stays part of the path, because nothing in the line shows where the
+  name ends.
+- **Runs:** a `Test Suites:` line ends a Jest run, and the next line starts a new
+  one. Each failure block and summary entry records its run, for the summary
+  matching under "Duplicate removal". The run number is internal and never output.
+- **Progress lines end a block (added 2026-12-06, after the step 8c baseline):**
+  Jest's dot reporter prints one dot per test with no newline, so in jestjs/jest a
+  failure is followed by lines such as `....[SKIP] Does not work on Jasmine`, often
+  with other output glued on. Before this rule they ran into the block, so its text
+  differed from the summary copy and its span was too wide. This is an **observed
+  reporter pattern, not a Jest convention.** A progress line is one where all hold:
+  1. it starts, after cleaning, with the maximal run of 2 or more dots, and the
+     character after that run is not `/` (`^\.{2,}(?![./])`), so `./x`, `../x`,
+     `.../x`, `.vscode` and `.env` never count;
+  2. the line before it is blank;
+  3. an open failure block or summary entry already has a non-blank body line;
+  4. it is not inside an annotation span.
+
+  It closes the block and **suppresses** extraction until the next `FAIL`, `PASS`,
+  `Summary of all failing tests`, `Test Suites:`, `##[` marker or accepted path
+  header, which is then handled as usual. File context and run do not change. A
+  bullet in the suppressed range is not a failure, whatever its text, and is
+  reported as `jest-bullet-after-progress`. The excluded range is reported as
+  `jest-progress-line-ends-block` with `line` and `endLine`, inclusive, blank lines
+  included; at the end of the log it ends at the last line (a final newline adds
+  none).
+  - **Recall trade-off:** a genuine failure printed only inside a suppressed range
+    is not extracted. The tool abstains rather than attach it to the wrong file or
+    run; its line is reported.
+  - **Accepted risk:** a test that prints unindented text starting with `..` after
+    a blank line, inside its own failure body, ends the block early. None of the 49
+    logs has this; the diagnostic makes each case visible.
 
 ### Playwright
 
 - **Item:** a number and `)`, followed by text containing `›` and a `file:line:col` location.
   A shell line such as `124) echo` matches neither.
 - **Block end:** the next item, a count line such as `1 failed`, or a `##[` marker.
+- **Header padding (added 2026-12-06, after the step 8c baseline):** Playwright
+  pads a failure header with `─` (U+2500), after one space, up to
+  `min(100, terminal width)` characters, counted as the string length without colour
+  codes (`separator()` in `packages/playwright/src/reporters/base.ts`, checked at
+  microsoft/playwright `50b9a9c`, the commit of the job in the 49 logs). In the
+  observed CI logs the width falls back to 100. Playwright can also use the
+  terminal's own width (stdout columns) or one set by `PLAYWRIGHT_FORCE_TTY`, so
+  other widths are possible. So when the **whole
+  cleaned line, indent and `1) ` included, is exactly 100 characters** and ends in a
+  space and a run of `─`, that run is not part of the test name. Only the name, the
+  identity used for matching and grouping, changes; the evidence keeps the padded
+  line. This is an observed reporter pattern: one padded item in the 49 logs, and 7
+  `Retry #N` lines padded the same way across 4 projects. **Known limitations:** a
+  log printed at another width keeps the padding in the name; and a title that itself
+  ends in ` ─` loses it if the line is 100 characters only because something after
+  Playwright trimmed its trailing space. Playwright always adds that space, even with
+  no padding, so its own output is not affected; such trimming has not been observed.
 - **Retries:** a `Retry #N` line stays inside the item and starts a new span in
   `attempts`.
 - **Load failures (known gap):** a spec file can crash on import, so no numbered
@@ -439,7 +522,22 @@ Known re-report structures:
   `possible-duplicate`. The rule is checked against other logs in step 8 before
   it is widened.
 - **Jest summary:** an entry in `Summary of all failing tests` repeats an earlier
-  failure by definition.
+  failure by definition. Which failure is decided conservatively (updated
+  2026-12-06, after the step 8c baseline). A candidate is an earlier failure block
+  with all three:
+  1. **the same run:** a retried run prints byte-identical blocks, so an entry
+     never matches a block from another run, and an entry with no known run
+     matches nothing;
+  2. **the same file:** paths compare case-sensitively, with `\` read as `/`. They
+     match if equal, or if one is absolute and the other relative and the absolute
+     one ends with `/` plus the relative one. The relative one must include a
+     folder, so a bare file name never matches. Two absolute paths, or two
+     relative ones, must be equal. A missing path is unknown and never matches;
+  3. **identical text,** after cleaning, with no further normalization.
+
+  One candidate: the entry is merged into it (`duplicate-failure-block`). None:
+  the entry is kept. Several: the entry is kept, nothing is chosen, and an
+  `ambiguous-summary-match` diagnostic lists every candidate's start line.
 
 What `airflow` shows: one `test session starts` at line 13902. The closing line
 at 15713 is `3 failed, 18819 passed, 1269 skipped, 1 xfailed, 2 warnings in
@@ -672,6 +770,13 @@ behaviour.
 ### Negative matching (step 3, listed here so it is not forgotten)
 
 - `ModuleNotFoundError` and `FileNotFoundError` do not trigger DNS detection.
+  **Done 2026-12-06** (ruleset version 2): `dns-resolution` matched `eNotFound`
+  inside these words, because its `ENOTFOUND` alternative ignored case and had no
+  word boundary. `ENOTFOUND` now needs a word boundary on both sides, in both
+  alternatives, including after `getaddrinfo `; `EAI_AGAIN` is unchanged. In the 49 logs the old pattern matched
+  3 lines, all false (this excerpt, and `TestGetMilestoneNotFoundComment` twice in
+  airflow); the 49 logs contain no real DNS failure, so real detection is covered by
+  tests only.
 - A shell command containing `out of memory` does not trigger an OOM verdict.
 
 Test fixtures are small excerpts in `fixtures/real-excerpts/`, with their sources,

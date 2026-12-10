@@ -195,4 +195,107 @@ Per framework, with counts:
 
 ## Amendments
 
-None yet.
+### 2026-12-06: labelling decisions and scoring details, before the step 8 run
+
+Recorded after the per-failure labels were signed off and before any scoring run. No
+threshold changes. The scoring script is `evaluation/score-extraction.ts`.
+
+1. **Test name.** A name matches when it equals the label's `testName` (the runner's
+   own id, such as pytest's node id) or its `headerName` (the name in the failure's
+   own header), after trimming. Reason: the runners print both forms, and the label
+   file records both.
+2. **Labelled as ambiguous, so left out of precision and recall:** pytest rerun
+   `FLAKES (original error)` sections, pytest collection errors, the second and third
+   attempts of a job-level retry action (labelled as repeats of the first), and
+   Playwright tests listed as `flaky`. A repeat of an ambiguous label is ambiguous too.
+3. **Repeats.** GitHub `##[error]` annotations, summary entries and reprints are
+   labels with `repeatOf`. They are not failures and are not in recall. An extracted
+   failure that matches only a repeat is a **duplicate**. It stays in the precision
+   denominator, as "Extraction precision" above requires, and is reported in its own
+   count and under duplicate handling. Playwright's own `Retry #N` sections are part
+   of one failure.
+4. **One to one.** Matches are decided from the connected groups of candidate pairs
+   (extracted failure and certain, non-repeat label), using the table in "Matching an
+   extracted failure to a label". Input order never changes a result. Evidence is
+   scored only for matched failures.
+5. **Readings of existing text**, fixed now so they cannot be chosen after the results:
+   - "Another labelled failure's range" in "Correct evidence" means any other label in
+     the same log, repeats included.
+   - Extraction precision, recall and evidence attribution are decided on all three
+     frameworks together, **micro-aggregated**: counts are pooled, then divided (for
+     example 90/100, 9/10 and 8/10 give 107/120), never an average of the framework
+     percentages. Each framework's numbers are still reported separately, and its
+     recall is decided against 85% when it has at least 10 labelled failures.
+   - Duplicate handling counts, as one case each: every certain repeat label (correct
+     when no extracted failure is reported for it alone), and every certain failure
+     occurrence that shares its test name with another certain failure in the same log
+     and framework (correct only when it gets its own separate match). Three such
+     failures are three cases, not three pairs.
+   - Primary evidence counts only where it lies inside the extracted span, so an
+     evidence segment outside its own span makes the evidence incorrect. A malformed
+     span or segment (not whole line numbers from 1, or start after end) is rejected as
+     invalid input.
+   - "Blank" is decided on the log after the same cleaning the tool applies (timestamps
+     and colour codes removed).
+
+### 2026-12-06: step 8 results, fixes, and freeze before the holdout
+
+Recorded after the step 8 baseline, the fixes it led to, and an official rerun of the
+development set. No threshold changes. Scoring script `c33c21e` and labels `ecc6c16`
+are the same in every run below.
+
+1. **Baseline** (tool code `733900d`): precision 42/56 (75.0%), recall 42/47 (89.4%),
+   evidence 42/42, duplicate handling 57/61 (93.4%). Three extraction problems were
+   found: Jest output quoted in multi-line `##[error]` annotations was read as
+   failures; jestjs/jest's retry runs introduce a failure with a bare test-file path
+   instead of a `FAIL` line, so the failure was missed; a Playwright test name kept
+   the reporter's `─` padding.
+2. **Fixes**, each designed, reviewed, tested and measured on the development set on
+   its own, in this order (rules in
+   [the extraction design](design/failure-evidence-boundaries.md)):
+   - `64d56ce` Jest markers inside multi-line `##[` annotations are annotation text.
+   - `2042218` a test-file path before a failure bullet acts as its `FAIL` line; a
+     summary entry merges only with one failure of its own run, same file, same text.
+   - `89e50c8` a dot-reporter progress line ends a Jest block; the excluded range is
+     reported (`jest-progress-line-ends-block`, with the new optional `endLine`).
+   - `35ab045` the duration on a Jest `FAIL` line is not part of the file's path.
+   - `9471182` Playwright's padding after a 100-column header is not part of the name.
+   - `4cd2bf2` the DNS release gate: `ENOTFOUND` must be a whole word, so
+     `ModuleNotFoundError` and `FileNotFoundError` no longer give a DNS environment
+     verdict (ruleset version 2). Order step 2 above.
+3. **Official development-set run at `4cd2bf2`:** precision 47/47, recall 47/47,
+   evidence 47/47, duplicate handling 61/61. Against the baseline, 7 of 49 outputs
+   changed (the 4 jestjs logs, 1 Playwright log, and the 2 logs with false DNS
+   matches), and every change was inspected. The known `ModuleNotFoundError` case
+   now gives `UNVERIFIED`. Run records are kept outside the repository, because they
+   contain log text.
+4. **What this does not show.** Every fix above was designed against these 49 logs,
+   so 100% here measures the fixes on the logs that shaped them, not accuracy on new
+   logs. The development set contains no real DNS failure: DNS detection is covered
+   by tests only. The Jest and Playwright samples stay below 10 labelled failures, so
+   their recall is not decided.
+5. **Freeze.** From this amendment until the holdout has run once, the evaluated tool
+   code (`4cd2bf2`, the whole tool, CLI included), its extraction logic and
+   classification rules, the scoring script, the development labels, this evaluation
+   contract and the thresholds are frozen. If something must change before the
+   holdout run, it is recorded here first with the reason, and the development set is
+   rerun. The new tool version is then frozen again, by commit, before the holdout
+   runs, and the holdout labels stay unseen during that change. A change made because
+   of a holdout result makes the holdout a development set, as "Datasets" says:
+   problems the holdout shows are recorded as findings, not fixed before it is scored.
+6. **Holdout, next.** 20 to 30 new logs, chosen by repository and framework only,
+   never by running the tool first. The chosen repositories and log file names, with
+   the logs' checksums, are recorded before the tool runs. At least 10 labelled Jest
+   failures and 10 labelled Playwright failures, counted as labelled failures, not as
+   logs. Labels are written and committed before the tool runs on any of these logs.
+   The holdout is run once, at the frozen code. Its report gives the number of
+   labelled failures per framework, and each framework's results separately; a
+   framework below 10 labelled failures stays "sample too small to decide".
+7. **Open questions, after the holdout:**
+   - Error-code boundaries: check whether `ECONNRESET`, `EADDRINUSE`, `ETIMEDOUT` and
+     the other error-code rules can match inside unrelated words or ordinary text.
+     Review each rule against real log examples before changing its pattern, each as
+     its own change.
+   - Jest: a project name before the path on a `FAIL` line (`FAIL Core upload  admin/…`)
+     stays part of the file's path.
+   - Playwright: header padding at a width other than 100 stays in the name.

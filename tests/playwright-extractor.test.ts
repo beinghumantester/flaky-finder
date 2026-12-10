@@ -257,3 +257,99 @@ for (const file of PLAYWRIGHT_LOGS) {
     }
   });
 }
+
+// ---- fix P2: Playwright's header padding is not part of the test name ----
+
+// Pads a header the way Playwright's separator() does: one space, then "─" up to `width`.
+const pad = (header: string, width = 100) => `${header} ${"─".repeat(width - header.length - 1)}`;
+const HEADER = "  1) [firefox] › tests/mcp/sse.spec.ts:196:1 › sse transport browser lifecycle (persistent)";
+const first = (text: string) => extractFailures(text).failures[0];
+
+test("padding: a 100-character header loses its padding in the name; evidence is unchanged", () => {
+  const line = pad(HEADER);
+  assert.equal(line.length, 100);
+  assert.ok(line.endsWith(" ────────"), "the real log's 8 dashes");
+  const f = first(log(line, "    Error: expect(received).toEqual(expected)", "  1 failed"));
+  assert.equal(f.testName, "[firefox] › tests/mcp/sse.spec.ts:196:1 › sse transport browser lifecycle (persistent)");
+  assert.equal(f.framework, "playwright");
+  assert.deepEqual(f.extraction?.span, { startLine: 1, endLine: 2 });
+  assert.equal(
+    f.rawText,
+    `${line}\n    Error: expect(received).toEqual(expected)`,
+    "the padded line stays in the evidence",
+  );
+});
+
+test("padding: the width counts the whole line, indent and number included (100 yes, 101 no)", () => {
+  const at100 = pad("  1) [chromium] › a.spec.ts:1:1 › t");
+  const at101 = pad("  1) [chromium] › a.spec.ts:1:1 › t", 101);
+  assert.equal(first(log(at100, "    boom", "  1 failed")).testName, "[chromium] › a.spec.ts:1:1 › t");
+  assert.equal(first(log(at101, "    boom", "  1 failed")).testName, at101.slice(5));
+});
+
+test("padding: another width (PLAYWRIGHT_FORCE_TTY) is not removed (known limitation)", () => {
+  const at80 = pad("  1) [chromium] › a.spec.ts:1:1 › t", 80);
+  assert.equal(first(log(at80, "    boom", "  1 failed")).testName, at80.slice(5));
+});
+
+test("padding: a header of 100 or more with no padding keeps its name", () => {
+  const long = "  1) [chromium] › tests/a.spec.ts:1:1 › " + "x".repeat(70);
+  assert.ok(long.length >= 100);
+  assert.equal(first(log(long + " ", "    boom", "  1 failed")).testName, long.slice(5));
+});
+
+test("padding: a ─ inside the title, or the title's own trailing ─, is kept", () => {
+  const middle = pad("  1) [chromium] › tests/example.spec.ts:3:1 › handles ─ unusual output");
+  assert.equal(
+    first(log(middle, "    boom", "  1 failed")).testName,
+    "[chromium] › tests/example.spec.ts:3:1 › handles ─ unusual output",
+  );
+  // Playwright puts a space before its padding, so a title ending in ─ keeps it.
+  const ownDash = pad("  1) [chromium] › tests/example.spec.ts:3:1 › ends with ─");
+  assert.equal(
+    first(log(ownDash, "    boom", "  1 failed")).testName,
+    "[chromium] › tests/example.spec.ts:3:1 › ends with ─",
+  );
+});
+
+test("padding: other dash characters, or ─ with no space before it, are not padding", () => {
+  for (const dash of ["-", "—", "═"]) {
+    const header = "  1) [chromium] › a.spec.ts:1:1 › t";
+    const line = `${header} ${dash.repeat(100 - header.length - 1)}`;
+    assert.equal(first(log(line, "    boom", "  1 failed")).testName, line.slice(5), dash);
+  }
+  const noSpace = "  1) [chromium] › a.spec.ts:1:1 › t" + "─".repeat(65);
+  assert.equal(noSpace.length, 100);
+  assert.equal(first(log(noSpace, "    boom", "  1 failed")).testName, noSpace.slice(5));
+});
+
+test("padding (accepted limitation): if trailing whitespace is lost downstream, a title's own ' ─' is read as padding", () => {
+  // Playwright always adds a space after the header, even with no padding, so its own
+  // output ends "… ─ " and is not matched. Only if a later step trims that space does a
+  // 100-character line end in " ─"; then the title's ─ is removed. This has not been
+  // observed; the test pins the behaviour.
+  const header = "  1) [chromium] › a.spec.ts:1:1 › " + "y".repeat(64) + " ─";
+  assert.equal(header.length, 100);
+  assert.equal(first(log(header, "    boom", "  1 failed")).testName, "[chromium] › a.spec.ts:1:1 › " + "y".repeat(64));
+  const untrimmed = header + " ";
+  assert.equal(first(log(untrimmed, "    boom", "  1 failed")).testName, untrimmed.trim().slice(3));
+});
+
+test("padding: colour codes around the padding, as Playwright prints it, are cleaned first", () => {
+  // separator() wraps the dashes in dim; the caller wraps the header in red. Colour codes
+  // do not count towards the 100 characters, in Playwright or here.
+  const plain = pad(HEADER);
+  const dashes = plain.slice(HEADER.length + 1);
+  const coloured = `\x1b[31m${HEADER}\x1b[39m \x1b[2m${dashes}\x1b[22m`;
+  const f = first(log(coloured, "    Error: boom", "  1 failed"));
+  assert.equal(f.testName, "[firefox] › tests/mcp/sse.spec.ts:196:1 › sse transport browser lifecycle (persistent)");
+  assert.equal(f.rawText, `${plain}\n    Error: boom`, "the evidence is the cleaned line, padding included");
+});
+
+test("padding: Retry lines and their attempts are unchanged", () => {
+  const f = first(log(pad(HEADER), "    Error: first", pad("    Retry #1"), "    Error: second", "  1 failed"));
+  assert.deepEqual(f.extraction?.attempts, [
+    { startLine: 1, endLine: 2 },
+    { startLine: 3, endLine: 4 },
+  ]);
+});

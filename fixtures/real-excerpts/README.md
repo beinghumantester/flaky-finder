@@ -10,6 +10,15 @@ working from the published commit. Neither found anything beyond public
 documentation links and CI account paths such as `/home/runner`, and the external
 review recommended the one change made below.
 
+**Added later, reviewed by the maintainer on 2026-12-06:**
+`jest-annotation-nested-run-and-path-header.log`. It is an unedited, contiguous
+slice of the same jestjs/jest job as `jest-validation-warning-nested-output.log`.
+All 126 lines were read; no personal names or email addresses, credentials,
+internal hostnames, IP addresses or customer data were found, only public
+jestjs/jest paths such as `/Users/runner/work/jest/jest` and test names. A pattern
+search for `@`, URLs and key-, token- or password-like strings also found nothing.
+As above, a review is a check, not a guarantee.
+
 Limits of this review: the files were already public in `76a847a` before any
 human review, and they stay in Git history either way. A review is a check, not a
 guarantee. If anyone finds sensitive content in a file, report it so that it can
@@ -44,6 +53,7 @@ be removed and, if it is a credential, rotated.
 | `jest-console-under-fail-then-pass.log` | grafana/grafana | `eed84de802f8` | [41925827109 / 126912132331](https://github.com/grafana/grafana/actions/runs/41925827109/job/126912132331) | 2272-2282, 2305-2315, 2331-2337, 2463-2475, 2491-2502 |
 | `jest-console-under-pass.log` | strapi/strapi | `ea1788fdd44e` | [41897786318 / 126815119824](https://github.com/strapi/strapi/actions/runs/41897786318/job/126815119824) | 2370-2377 |
 | `jest-validation-warning-nested-output.log` | jestjs/jest | `72614448ecb9` | [41633081566 / 125907554046](https://github.com/jestjs/jest/actions/runs/41633081566/job/125907554046) | 245-262, 358-409 |
+| `jest-annotation-nested-run-and-path-header.log` | jestjs/jest | `72614448ecb9` | [41633081566 / 125907554046](https://github.com/jestjs/jest/actions/runs/41633081566/job/125907554046) | 280-405 |
 | `playwright-retries-then-trailing-network-error.log` | n8n-io/n8n | `a79aac7f9791` | [41953921653 / 127004898784](https://github.com/n8n-io/n8n/actions/runs/41953921653/job/127004898784) | 713-716, 4829-4845, 4870-4882, 4911-4922, 4950-4964, 4996-5005, 5039 |
 | `playwright-spinner-bullets-and-items.log` | strapi/strapi | `06c043e39e16` | [41845686074 / 126631617867](https://github.com/strapi/strapi/actions/runs/41845686074/job/126631617867) | 445-448, 5724-5750 |
 | `playwright-load-failure.log` | strapi/strapi | `89d7da4ca552` | [41849189281 / 126649691810](https://github.com/strapi/strapi/actions/runs/41849189281/job/126649691810) (attempt 2) | 1124-1135, 1147-1154 |
@@ -99,3 +109,8 @@ the signals that decided nothing (`rule x count @ first line`).
 | `playwright-load-failure.log` | 1 generic result | `boundary: "unknown"`, with no invented test name | 1 result, UNVERIFIED (boundary-unknown) |
 | `unknown-format-shell-script.log` | `resource-exhaustion` | `boundary: "unknown"`. `out of memory` is an unattributed signal and decides no verdict | 1 result, UNVERIFIED (boundary-unknown); `resource-exhaustion` x1 @3 |
 | `unknown-format-signal-among-passing-tests.log` | `network-reset` | `boundary: "unknown"`. `socket hang up` is an unattributed signal and decides no verdict | 1 result, UNVERIFIED (boundary-unknown); `network-reset` x1 @4 |
+
+**Since then (2026-12-06):** `pytest-collection-error-short-header.log` gives 1 result,
+UNVERIFIED (no-rule-matched), with no `dns-resolution` signal. The DNS rule had
+matched `eNotFound` inside `ModuleNotFoundError`; it now needs `ENOTFOUND` as a whole
+word (ruleset version 2).

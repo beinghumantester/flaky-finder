@@ -55,6 +55,18 @@ test("[step 3] pytest collection error: short header found, phase collection, bl
   assert.ok(!failures[0].rawText.includes("generated xml file"));
 });
 
+test("[DNS fix] the ModuleNotFoundError collection error gives no environment verdict from any rule (CLI)", () => {
+  // MVP release gate (docs/mvp.md): "The known ModuleNotFoundError case gives no
+  // environment verdict." dns-resolution matched "eNotFound" inside the word.
+  const out = cliJson(`${EXCERPTS}/pytest-collection-error-short-header.log`);
+  assert.ok(out.results.length > 0);
+  for (const r of out.results) {
+    assert.notEqual(r.verdict, "ENVIRONMENT_SIGNAL_DETECTED", "no rule, DNS or other, gives an environment verdict");
+    assert.notEqual(r.ruleId, "dns-resolution");
+  }
+  assert.ok(!(out.unattributedSignals ?? []).some((s) => s.ruleId === "dns-resolution"));
+});
+
 test("[step 3] pytest nested session: one outer failure, and the inner session's tests create no observations", () => {
   const failures = parseLog(excerpt("pytest-nested-session.log"));
   assert.deepEqual(
@@ -91,6 +103,82 @@ test("[step 4] jest validation warning: warnings and indented nested output are 
     failures.map((f) => f.testName),
     ["formatting a mapped stack does not retain the environment"],
   );
+});
+
+test("[fix A] jest annotation: the nested run quoted in a ##[error] annotation creates no failure", () => {
+  // Original lines 280-405 of jestjs/jest job 125907554046 (README). Excerpt line =
+  // original line - 279.
+  const { failures, diagnostics } = extractFailures(excerpt("jest-annotation-nested-run-and-path-header.log"));
+  assert.ok(failures.every((f) => !f.testName.startsWith("Test suite failed to run")));
+  assert.deepEqual(
+    diagnostics.filter((d) => d.code === "jest-marker-in-annotation").map((d) => d.line),
+    [8, 17, 18, 27],
+  );
+  // The indented nested run inside the real failure block stays inside it (excerpt
+  // lines 36-75) and is never a marker either.
+  assert.ok(failures.every((f) => f.extraction!.span.startLine > 32));
+});
+
+test("[fix B] jest path header: the failure block after a bare test-file path is found", () => {
+  const { failures, diagnostics } = extractFailures(excerpt("jest-annotation-nested-run-and-path-header.log"));
+  const block = failures.find((f) => f.extraction?.method === "jest-fail-block");
+  assert.equal(block?.testName, "formatting a mapped stack does not retain the environment");
+  assert.equal(block?.extraction?.span.startLine, 36);
+  assert.equal(block?.suiteFile, "/Users/runner/work/jest/jest/e2e/__tests__/detectLeaksSourceMaps.test.ts");
+  assert.deepEqual(
+    diagnostics.filter((d) => d.code === "jest-path-as-file-header").map((d) => d.line),
+    [34],
+  );
+});
+
+test("[fix C] jest progress lines: the block ends before the dot reporter's lines, and the summary copy merges", () => {
+  const { failures, diagnostics } = extractFailures(excerpt("jest-annotation-nested-run-and-path-header.log"));
+  // The failure body ends at excerpt line 75; 77-78 are progress lines, 79-80 blank,
+  // and 81 is "Summary of all failing tests".
+  const block = failures.find((f) => f.extraction?.method === "jest-fail-block");
+  assert.deepEqual(block?.extraction?.span, { startLine: 36, endLine: 75 });
+  assert.deepEqual(
+    diagnostics.filter((d) => d.code === "jest-progress-line-ends-block").map((d) => [d.line, d.endLine]),
+    [[77, 80]],
+  );
+  // With the progress lines gone, the block's text equals the summary copy at line 83.
+  assert.equal(failures.filter((f) => f.extraction?.method === "jest-summary-entry").length, 0);
+  assert.deepEqual(
+    diagnostics.filter((d) => d.code === "duplicate-failure-block").map((d) => d.line),
+    [83],
+  );
+  assert.ok(!diagnostics.some((d) => d.code === "jest-bullet-after-progress"));
+});
+
+test("[fix C] public output: diagnostics carry endLine only on the progress-line code, and never text", () => {
+  const out = JSON.parse(
+    spawnSync(
+      process.execPath,
+      [
+        "--import",
+        "tsx",
+        "src/cli.ts",
+        "analyze",
+        `${EXCERPTS}/jest-annotation-nested-run-and-path-header.log`,
+        "--json",
+      ],
+      { encoding: "utf8", env: { ...process.env, FLAKY_FINDER_API_KEY: "", FLAKY_FINDER_RULES_FILE: "" } },
+    ).stdout,
+  ) as { diagnostics: Record<string, unknown>[] };
+  const progress = out.diagnostics.filter((d) => d.code === "jest-progress-line-ends-block");
+  assert.deepEqual(progress, [
+    {
+      code: "jest-progress-line-ends-block",
+      message:
+        "A dot-reporter progress line ends the Jest failure block; the lines from line to endLine belong to no failure.",
+      line: 77,
+      endLine: 80,
+    },
+  ]);
+  for (const d of out.diagnostics) {
+    assert.ok(!("text" in d), `${String(d.code)}: no text`);
+    if (d.code !== "jest-progress-line-ends-block") assert.ok(!("endLine" in d), `${String(d.code)}: no endLine`);
+  }
 });
 
 // The spinner test below sits in step 4: the Jest extractor ignores spinner bullets

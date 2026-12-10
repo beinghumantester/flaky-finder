@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { extractFailures, parseLog } from "../src/parser.js";
-import { mergeObservations } from "../src/merge.js";
+import { mergeObservations, sameJestFile } from "../src/merge.js";
 import type { Failure } from "../src/types.js";
 
 // Step 6: every extractor runs, observations are merged in log order, overlaps are
@@ -322,4 +322,146 @@ test("a Jest summary entry with no earlier failure in its own file is kept as it
   );
   assert.equal(failures.length, 2);
   assert.equal(diagnostics.filter((d) => /duplicate/.test(d.code)).length, 0);
+});
+
+// ---- fix B2: Jest summary entries match one failure of their own run ----
+
+const J_SUITES = "Test Suites: 1 failed, 1 total";
+const jestFailures = (text: string) =>
+  extractFailures(text).failures.map((f) => [f.extraction?.method, f.extraction?.span.startLine]);
+const codes = (text: string, code: string) => extractFailures(text).diagnostics.filter((d) => d.code === code);
+
+test("sameJestFile: exact, or an absolute path ending in a relative one at a folder boundary; never a bare file name", () => {
+  assert.ok(sameJestFile("src/a.test.ts", "src/a.test.ts"));
+  assert.ok(sameJestFile("/home/r/repo/e2e/__tests__/x.test.ts", "e2e/__tests__/x.test.ts"));
+  assert.ok(sameJestFile("C:\\r\\e2e\\x.test.ts", "e2e/x.test.ts"));
+  assert.ok(!sameJestFile("/packages/api/__tests__/user.test.ts", "/packages/web/__tests__/user.test.ts"));
+  assert.ok(!sameJestFile("/r/xx/a.test.ts", "x/a.test.ts"));
+  assert.ok(!sameJestFile("/r/src/a.test.ts", "a.test.ts"));
+  assert.ok(!sameJestFile("/r/Src/a.test.ts", "src/a.test.ts"), "case-sensitive");
+  assert.ok(!sameJestFile("/r/src/a.test.ts", undefined));
+  assert.ok(!sameJestFile(undefined, "src/a.test.ts"));
+  assert.ok(!sameJestFile(undefined, undefined), "a missing path is unknown, not the same file");
+});
+
+test("sameJestFile: two absolute paths, or two relative ones, must be equal", () => {
+  assert.ok(sameJestFile("/r/src/a.test.ts", "/r/src/a.test.ts"));
+  assert.ok(!sameJestFile("/workspace/project/src/a.test.ts", "/project/src/a.test.ts"));
+  assert.ok(!sameJestFile("C:\\w\\project\\src\\a.test.ts", "D:\\project\\src\\a.test.ts"));
+  assert.ok(!sameJestFile("C:\\w\\project\\src\\a.test.ts", "/project/src/a.test.ts"));
+  assert.ok(sameJestFile("src/a.test.ts", "src/a.test.ts"));
+  assert.ok(!sameJestFile("packages/api/src/a.test.ts", "api/src/a.test.ts"));
+});
+
+test("summary entry: an absolute path header and a relative FAIL line name the same file, so it merges", () => {
+  const text = log(
+    "/home/r/repo/src/a.test.js",
+    "  ● t",
+    "    boom",
+    "Summary of all failing tests",
+    "FAIL src/a.test.js",
+    "  ● t",
+    "    boom",
+    J_SUITES,
+  );
+  assert.deepEqual(jestFailures(text), [["jest-fail-block", 2]]);
+  assert.equal(codes(text, "duplicate-failure-block").length, 1);
+});
+
+test("summary entry: retries print identical blocks; each summary merges only with its own run", () => {
+  const attempt = [
+    "FAIL src/a.test.js",
+    "  ● t",
+    "    boom",
+    "Summary of all failing tests",
+    "FAIL src/a.test.js",
+    "  ● t",
+    "    boom",
+    J_SUITES,
+  ];
+  const text = log(...attempt, ...attempt);
+  assert.deepEqual(jestFailures(text), [
+    ["jest-fail-block", 2],
+    ["jest-fail-block", 10],
+  ]);
+  assert.equal(codes(text, "ambiguous-summary-match").length, 0);
+});
+
+test("summary entry: a failure from an earlier run is never a candidate", () => {
+  const text = log(
+    "FAIL src/a.test.js",
+    "  ● t",
+    "    boom",
+    J_SUITES,
+    "Summary of all failing tests",
+    "FAIL src/a.test.js",
+    "  ● t",
+    "    boom",
+    J_SUITES,
+  );
+  assert.deepEqual(jestFailures(text), [
+    ["jest-fail-block", 2],
+    ["jest-summary-entry", 7],
+  ]);
+});
+
+test("summary entry: with no Test Suites: line between two runs, both blocks are candidates, so nothing is chosen", () => {
+  const text = log(
+    "FAIL src/a.test.js",
+    "  ● t",
+    "    boom",
+    "FAIL src/a.test.js",
+    "  ● t",
+    "    boom",
+    "Summary of all failing tests",
+    "FAIL src/a.test.js",
+    "  ● t",
+    "    boom",
+    J_SUITES,
+  );
+  assert.deepEqual(jestFailures(text), [
+    ["jest-fail-block", 2],
+    ["jest-fail-block", 5],
+    ["jest-summary-entry", 9],
+  ]);
+  const amb = codes(text, "ambiguous-summary-match");
+  assert.equal(amb.length, 1);
+  assert.equal(amb[0].line, 9);
+  assert.match(amb[0].message, /at lines 2, 5/);
+});
+
+test("summary entry: ambiguous across two absolute paths that both end with the relative one", () => {
+  const text = log(
+    "/r/one/api/__tests__/x.test.ts",
+    "  ● t",
+    "    boom",
+    "/r/two/api/__tests__/x.test.ts",
+    "  ● t",
+    "    boom",
+    "Summary of all failing tests",
+    "FAIL api/__tests__/x.test.ts",
+    "  ● t",
+    "    boom",
+    J_SUITES,
+  );
+  assert.equal(jestFailures(text).length, 3, "every observation is kept");
+  assert.match(codes(text, "ambiguous-summary-match")[0].message, /at lines 2, 5/);
+});
+
+test("summary entry: a different text, a different file, or different indentation is not a match", () => {
+  const sum = (file: string, body: string) =>
+    log(
+      "FAIL src/a.test.js",
+      "  ● t",
+      "    boom",
+      "Summary of all failing tests",
+      `FAIL ${file}`,
+      "  ● t",
+      body,
+      J_SUITES,
+    );
+  assert.equal(jestFailures(sum("src/a.test.js", "    other")).length, 2, "text");
+  assert.equal(jestFailures(sum("src/b.test.js", "    boom")).length, 2, "file");
+  assert.equal(jestFailures(sum("src/a.test.js", "      boom")).length, 2, "indentation");
+  assert.equal(jestFailures(sum("src/a.test.js", "    boom")).length, 1, "control: identical merges");
 });

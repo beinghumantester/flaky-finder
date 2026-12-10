@@ -121,21 +121,61 @@ function mergePytestReprints(failures: Failure[], marks: SessionMark[], diagnost
 }
 
 /**
- * A Jest summary entry repeats an earlier failure's exact text by definition, under
- * the same file. `testName` alone does not identify which earlier failure that is —
- * two files can describe the same scenario with the same title — so the match also
- * requires the same `suiteFile` and identical content (review of 6796940, P1). One
- * that cannot be matched this way is kept rather than dropped on a guess; if it is
- * still byte-identical to some other kept failure, markPossibleDuplicates (below)
- * flags that instead.
+ * Two Jest file paths name the same file, compared case-sensitively with "\\" read as
+ * "/". Equal paths match. Otherwise only an absolute path and a relative one can match:
+ * the absolute path must end with "/" plus the relative one, which must include a
+ * folder, so a bare file name never matches, and the suffix starts at a folder boundary,
+ * so `xx/a.test.ts` is not `x/a.test.ts`. Two absolute paths, or two relative ones, must
+ * be equal. A missing path is unknown, so it never matches, not even another missing one.
+ */
+export function sameJestFile(a: string | undefined, b: string | undefined): boolean {
+  if (a === undefined || b === undefined) return false;
+  const x = a.replace(/\\/g, "/");
+  const y = b.replace(/\\/g, "/");
+  if (x === y) return true;
+  if (isAbsolutePath(x) === isAbsolutePath(y)) return false;
+  const [abs, rel] = isAbsolutePath(x) ? [x, y] : [y, x];
+  return rel.includes("/") && abs.endsWith("/" + rel);
+}
+
+/** A path starting at "/" or at a Windows drive (`C:/`), after "\\" is read as "/". */
+function isAbsolutePath(path: string): boolean {
+  return /^(?:\/|[A-Za-z]:\/)/.test(path);
+}
+
+/**
+ * A Jest summary entry repeats an earlier failure of the same run, with the same text,
+ * under the same file. `testName` alone does not identify which earlier failure that is —
+ * two files can describe the same scenario with the same title (review of 6796940, P1),
+ * and a retried run prints byte-identical blocks — so a candidate needs the same run
+ * (`jestRun`), the same file (`sameJestFile`) and identical content, compared exactly as
+ * `identical` does with no further normalization. Exactly one candidate: the entry is a
+ * repeat. None: it is kept. Several: it is kept, nothing is chosen, and the diagnostic
+ * names every candidate. An entry kept here that is still byte-identical to another kept
+ * failure is flagged by markPossibleDuplicates (below).
  */
 function mergeJestSummaryEntries(failures: Failure[], diagnostics: Diagnostic[]): Failure[] {
   const kept: Failure[] = [];
   for (const f of failures) {
-    const original =
-      f.extraction?.method === "jest-summary-entry"
-        ? kept.find((k) => k.extraction?.method === "jest-fail-block" && identical(k, f))
-        : undefined;
+    const candidates =
+      f.extraction?.method === "jest-summary-entry" && f.jestRun !== undefined
+        ? kept.filter(
+            (k) =>
+              k.extraction?.method === "jest-fail-block" &&
+              k.jestRun === f.jestRun &&
+              sameJestFile(k.suiteFile, f.suiteFile) &&
+              identical({ ...k, suiteFile: f.suiteFile }, f),
+          )
+        : [];
+    if (candidates.length > 1) {
+      diagnostics.push({
+        code: "ambiguous-summary-match",
+        message: `An entry in "Summary of all failing tests" matches ${candidates.length} failures of the same run, at lines ${candidates.map((c) => span(c).startLine).join(", ")}, so it is kept and none is chosen.`,
+        line: span(f).startLine,
+        text: f.segments?.[0]?.text.split("\n")[0],
+      });
+    }
+    const original = candidates.length === 1 ? candidates[0] : undefined;
     if (original) {
       diagnostics.push({
         code: "duplicate-failure-block",

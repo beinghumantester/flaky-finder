@@ -5,6 +5,7 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { openHistoryDb, SCHEMA_VERSION } from "../src/history-db.js";
+import { RULESET_VERSION } from "../src/rules.js";
 import { ingestJUnitReport, buildTestId, JUnitParseError } from "../src/history-ingest.js";
 import { assessHistory, summarizeTest, listTrackedTestIds, reportAll } from "../src/history-analysis.js";
 import { parseJUnitXml, JUnitParseError as JUnitParseErrorFromParser } from "../src/junit-parser.js";
@@ -476,4 +477,21 @@ test("reportAll surfaces INTERMITTENCY_OBSERVED and FAILURE_REPEATED ahead of PA
   const summaries = reportAll(db);
   assert.equal(summaries[0].testName, "test_flaky");
   assert.equal(summaries[0].assessment, "INTERMITTENCY_OBSERVED");
+});
+
+test("ruleset version: new evidence records the current version; records already stored keep theirs", () => {
+  const db = freshDb();
+  const versions = () =>
+    db
+      .prepare("SELECT ruleset_version AS v FROM failure_evidence ORDER BY id")
+      .all()
+      .map((r) => (r as { v: number }).v);
+  const dnsCase = junit(failCase("pkg.Api", "test_fetch", "Error: getaddrinfo ENOTFOUND api.example.com"));
+  ingestJUnitReport(db, "a.xml", dnsCase, { commitSha: "c1", runId: "r1", framework: "pytest" });
+  assert.equal(RULESET_VERSION, 2);
+  assert.deepEqual(versions(), [2]);
+  // A record written by an older ruleset is never rewritten by a later ingestion.
+  db.exec("UPDATE failure_evidence SET ruleset_version = 1");
+  ingestJUnitReport(db, "b.xml", dnsCase, { commitSha: "c2", runId: "r2", framework: "pytest" });
+  assert.deepEqual(versions(), [1, 2]);
 });

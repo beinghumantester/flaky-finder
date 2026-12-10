@@ -1,4 +1,4 @@
-import type { BoundaryState, Diagnostic, EvidenceSegment, Failure } from "./types.js";
+import type { BoundaryState, Diagnostic, EvidenceSegment, Failure, LineSpan } from "./types.js";
 
 // The Jest extractor. Its rules are in docs/design/failure-evidence-boundaries.md,
 // section "Jest". Like the pytest extractor it reads cleaned lines (one to one with
@@ -18,6 +18,18 @@ const ACTIONS_MARKER_RE = /^##\[/;
 const BULLET_RE = /^ {0,2}●\s+(\S.*)$/;
 const CONSOLE_RE = /^Console\b/;
 const VALIDATION_WARNING_RE = /^Validation Warning/;
+// A line that is only a path to a Jest test file, with at most 1 leading space. Some
+// reporters (seen in jestjs/jest's own CI) print this instead of `FAIL <file>` before a
+// failure. No spaces in the path; files not named *.test.* or *.spec.* are not covered.
+const TEST_PATH_RE = /^ ?(\S*[^\s/\\]\.(?:test|spec)\.(?:js|jsx|ts|tsx|mjs|cjs|mts|cts))$/;
+// A progress line of Jest's dot reporter, as seen in jestjs/jest's own CI: the maximal
+// run of 2 or more dots at column 0, not followed by "/" (a path such as ../x). The
+// reporter prints no newline after its dots, so other output is often glued on. This is
+// an observed pattern, not a Jest convention; the other conditions are in extractJest.
+const PROGRESS_RE = /^\.{2,}(?![./])/;
+// The time Jest adds after a slow test file on its FAIL line, as in `FAIL a.test.ts (5.787 s)`.
+// Only this observed form, anchored at the end; it is not part of the file's path.
+const FAIL_DURATION_RE = / \(\d+(?:\.\d+)? s\)$/;
 
 type FileContext = "none" | "fail" | "pass";
 
@@ -29,10 +41,30 @@ interface OpenBlock {
   method: "jest-fail-block" | "jest-summary-entry";
   /** The file from the FAIL line this bullet sits under, for merge.ts's identity check. */
   file: string | undefined;
+  /** The Jest run this bullet was printed in, for merge.ts. */
+  run: number;
 }
 
-export function extractJest(lines: string[]): { failures: Failure[]; diagnostics: Diagnostic[] } {
+/** A bullet that names a failure: not `Console` or `Validation Warning`. */
+function failureBulletName(line: string): string | null {
+  const bullet = BULLET_RE.exec(line.trimEnd());
+  if (bullet === null) return null;
+  const name = bullet[1].trim();
+  return CONSOLE_RE.test(name) || VALIDATION_WARNING_RE.test(name) ? null : name;
+}
+
+/**
+ * `annotationSpans`: continuation lines of multi-line GitHub Actions `##[...]` entries
+ * (log-cleaning.ts, annotationContinuationSpans). A `FAIL`, `PASS` or `●` line there is
+ * text of the annotation, often an assertion message quoting a nested Jest run, printed
+ * without the indentation that would otherwise mark it as nested. It is never a marker.
+ */
+export function extractJest(
+  lines: string[],
+  annotationSpans: LineSpan[] = [],
+): { failures: Failure[]; diagnostics: Diagnostic[] } {
   const failures: Failure[] = [];
+  const inAnnotation = (i: number) => annotationSpans.some((s) => s.startLine <= i + 1 && i + 1 <= s.endLine);
   const diagnostics: Diagnostic[] = [];
   let context: FileContext = "none";
   let inSummary = false;
@@ -40,10 +72,31 @@ export function extractJest(lines: string[]): { failures: Failure[]; diagnostics
   // by its own file's FAIL line (Jest prints one per entry), so this is also the
   // summary entry's own file when we're inSummary.
   let currentFile: string | undefined;
+  // Incremented after each Test Suites: line, the end of a Jest run.
+  let run = 0;
   // The bullet being read. A block that is not a failure (Console, Validation Warning,
   // a bullet with no failure context) is still "open", so that its lines are consumed
   // and cannot be attached to the failure before it.
   let block: OpenBlock | "ignored" | null = null;
+  // Set when a progress line ended a block: the 0-based index of that line. Until the
+  // next marker, no bullet starts a block. File context and run are left unchanged.
+  let suppressedFrom: number | null = null;
+  // A log ending with a newline has no line after it: split gives an empty last element.
+  const lastLine = lines.length > 0 && lines[lines.length - 1] === "" ? lines.length - 1 : lines.length;
+
+  /** Ends suppression; `lastExcluded` is the 1-based last line of the excluded range. */
+  const endSuppression = (lastExcluded: number): void => {
+    if (suppressedFrom === null) return;
+    diagnostics.push({
+      code: "jest-progress-line-ends-block",
+      message:
+        "A dot-reporter progress line ends the Jest failure block; the lines from line to endLine belong to no failure.",
+      line: suppressedFrom + 1,
+      endLine: lastExcluded,
+      text: lines[suppressedFrom].trimEnd(),
+    });
+    suppressedFrom = null;
+  };
 
   const closeBlock = (endExclusive: number, boundary: BoundaryState): void => {
     const current = block;
@@ -62,6 +115,7 @@ export function extractJest(lines: string[]): { failures: Failure[]; diagnostics
       rawText: segment.text,
       segments: [segment],
       ...(current.file !== undefined ? { suiteFile: current.file } : {}),
+      jestRun: current.run,
       extraction: {
         method: current.method,
         boundary,
@@ -76,6 +130,43 @@ export function extractJest(lines: string[]): { failures: Failure[]; diagnostics
     const line = lines[i].trimEnd();
     const bullet = BULLET_RE.exec(line);
 
+    // A progress line ends an open failure block or summary entry when it follows a blank
+    // line and the block already has a body. Its lines, and everything up to the next
+    // marker, belong to no block.
+    if (
+      block !== null &&
+      block !== "ignored" &&
+      PROGRESS_RE.test(line) &&
+      lines[i - 1].trim() === "" &&
+      !inAnnotation(i) &&
+      lines.slice(block.start + 1, i).some((l) => l.trim() !== "")
+    ) {
+      closeBlock(i, "complete");
+      suppressedFrom = i;
+      continue;
+    }
+
+    // A test-file path counts as a file header only when the next non-blank line is a
+    // failure bullet, checked before any state changes. Otherwise it is ordinary text.
+    const pathMatch = TEST_PATH_RE.exec(line);
+    if (pathMatch && !inAnnotation(i)) {
+      let j = i + 1;
+      while (j < lines.length && lines[j].trim() === "") j++;
+      if (j < lines.length && !inAnnotation(j) && failureBulletName(lines[j]) !== null) {
+        endSuppression(i);
+        closeBlock(i, "complete");
+        context = "fail";
+        currentFile = pathMatch[1];
+        diagnostics.push({
+          code: "jest-path-as-file-header",
+          message: "A test-file path followed by a failure bullet is read as that file's FAIL line.",
+          line: i + 1,
+          text: line,
+        });
+        continue;
+      }
+    }
+
     const isMarker =
       FAIL_RE.test(line) ||
       PASS_RE.test(line) ||
@@ -85,6 +176,35 @@ export function extractJest(lines: string[]): { failures: Failure[]; diagnostics
       bullet !== null;
     if (!isMarker) continue;
 
+    // The `##[` line that starts the annotation already closed any open block and reset
+    // the context, so skipping here attaches these lines to nothing.
+    if (inAnnotation(i)) {
+      diagnostics.push({
+        code: "jest-marker-in-annotation",
+        message:
+          "A Jest marker inside a multi-line GitHub Actions annotation is text of that annotation, not Jest's own report.",
+        line: i + 1,
+        text: line,
+      });
+      continue;
+    }
+
+    // While suppressed, a bullet is reported and attached to nothing; any other marker
+    // ends suppression and is then handled as usual.
+    if (suppressedFrom !== null) {
+      if (bullet !== null) {
+        diagnostics.push({
+          code: "jest-bullet-after-progress",
+          message:
+            "A bullet after a dot-reporter progress line, before the next marker, cannot be tied to a file and run, so it is not treated as a failure.",
+          line: i + 1,
+          text: line,
+        });
+        continue;
+      }
+      endSuppression(i);
+    }
+
     closeBlock(i, "complete");
     block = null;
 
@@ -92,7 +212,8 @@ export function extractJest(lines: string[]): { failures: Failure[]; diagnostics
       const failMatch = FAIL_RE.exec(line);
       if (failMatch) {
         context = "fail";
-        currentFile = failMatch[1].trim();
+        // Used for FAIL lines in runs and in the summary alike, so both get the same path.
+        currentFile = failMatch[1].trim().replace(FAIL_DURATION_RE, "");
       } else if (PASS_RE.test(line)) {
         // The summary lists only failing files, so a PASS line means a new run has
         // started and summary mode is over.
@@ -102,9 +223,11 @@ export function extractJest(lines: string[]): { failures: Failure[]; diagnostics
         inSummary = true;
         context = "none";
       } else {
-        // Test Suites: or a ##[ marker ends everything before it.
+        // Test Suites: or a ##[ marker ends everything before it. Test Suites: also
+        // ends the run.
         inSummary = false;
         context = "none";
+        if (SUITES_RE.test(line)) run++;
       }
       continue;
     }
@@ -127,7 +250,7 @@ export function extractJest(lines: string[]): { failures: Failure[]; diagnostics
       });
       block = "ignored";
     } else if (context === "fail" || inSummary) {
-      block = { start: i, name, method: inSummary ? "jest-summary-entry" : "jest-fail-block", file: currentFile };
+      block = { start: i, name, method: inSummary ? "jest-summary-entry" : "jest-fail-block", file: currentFile, run };
     } else {
       diagnostics.push({
         code: "jest-bullet-outside-fail-context",
@@ -139,6 +262,7 @@ export function extractJest(lines: string[]): { failures: Failure[]; diagnostics
     }
   }
 
+  endSuppression(lastLine);
   // The log ended while a block was still open, so its end was never seen.
   closeBlock(lines.length, "truncated");
   return { failures, diagnostics };
