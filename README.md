@@ -231,6 +231,15 @@ npm install -g ./flaky-finder-0.1.0.tgz   # use the file name npm pack printed
 flaky-finder --version
 ```
 
+### Show the result in a GitHub Actions job summary
+
+[`.github/workflows/example-usage.yml`](.github/workflows/example-usage.yml)
+analyzes a log and writes the text output to the job summary, in a code block,
+cut at 900 KB to stay under GitHub's 1 MiB limit per step. The comments in it
+show how to run it on your own failed test output with `if: failure()`. The
+summary shows that log text to anyone who can see the run, so check what your
+test logs contain first.
+
 ## Features
 
 ### Raw CI logs work as they are
