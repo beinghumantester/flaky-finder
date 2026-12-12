@@ -203,6 +203,18 @@ npm test           # run all tests
 npm run coverage   # run tests with a c8 coverage report (HTML in coverage/)
 npm run lint       # ESLint
 npm run format     # Prettier
+npm run check:package  # pack, install into a clean folder, run the installed command
+```
+
+### Install the command from a package
+
+flaky-finder is not published to the npm registry. To install the
+`flaky-finder` command, build a package and install it:
+
+```bash
+npm pack                                  # builds dist/ first, writes flaky-finder-<version>.tgz
+npm install -g ./flaky-finder-0.1.0.tgz   # use the file name npm pack printed
+flaky-finder --version
 ```
 
 ## Features

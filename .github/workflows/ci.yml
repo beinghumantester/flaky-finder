@@ -17,6 +17,8 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run coverage
+      - name: npm package builds, installs and runs from a clean folder
+        run: npm run check:package
       - run: npm run cli -- fixtures/pytest-sample.log
       - run: npm run cli -- fixtures/jest-sample.log
       - run: npm run cli -- fixtures/playwright-sample.log

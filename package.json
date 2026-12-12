@@ -6,8 +6,16 @@
   "bin": {
     "flaky-finder": "./dist/cli.js"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "prepack": "npm run clean && npm run build",
+    "check:package": "tsx --test tests/package.check.ts",
     "cli": "tsx src/cli.ts",
     "test": "tsx --test tests/*.test.ts",
     "coverage": "c8 npm test",
