@@ -399,3 +399,26 @@ none changes extraction or classification.
    accuracy result.
 4. **Still open:** the extraction thresholds, which the holdout did not meet, and the
    GitHub Actions example that writes the result to the job summary.
+
+### 2026-12-12: GitHub Actions job summary example
+
+Recorded after the release fixes. No threshold, label or scoring change, and no tool
+code change.
+
+1. **Example.** [`example-usage.yml`](../.github/workflows/example-usage.yml) runs
+   `analyze` and writes the text output to the job summary, in a code block whose
+   fence is longer than any run of backticks in the output. The output is cut at 900
+   KiB, counted in UTF-8 bytes with the heading and fences, to stay under GitHub's
+   limit of 1 MiB per step, with a note when it is cut. Its comments show how to run
+   it with `if: failure()` on a team's own test output, and warn that the summary
+   shows log text to anyone who can see the run. It also runs on pull requests that
+   change it.
+2. **Working run:** <https://github.com/beinghumantester/flaky-finder/actions/runs/48995164243>,
+   at `487f56a`, on the pull request that added it. Every step passed, and the
+   summary showed the full text output for `fixtures/pytest-sample.log`. This shows
+   the example's mechanics on the sample log; it does not test it on real CI logs.
+   The fence and the size limit were tested locally, with a 7-backtick run and a 2 MB
+   multi-byte output.
+3. **Criterion "GitHub Actions"** ("One working example writes the result to the job
+   summary") is met by this example. Still open: the extraction thresholds, which the
+   holdout did not meet.
