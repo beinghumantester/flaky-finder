@@ -1,9 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import {
+  closeSync,
+  existsSync,
+  mkdtempSync,
+  openSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { cleanLog } from "../src/log-cleaning.js";
 
 // End-to-end: runs the real CLI in a child process, so argument parsing,
 // exit codes and stdout shape are tested exactly as a CI step would see them.
@@ -95,6 +105,145 @@ test("a missing log file exits 1 with a readable message", () => {
   const { code, stderr } = cli("analyze", "does-not-exist.log");
   assert.equal(code, 1);
   assert.match(stderr, /Could not read does-not-exist\.log/);
+});
+
+// `-` reads the log from stdin. Every log fixture is analyzed both ways, and the whole
+// JSON document must be the same except `input`, which records what was given.
+const LOG_FIXTURES = [
+  ...readdirSync("fixtures")
+    .filter((f) => f.endsWith(".log"))
+    .map((f) => join("fixtures", f)),
+  ...readdirSync(join("fixtures", "real-excerpts"))
+    .filter((f) => f.endsWith(".log"))
+    .map((f) => join("fixtures", "real-excerpts", f)),
+];
+
+// Absolute paths, so the CLI can also run from another working directory.
+const CLI_PATH = resolve("src/cli.ts");
+
+function cliStdin(input: string | Buffer, args: string[], cwd?: string) {
+  const result = spawnSync(process.execPath, ["--import", import.meta.resolve("tsx"), CLI_PATH, ...args], {
+    input,
+    cwd,
+    encoding: "utf8",
+    env: { ...process.env, FLAKY_FINDER_API_KEY: "", FLAKY_FINDER_RULES_FILE: "" },
+  });
+  return { code: result.status, stdout: result.stdout, stderr: result.stderr };
+}
+
+test("analyze - reads stdin and gives the same JSON as the file, except input", () => {
+  assert.ok(LOG_FIXTURES.length >= 10, "expected the fixture logs to be found");
+  for (const fixture of LOG_FIXTURES) {
+    const fromFile = cli("analyze", fixture, "--json");
+    const fromStdin = cliStdin(readFileSync(fixture), ["analyze", "-", "--json"]);
+    assert.equal(fromFile.code, 0, fixture);
+    assert.equal(fromStdin.code, 0, fixture);
+    assert.equal(fromStdin.stderr, fromFile.stderr, fixture);
+    const fileJson = JSON.parse(fromFile.stdout);
+    const stdinJson = JSON.parse(fromStdin.stdout);
+    assert.equal(fileJson.input, fixture);
+    assert.equal(stdinJson.input, "-");
+    assert.deepEqual({ ...stdinJson, input: fixture }, fileJson, fixture);
+  }
+});
+
+test("analyze - text output matches the file's, except the name in the first line", () => {
+  const fixture = "fixtures/pytest-sample.log";
+  const fromFile = cli("analyze", fixture);
+  const fromStdin = cliStdin(readFileSync(fixture), ["analyze", "-"]);
+  assert.equal(fromStdin.code, 0);
+  assert.match(fromStdin.stdout, /^Parsed 2 failure\(s\) from -\n/);
+  assert.equal(fromStdin.stdout.replace(/ from -\n/, ` from ${fixture}\n`), fromFile.stdout);
+});
+
+test("a bare - works like analyze -", () => {
+  const input = readFileSync("fixtures/jest-sample.log");
+  const bare = cliStdin(input, ["-", "--json"]);
+  const explicit = cliStdin(input, ["analyze", "-", "--json"]);
+  assert.equal(bare.code, 0);
+  assert.equal(bare.stdout, explicit.stdout);
+});
+
+test("empty stdin is analyzed like an empty file, without crashing", () => {
+  const dir = mkdtempSync(join(tmpdir(), "flaky-finder-cli-"));
+  try {
+    const empty = join(dir, "empty.log");
+    writeFileSync(empty, "");
+    const fromFile = cli("analyze", empty, "--json");
+    const fromStdin = cliStdin("", ["analyze", "-", "--json"]);
+    assert.equal(fromStdin.code, 0);
+    assert.deepEqual({ ...JSON.parse(fromStdin.stdout), input: empty }, JSON.parse(fromFile.stdout));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("- never opens a file named -, even when one exists", () => {
+  const dir = mkdtempSync(join(tmpdir(), "flaky-finder-cli-"));
+  try {
+    writeFileSync(join(dir, "-"), readFileSync("fixtures/jest-sample.log"));
+    const { code, stdout } = cliStdin(readFileSync("fixtures/pytest-sample.log"), ["analyze", "-", "--json"], dir);
+    assert.equal(code, 0);
+    assert.equal(JSON.parse(stdout).results[0].framework, "pytest");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// Closed stdout: the reading end of the pipe is closed before the child writes
+// anything, as `| head` does after its first lines, so every write fails with EPIPE.
+function runWithClosedStdout(args: string[]): Promise<{ code: number | null; stderr: string }> {
+  return new Promise((done, fail) => {
+    const child = spawn(process.execPath, args, {
+      stdio: ["ignore", "pipe", "pipe"],
+      env: { ...process.env, FLAKY_FINDER_API_KEY: "", FLAKY_FINDER_RULES_FILE: "" },
+    });
+    child.stdout.destroy();
+    let stderr = "";
+    child.stderr.on("data", (chunk) => (stderr += chunk));
+    child.on("error", fail);
+    child.on("close", (code) => done({ code, stderr }));
+  });
+}
+
+test("closed-stdout check: a plain Node script that writes after start-up gets EPIPE", async () => {
+  // Shows the method really triggers EPIPE, so the CLI tests below are not passing
+  // only because nothing was ever written.
+  const { code, stderr } = await runWithClosedStdout([
+    "-e",
+    "setTimeout(() => { for (let i = 0; i < 10; i++) process.stdout.write('line\\n'); }, 200);",
+  ]);
+  assert.equal(code, 1);
+  assert.match(stderr, /Error: write EPIPE/);
+});
+
+test("a closed stdout (as with | head) ends analyze quietly with exit 0", async () => {
+  for (const args of [
+    ["analyze", "fixtures/pytest-sample.log"],
+    ["analyze", "fixtures/playwright-sample.log"],
+    ["analyze", "fixtures/pytest-sample.log", "--json"],
+    ["--help"],
+  ]) {
+    const { code, stderr } = await runWithClosedStdout(["--import", "tsx", "src/cli.ts", ...args]);
+    assert.equal(code, 0, `${args.join(" ")}: ${stderr}`);
+    assert.doesNotMatch(stderr, /EPIPE|Unhandled 'error' event|\n\s+at /, args.join(" "));
+  }
+});
+
+test("a stdout error other than EPIPE still fails (exit 1)", { skip: !existsSync("/dev/full") }, () => {
+  // /dev/full fails every write with ENOSPC (Linux).
+  const full = openSync("/dev/full", "w");
+  try {
+    const result = spawnSync(
+      process.execPath,
+      ["--import", "tsx", "src/cli.ts", "analyze", "fixtures/pytest-sample.log"],
+      { stdio: ["ignore", full, "pipe"], encoding: "utf8", env: { ...process.env, FLAKY_FINDER_API_KEY: "" } },
+    );
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /ENOSPC/);
+  } finally {
+    closeSync(full);
+  }
 });
 
 test("history ingest/show/report --json round-trip through a throwaway database", () => {
@@ -280,6 +429,120 @@ test("JSON contract: history ingest/show/report keep their documented fields", (
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// Text output, evidence of failures without a verdict: the block under "evidence lines:".
+function evidenceBlocks(stdout: string): string[][] {
+  const blocks: string[][] = [];
+  const lines = stdout.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i] !== "   evidence lines:") continue;
+    const block: string[] = [];
+    while (lines[i + 1]?.startsWith("     ")) block.push(lines[++i].slice(5));
+    blocks.push(block);
+  }
+  return blocks;
+}
+
+test("text output shows a failure's evidence lines when it has no verdict, numbered as in the original log", () => {
+  // The GitHub Actions copy has timestamps and \r\n, so the shown text is the cleaned
+  // line, and its number is the line's number in the file as downloaded.
+  const fixture = "fixtures/github-actions-pytest.log";
+  const logLines = cleanLog(readFileSync(fixture, "utf8")).split("\n");
+  const { code, stdout } = cli("analyze", fixture);
+  assert.equal(code, 0);
+  const blocks = evidenceBlocks(stdout);
+  assert.equal(blocks.length, 1);
+  const segments = JSON.parse(cli("analyze", fixture, "--json").stdout).results.find(
+    (r: { verdict: string }) => r.verdict === "UNVERIFIED",
+  ).segments;
+  const expected = segments.reduce(
+    (n: number, s: { startLine: number; endLine: number }) => n + s.endLine - s.startLine + 1,
+    0,
+  );
+  assert.equal(blocks[0].length, expected);
+  for (const shown of blocks[0]) {
+    const [, number, text = ""] = /^\s*(\d+) \|(?: (.*))?$/.exec(shown) ?? [];
+    assert.ok(number, `numbered line: ${shown}`);
+    assert.equal(text, logLines[Number(number) - 1], `line ${number}`);
+  }
+});
+
+test("text output shows at most 20 evidence lines, then how many more --json has", () => {
+  const fixture = "fixtures/real-excerpts/pytest-separators-captured-output.log";
+  const result = JSON.parse(cli("analyze", fixture, "--json").stdout).results[0];
+  const total = result.segments.reduce(
+    (n: number, s: { startLine: number; endLine: number }) => n + s.endLine - s.startLine + 1,
+    0,
+  );
+  assert.ok(total > 20, "the fixture has more than 20 evidence lines");
+  const [block] = evidenceBlocks(cli("analyze", fixture).stdout);
+  assert.equal(block.length, 21);
+  assert.equal(block[20], `... ${total - 20} more line(s) (see --json)`);
+});
+
+test("a failure with a verdict keeps its one evidence line, with no evidence block", () => {
+  const { stdout } = cli("analyze", "fixtures/pytest-sample.log");
+  const block = stdout.split("\n\n")[1];
+  assert.equal(
+    block,
+    [
+      "🟡 ENVIRONMENT_SIGNAL_DETECTED  (signature-match: exact, via rule)",
+      "   test: test_fetch_user_retries",
+      "   lines: 2-9 (complete, pytest-failures-section, call)",
+      "   evidence (line 7): E       requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "   why: The connection was reset mid-request (E       requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))). This is a network signature — it can occur for several different reasons, and the log alone does not establish which one, or whether the test is actually intermittent. Treat this as a lead to check, not a confirmed diagnosis.",
+    ].join("\n"),
+  );
+  assert.equal(evidenceBlocks(stdout).length, 1, "only the UNVERIFIED failure gets a block");
+});
+
+test("an UNVERIFIED failure decided by a rule keeps its one evidence line, with no evidence block", () => {
+  const dir = mkdtempSync(join(tmpdir(), "flaky-finder-cli-"));
+  try {
+    const rules = join(dir, "rules.json");
+    writeFileSync(
+      rules,
+      JSON.stringify({
+        rules: [
+          {
+            id: "team-cart-assertion",
+            category: "assertion",
+            verdict: "UNVERIFIED",
+            matchStrength: "exact",
+            pattern: "assert 200 == 180",
+          },
+        ],
+      }),
+    );
+    const { code, stdout } = cliWithEnv({ FLAKY_FINDER_RULES_FILE: rules }, "analyze", "fixtures/pytest-sample.log");
+    assert.equal(code, 0);
+    const block = stdout.split("\n\n").find((b) => b.includes("test: test_discount_calculation")) ?? "";
+    assert.match(block, /^⚪ UNVERIFIED .*via custom rule team-cart-assertion\)/);
+    assert.match(block, /\n {3}evidence \(line 15\): E {7}assert 200 == 180\n/);
+    assert.match(block, /\n {3}abstained: rule-abstained\n/);
+    assert.deepEqual(evidenceBlocks(stdout), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("each evidence segment's text has exactly one line per line of its span", () => {
+  // The text output numbers segment lines from startLine, so this must hold for the
+  // numbers to point at the right log lines.
+  for (const fixture of LOG_FIXTURES) {
+    for (const result of JSON.parse(cli("analyze", fixture, "--json").stdout).results) {
+      for (const s of result.segments ?? []) {
+        assert.equal(s.text.split("\n").length, s.endLine - s.startLine + 1, `${fixture} ${s.startLine}-${s.endLine}`);
+      }
+    }
+  }
+});
+
+test("the unrecognized-log-format observation gets no evidence block: it is not a failure", () => {
+  const { stdout } = cli("analyze", "fixtures/real-excerpts/unknown-format-shell-script.log");
+  assert.match(stdout, /test: unrecognized-log-format/);
+  assert.deepEqual(evidenceBlocks(stdout), []);
 });
 
 test("--json writes only JSON to stdout; warnings and errors go to stderr", () => {

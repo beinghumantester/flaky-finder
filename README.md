@@ -163,6 +163,15 @@ LLM fallback: disabled (rules-only mode)
 ⚪ UNVERIFIED  (none verdict confidence, via none)
    test: test_discount_calculation
    lines: 10-17 (complete, pytest-failures-section, call)
+   evidence lines:
+     10 | _______________________ test_discount_calculation _______________________
+     11 |
+     12 |     def test_discount_calculation():
+     13 |         cart = Cart(items=[Item(price=100, qty=2)])
+     14 | >       assert cart.total_with_discount(code="SAVE10") == 180
+     15 | E       assert 200 == 180
+     16 |
+     17 | tests/test_cart.py:58: AssertionError
    abstained: no-rule-matched
    why: No known failure signature matched. This log alone does not establish whether the failure is caused by a product defect, the test itself, or the environment. Rerun history and code review may provide additional evidence, though neither is guaranteed to resolve it.
 
@@ -173,10 +182,28 @@ Summary: {
 }
 ```
 
+A failure that a rule decided shows the one line that decided it, even when the
+rule's verdict is `UNVERIFIED`. A failure that no rule decided shows its evidence
+lines instead, numbered as in the original log: at most 20, then how many more
+there are. `--json` always has all of them.
+
 The project also ships with `fixtures/jest-sample.log`,
 `fixtures/playwright-sample.log`, and `fixtures/github-actions-pytest.log`.
 The last one is the pytest sample exactly as GitHub Actions serves it, with
 timestamps, ANSI colors and Windows style line endings.
+
+Use `-` as the file name to read the log from stdin. The analysis is the same
+as for the file; only `input` in the `--json` output is `-`:
+
+```bash
+cat ci.log | npm run cli -- analyze -
+```
+
+Piping the output into a command that stops early, such as `head`, ends
+flaky-finder quietly with exit code 0. Other output errors still fail with
+exit code 1. Only standard output is handled this way: with `2>&1 | head`, a
+message written to standard error after `head` stops can still end with an
+error.
 
 Running `flaky-finder <file>` without the word `analyze` still works. Run
 `flaky-finder --help` to see every command, and `flaky-finder --version` to
@@ -190,6 +217,18 @@ npm test           # run all tests
 npm run coverage   # run tests with a c8 coverage report (HTML in coverage/)
 npm run lint       # ESLint
 npm run format     # Prettier
+npm run check:package  # pack, install into a clean folder, run the installed command
+```
+
+### Install the command from a package
+
+flaky-finder is not published to the npm registry. To install the
+`flaky-finder` command, build a package and install it:
+
+```bash
+npm pack                                  # builds dist/ first, writes flaky-finder-<version>.tgz
+npm install -g ./flaky-finder-0.1.0.tgz   # use the file name npm pack printed
+flaky-finder --version
 ```
 
 ## Features

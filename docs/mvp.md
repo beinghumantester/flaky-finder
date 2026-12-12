@@ -364,3 +364,38 @@ are kept outside the repository, because they contain log text.
 6. **Next.** This set has now been used. A fix made because of these findings is
    measured on it as a development set, and a claim about new logs needs a new
    holdout, as "Datasets" says.
+
+### 2026-12-12: release fixes after the holdout
+
+Recorded after the holdout results. No threshold, label or scoring change. These four
+gaps were found in a read-only check before the holdout and left until it was scored,
+because the source was frozen. None of them was informed by the holdout results, and
+none changes extraction or classification.
+
+1. **Fixes**, each tested and reviewed on its own:
+   - `7d12fed` **Input:** `-` reads the log from stdin, in full, before analysis. The
+     `--json` output is the same as for the file, except `input`, which is `-`.
+   - `5090935` **Piping:** when stdout is closed early (`| head`), the write error
+     `EPIPE` ends the CLI quietly with exit code 0. Any other stdout error still fails
+     with exit code 1. Only stdout is handled: with `2>&1 | head`, a message written
+     to stderr after `head` stops can still end with an error.
+   - `8522f93` **Packaging:** the package holds only `dist/`, `package.json`, README
+     and LICENSE (25 files instead of 150), and `dist/` is rebuilt before packing.
+     `npm run check:package` packs the tarball, installs it into a clean folder and
+     runs the installed command there; it runs in CI.
+   - `1a3f9c8` **Evidence shown:** a failure that no rule decided shows its evidence
+     lines in the text output, numbered as in the original log.
+2. **Reading of "Evidence shown"**, fixed here: the text output shows at most 20
+   evidence lines per failure, then how many more there are; `--json` always has all
+   of them. A failure that a rule decided, including one with an `UNVERIFIED`
+   verdict, shows that rule's one evidence line, as before. The
+   `unrecognized-log-format` observation gets no evidence lines, because it is not a
+   failure ("Matching an extracted failure to a label").
+3. **Regression check on the development set**, at `1a3f9c8`, with the same run
+   script as the official run at `4cd2bf2`: the 49 `--json` outputs are
+   byte-identical to that run's, with the same exit codes, empty stderr, and the
+   same score (precision 47/47, recall 47/47, evidence 47/47, duplicate handling
+   61/61). This shows the fixes did not change the analysis; it is not a new
+   accuracy result.
+4. **Still open:** the extraction thresholds, which the holdout did not meet, and the
+   GitHub Actions example that writes the result to the job summary.

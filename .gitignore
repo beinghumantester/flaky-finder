@@ -5,3 +5,4 @@ dist/
 .flaky-finder/
 coverage/
 __pycache__/
+*.tgz

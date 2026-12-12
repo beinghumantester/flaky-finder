@@ -4,6 +4,7 @@ import { parseArgs } from "node:util";
 import { analyzeLog } from "./analyze-log.js";
 import { hasApiKey, llmEndpointHost, queryLlm } from "./llm.js";
 import { CustomRuleError, loadCustomRules } from "./custom-rules.js";
+import { formatEvidenceLines } from "./evidence-text.js";
 import { GROUP_LIMITATION } from "./failure-grouping.js";
 import type { AnalysisResult, Rule } from "./types.js";
 
@@ -21,7 +22,7 @@ const VERDICT_ICON: Record<AnalysisResult["verdict"], string> = {
 };
 
 const USAGE = `Usage:
-  flaky-finder analyze <ci-log-file> [--json]
+  flaky-finder analyze <ci-log-file> [--json]    (use - to read the log from stdin)
   flaky-finder <ci-log-file> [--json]            (same as analyze)
   flaky-finder history <ingest|show|report> ...  (see: flaky-finder history --help)
   flaky-finder --help | --version
@@ -41,6 +42,12 @@ function readVersion(): string {
   // Resolves to the package root from both src/ (tsx) and dist/ (built).
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
   return pkg.version;
+}
+
+async function readStdin(): Promise<string> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of process.stdin) chunks.push(chunk as Buffer);
+  return Buffer.concat(chunks).toString("utf8");
 }
 
 function usageError(message: string): never {
@@ -86,11 +93,13 @@ async function runAnalyze(argv: string[]): Promise<void> {
     }
   }
 
+  // `-` means stdin, read in full before analysis. The bytes are decoded the same way
+  // as a file's, so both give the same analysis; only `input` records which was used.
   let raw: string;
   try {
-    raw = readFileSync(file, "utf8");
+    raw = file === "-" ? await readStdin() : readFileSync(file, "utf8");
   } catch (err) {
-    console.error(`Could not read ${file}: ${(err as Error).message}`);
+    console.error(`Could not read ${file === "-" ? "stdin" : file}: ${(err as Error).message}`);
     process.exit(1);
   }
 
@@ -164,6 +173,19 @@ async function runAnalyze(argv: string[]): Promise<void> {
     if (r.evidenceLine) {
       const at = r.evidenceLocation ? ` (line ${r.evidenceLocation.startLine})` : "";
       console.log(`   evidence${at}: ${r.evidenceLine}`);
+    }
+    // An UNVERIFIED failure that no rule decided has no evidence line of its own, so
+    // its primary evidence is shown instead (capped; --json has all of it). One that a
+    // rule decided keeps that rule's evidence line only. The unknown-format
+    // observation is not a failure, and its text is not evidence of one.
+    if (
+      r.verdict === "UNVERIFIED" &&
+      !r.evidenceLine &&
+      r.extraction?.method !== "unknown-format" &&
+      r.segments?.length
+    ) {
+      console.log("   evidence lines:");
+      for (const line of formatEvidenceLines(r.segments)) console.log(`     ${line}`);
     }
     if (r.abstainReason) console.log(`   abstained: ${r.abstainReason}`);
     console.log(`   why: ${r.explanation}`);
@@ -243,7 +265,17 @@ async function runHistory(argv: string[]): Promise<void> {
   history.runHistoryCommand(argv);
 }
 
+// A reader that stops early (`flaky-finder ... | head`) closes the pipe, and the next
+// write fails with EPIPE. That is not an analysis failure, so the CLI stops quietly
+// with exit 0. Any other stdout error is rethrown and fails as before.
+function exitQuietlyOnEpipe(err: NodeJS.ErrnoException): void {
+  if (err.code === "EPIPE") process.exit(0);
+  throw err;
+}
+
 async function main(): Promise<void> {
+  // Before anything is written, so every command and output path is covered.
+  process.stdout.on("error", exitQuietlyOnEpipe);
   const argv = process.argv.slice(2);
   const [first, ...rest] = argv;
 

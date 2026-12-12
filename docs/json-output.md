@@ -105,7 +105,7 @@ one the rules could not place:
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `tool` | object | Name and version that produced this output. |
-| `input` | string | The log file path as given. |
+| `input` | string | The log file path as given, or `-` when the log was read from stdin. |
 | `llmFallback` | boolean | Whether the optional LLM step was enabled for this run (`--llm`). |
 | `customRules` | object or `null` | `{ path, count }` when `FLAKY_FINDER_RULES_FILE` was set, else `null`. |
 | `results` | array | One result per failure, in log order. Never changed by grouping. |
