@@ -18,6 +18,11 @@ name: flaky-finder example
 
 on:
   workflow_dispatch:
+  # Also runs on a pull request that changes this file, so a change to the example
+  # is shown working before it is merged.
+  pull_request:
+    paths:
+      - .github/workflows/example-usage.yml
 
 jobs:
   classify-failures:
