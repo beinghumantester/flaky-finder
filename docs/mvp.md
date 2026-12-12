@@ -299,3 +299,68 @@ are the same in every run below.
    - Jest: a project name before the path on a `FAIL` line (`FAIL Core upload  admin/…`)
      stays part of the file's path.
    - Playwright: header padding at a width other than 100 stays in the name.
+
+### 2026-12-12: holdout results
+
+Recorded after the one holdout run. No threshold, label or scoring change. Tool code
+`4cd2bf2` (unchanged since the freeze), scoring script `c33c21e`, holdout labels
+`105503c`, committed before the run. 24 logs, chosen as
+[the holdout selection](../evaluation/holdout/SELECTION.md) describes: 12 Jest and 12
+Playwright, 3 from each of 8 repositories. 8 Playwright logs have no labelled test
+failure: 6 failed at job level and 2 were non-test jobs (all 3 from payloadcms/payload,
+all 3 from supabase/supabase, 1 from immich-app/immich, 1 from toeverything/AFFiNE).
+Each `analyze --json` run exited with code 0 and printed nothing to stderr. Run records
+are kept outside the repository, because they contain log text.
+
+1. **Overall**, against the thresholds above:
+
+   | Measure | Result | Threshold | |
+   | --- | --- | --- | --- |
+   | Extraction precision | 80/106 (75.5%) | ≥ 95% | below |
+   | Extraction recall | 80/546 (14.7%) | ≥ 90% | below |
+   | Evidence attribution | 80/80 (100%) | ≥ 95% | meets |
+   | Duplicate handling | 761/779 (97.7%) | ≥ 95% | meets |
+
+2. **Per framework.** Both have at least 10 labelled failures, so both are decided.
+
+   | Framework | Labelled | Recall (≥ 85%) | Precision |
+   | --- | --- | --- | --- |
+   | Jest | 481 | 21/481 (4.4%), below | 21/39 (53.8%) |
+   | Playwright | 65 (+ 2 ambiguous) | 59/65 (90.8%), meets | 59/67 (88.1%) |
+
+3. **Per repository.**
+
+   | Repository | Framework | Found | Missed | Wrongly extracted |
+   | --- | --- | --- | --- | --- |
+   | babel/babel | Jest | 3 | 5 | 0 |
+   | mattermost/mattermost | Jest | 18 | 0 | 18 duplicates |
+   | prettier/prettier | Jest | 0 | 452 | 0 |
+   | twentyhq/twenty | Jest | 0 | 3 | 0 |
+   | immich-app/immich | Playwright | 0 | 6 | 8 invented |
+   | toeverything/AFFiNE | Playwright | 59 | 0 | 0 |
+   | payloadcms/payload | Playwright | — | — | — |
+   | supabase/supabase | Playwright | — | — | — |
+
+   payloadcms/payload and supabase/supabase have no labelled test failure: all 6 of
+   their logs are out of scope, so no extraction result is calculated for them.
+
+4. **Findings**, recorded and not fixed before scoring:
+   - **Jest logs not recognized.** On 8 Jest logs (2 babel, all 3 prettier, all 3
+     twenty) the tool reported `unrecognized-log-format` and no failure. That gives
+     460 of the 466 missed failures; prettier alone has 452.
+   - **Repeats reported as failures.** On mattermost, 18 repeat entries were reported
+     as failures besides the failures they repeat.
+   - **Playwright project name.** On immich, every extracted name starts with the
+     project, `[maintenance] ›`; the labelled names do not, so no failure matched.
+     The 2 extra invented entries are the test labelled as ambiguous (`flaky`), so
+     they were counted as invented instead of being left out.
+   - Evidence was correct for every matched failure.
+5. **What this shows.** The extractor does not meet the MVP criteria on new logs:
+   precision and overall recall are below their thresholds, and Jest recall is far
+   below. Playwright meets its recall threshold pooled, but 59 of its 65 failures come
+   from one repository, and immich scored 0 of 6. With 8 repositories, logs from the
+   same repository are not independent, so a repository-level result says more than
+   the pooled one.
+6. **Next.** This set has now been used. A fix made because of these findings is
+   measured on it as a development set, and a claim about new logs needs a new
+   holdout, as "Datasets" says.

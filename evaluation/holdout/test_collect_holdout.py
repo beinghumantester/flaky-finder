@@ -52,6 +52,8 @@ class FakeApi:
             return subprocess.CompletedProcess(args, 1, "", result)
         m = re.search(r"[?&]page=(\d+)", path)
         page = int(m.group(1)) if m else 1
+        m = re.search(r"[?&]per_page=(\d+)", path)
+        size = int(m.group(1)) if m else 30  # GitHub's default
         if "/logs" in path:
             jid = int(path.split("/jobs/")[1].split("/")[0])
             res = self.logs.get(jid, [LOG])
@@ -63,8 +65,8 @@ class FakeApi:
             rid = int(path.split("/runs/")[1].split("/")[0])
             att = int(path.split("/attempts/")[1].split("/")[0])
             items = self.jobs.get((rid, att), [])
-            return subprocess.CompletedProcess(args, 0, json.dumps({"jobs": items[(page - 1) * 100 : page * 100]}), "")
-        items = self.runs[(page - 1) * 100 : page * 100]
+            return subprocess.CompletedProcess(args, 0, json.dumps({"jobs": items[(page - 1) * size : page * size]}), "")
+        items = self.runs[(page - 1) * size : page * size]
         return subprocess.CompletedProcess(args, 0, json.dumps({"workflow_runs": items}), "")
 
 
@@ -268,15 +270,25 @@ class TestCaps(Base):
 
     def test_jobs_paginated_sorted_across_pages_then_capped(self):
         runs = [run(1, "2026-12-01T00:00:00Z")]
-        ids = list(range(1105, 1000, -1))  # 105 jobs, newest first, so page 2 holds the smallest ids
+        ids = list(range(1105, 1000, -1))  # 105 jobs, newest first, so page 4 holds the smallest ids
         api = FakeApi(runs, {(1, 1): [job(i) for i in ids]})
         manifest, cands = self.collect(api)
         job_pages = [c for c in api.calls if "/attempts/" in c]
-        self.assertEqual(len(job_pages), 3)  # 100, 5, then empty
+        self.assertEqual(len(job_pages), 5)  # 30, 30, 30, 15, then empty
+        self.assertTrue(all("per_page=30&" in c for c in job_pages))
         self.assertEqual(len(cands), 105)  # every matching job is accounted for
         self.assertEqual([c["job_id"] for c in cands], sorted(ids))
-        self.assertEqual([m["job_id"] for m in manifest], [1001, 1002])  # both from page 2, after sorting
+        self.assertEqual([m["job_id"] for m in manifest], [1001, 1002])  # both from page 4, after sorting
         self.assertEqual({c["outcome"] for c in cands[2:]}, {"not selected (per-run cap)"})
+
+    def test_run_attempt_with_291_jobs_listed_fully(self):  # the size that failed at 100 per page
+        runs = [run(1, "2026-12-01T00:00:00Z")]
+        api = FakeApi(runs, {(1, 1): [job(i) for i in range(5291, 5000, -1)]})
+        manifest, cands = self.collect(api)
+        job_pages = [c for c in api.calls if "/attempts/" in c]
+        self.assertEqual(len(job_pages), 11)  # 9 full pages, 21, then empty
+        self.assertEqual(len(cands), 291)
+        self.assertEqual([m["job_id"] for m in manifest], [5001, 5002])
 
 
 class TestDownload(Base):

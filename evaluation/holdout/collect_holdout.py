@@ -52,6 +52,12 @@ IN_PROGRESS = "COLLECTION-IN-PROGRESS"  # present while a collection runs; left 
 # 2026-12-08, so 3 tries 60 s apart stopped runs 5 and 6. Downloads keep 3 tries, 60 s apart.
 LIST_TRIES = 8
 LIST_WAIT = 10  # seconds between listing tries
+# Page sizes (dated note 2026-12-10, seventh collection): a 100-job page of a 291-job run
+# attempt failed with HTTP 502 every time (about 12 s, a server timeout); 50 and 20 per page
+# worked. 30 is GitHub's default. Every page is read and jobs are sorted by id, so the page
+# size changes the number of calls, not the jobs listed. Run listings never failed: 100.
+RUN_PAGE = 100
+JOB_PAGE = 30
 USAGE = "usage: collect_holdout.py <out_dir> [--reserve jest|playwright]"
 
 
@@ -77,11 +83,11 @@ def api_json(path):
     raise RuntimeError(f"API call failed {LIST_TRIES} times: {path}: {error}")
 
 
-def all_pages(path, key):
+def all_pages(path, key, per_page):
     items, page = [], 1
     while True:
         sep = "&" if "?" in path else "?"
-        data = api_json(f"{path}{sep}per_page=100&page={page}")
+        data = api_json(f"{path}{sep}per_page={per_page}&page={page}")
         batch = data[key]
         items.extend(batch)
         if not batch:
@@ -111,7 +117,7 @@ def download(repo, job_id):
 
 def collect(framework, repo, workflow, out, manifest, candidates):
     runs = all_pages(
-        f"repos/{repo}/actions/workflows/{workflow}/runs?status=failure&created={WINDOW}", "workflow_runs"
+        f"repos/{repo}/actions/workflows/{workflow}/runs?status=failure&created={WINDOW}", "workflow_runs", RUN_PAGE
     )
     returned = len(runs)
     # Rule 1: the window end is exclusive; the search syntax range is inclusive, so trim.
@@ -120,7 +126,7 @@ def collect(framework, repo, workflow, out, manifest, candidates):
     got = 0
     for run in runs:
         attempt = run["run_attempt"]  # rule 3, recorded below
-        jobs = all_pages(f"repos/{repo}/actions/runs/{run['id']}/attempts/{attempt}/jobs", "jobs")
+        jobs = all_pages(f"repos/{repo}/actions/runs/{run['id']}/attempts/{attempt}/jobs", "jobs", JOB_PAGE)
         jobs = [j for j in jobs if j["conclusion"] == "failure" and JOB_FILTER.search(j["name"])]  # rule 4
         jobs.sort(key=lambda j: j["id"])  # rule 2
         taken = 0

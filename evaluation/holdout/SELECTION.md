@@ -283,3 +283,32 @@ once. If all 8 tries fail, the collection stops as before.
 **Unchanged.** Downloads (rule 6: 3 tries, 60 seconds apart), the window, repositories,
 workflows, caps, sort order, outcomes and every other rule. The seventh collection starts
 again from the beginning in a fresh folder.
+
+### 2026-12-10: seventh collection stopped; smaller pages for job listings
+
+The seventh collection (`b938c46`, started 2026-12-10T01:34:58Z) got through all five Jest
+repositories, including all 356 twentyhq/twenty runs, then stopped on payloadcms/payload:
+`API call failed 8 times: repos/payloadcms/payload/actions/runs/46531059601/attempts/2/jobs?per_page=100&page=1: gh: Server Error (HTTP 502)`.
+It is kept, renamed to `~/Downloads/flaky-finder-holdout-2026-12-06-partial-7/`, with its
+output; no log in it is opened.
+
+**Measured on 2026-12-10** (job listings only, no logs downloaded). That call failed 6 of
+6 times, each after about 12 seconds. Attempt 1 of the same run and another payload run
+worked 3 of 3 times. That run attempt has 291 jobs; listing it at 50 per page worked
+(10 seconds) and at 20 per page worked (4 seconds). The run-level endpoint
+(`/runs/{run_id}/jobs?filter=latest`) also failed at 100 per page and worked at 20. So a
+100-job page of a large run is not intermittent: GitHub times out building it, and no
+number of retries helps. The twentyhq/twenty failures (replies of 4 to 12 seconds, about
+1 in 5 failing) may have the same cause; that is not proven.
+
+**Change.** Job listings (rule 4) now ask for 30 jobs per page (`JOB_PAGE`), GitHub's
+default page size (GitHub Docs, "List jobs for a workflow run attempt": `per_page`
+default 30, max 100). Every page is still read until an empty page, and jobs are still
+sorted by id before any outcome, so the page size changes the number of calls, not the
+jobs listed or selected. Run listings (rule 1) stay at 100 per page (`RUN_PAGE`); they
+have not failed. The retry from the earlier 2026-12-10 note (8 tries, 10 seconds apart)
+stays.
+
+**Unchanged.** Downloads, the window, repositories, workflows, caps, sort order, outcomes
+and every other rule. The eighth collection starts again from the beginning in a fresh
+folder.
