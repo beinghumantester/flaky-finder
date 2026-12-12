@@ -1,11 +1,28 @@
-# Example of how a team would wire flaky-finder into their own CI: run it
-# against a captured test-failure log and surface the verdict in the job
-# output. Swap `fixtures/pytest-sample.log` for your actual test runner's
-# failure output (e.g. `pytest ... | tee test-output.log` on failure).
+# Example of how a team would wire flaky-finder into their own CI: analyze the
+# output of a failed test step and show the result in the job summary.
+#
+# In your own workflow:
+#   1. Your test step saves its output to a file, for example:
+#        - run: pytest 2>&1 | tee test-output.log
+#   2. The two flaky-finder steps below get `if: failure()`, so they run only
+#      when the test step failed, and analyze that file (test-output.log), not a
+#      sample log.
+# This example has no test step, so it analyzes fixtures/pytest-sample.log.
+#
+# Visibility: the job summary shows the analyzed log text, including test output,
+# to anyone who can see the workflow run (on a public repository, anyone).
+# GitHub masks secrets it knows about, but not other sensitive data that a log can
+# hold, such as emails, internal hostnames or customer data. Review what your test
+# logs contain before you publish them this way.
 name: flaky-finder example
 
 on:
   workflow_dispatch:
+  # Also runs on a pull request that changes this file, so a change to the example
+  # is shown working before it is merged.
+  pull_request:
+    paths:
+      - .github/workflows/example-usage.yml
 
 jobs:
   classify-failures:
@@ -15,5 +32,36 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm install
-      - run: npm run cli -- fixtures/pytest-sample.log
+      - run: npm ci
+      - name: Analyze the failure log
+        # In your workflow: add `if: failure()` and analyze your test output file.
+        run: npm run --silent cli -- analyze fixtures/pytest-sample.log | tee flaky-finder-output.txt
+      - name: Write the result to the job summary
+        # In your workflow: add `if: failure()` here too.
+        # The output is shown in a code block. Its fence is longer than any run of
+        # backticks in the output, so log text cannot end the block early. A step's
+        # summary is limited to 1 MiB, so the output is cut at 900 KB (UTF-8 bytes,
+        # heading and fences included), with a note when that happens.
+        run: |
+          node - <<'EOF'
+          const { appendFileSync, readFileSync } = require("node:fs");
+          const BUDGET = 900 * 1024;
+          const output = readFileSync("flaky-finder-output.txt");
+          const longest = Math.max(0, ...(output.toString("utf8").match(/`+/g) ?? []).map((run) => run.length));
+          const fence = "`".repeat(Math.max(3, longest + 1));
+          const heading = "## flaky-finder\n\n";
+          const note = "\n_The output was cut to fit the job summary. The step log above has all of it._\n";
+          const overhead = Buffer.byteLength(`${heading}${fence}text\n\n${fence}\n${note}`);
+          let end = output.length;
+          if (end + overhead > BUDGET) {
+            end = BUDGET - overhead;
+            // Step back to the start of a character, so no UTF-8 sequence is split.
+            while (end > 0 && (output[end] & 0xc0) === 0x80) end--;
+          }
+          const text = output.subarray(0, end).toString("utf8");
+          const cut = end < output.length;
+          appendFileSync(
+            process.env.GITHUB_STEP_SUMMARY,
+            `${heading}${fence}text\n${text}${text.endsWith("\n") ? "" : "\n"}${fence}\n${cut ? note : ""}`,
+          );
+          EOF
