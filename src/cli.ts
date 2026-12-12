@@ -4,6 +4,7 @@ import { parseArgs } from "node:util";
 import { analyzeLog } from "./analyze-log.js";
 import { hasApiKey, llmEndpointHost, queryLlm } from "./llm.js";
 import { CustomRuleError, loadCustomRules } from "./custom-rules.js";
+import { formatEvidenceLines } from "./evidence-text.js";
 import { GROUP_LIMITATION } from "./failure-grouping.js";
 import type { AnalysisResult, Rule } from "./types.js";
 
@@ -172,6 +173,19 @@ async function runAnalyze(argv: string[]): Promise<void> {
     if (r.evidenceLine) {
       const at = r.evidenceLocation ? ` (line ${r.evidenceLocation.startLine})` : "";
       console.log(`   evidence${at}: ${r.evidenceLine}`);
+    }
+    // An UNVERIFIED failure that no rule decided has no evidence line of its own, so
+    // its primary evidence is shown instead (capped; --json has all of it). One that a
+    // rule decided keeps that rule's evidence line only. The unknown-format
+    // observation is not a failure, and its text is not evidence of one.
+    if (
+      r.verdict === "UNVERIFIED" &&
+      !r.evidenceLine &&
+      r.extraction?.method !== "unknown-format" &&
+      r.segments?.length
+    ) {
+      console.log("   evidence lines:");
+      for (const line of formatEvidenceLines(r.segments)) console.log(`     ${line}`);
     }
     if (r.abstainReason) console.log(`   abstained: ${r.abstainReason}`);
     console.log(`   why: ${r.explanation}`);

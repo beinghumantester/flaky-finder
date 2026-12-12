@@ -163,6 +163,15 @@ LLM fallback: disabled (rules-only mode)
 ⚪ UNVERIFIED  (none verdict confidence, via none)
    test: test_discount_calculation
    lines: 10-17 (complete, pytest-failures-section, call)
+   evidence lines:
+     10 | _______________________ test_discount_calculation _______________________
+     11 |
+     12 |     def test_discount_calculation():
+     13 |         cart = Cart(items=[Item(price=100, qty=2)])
+     14 | >       assert cart.total_with_discount(code="SAVE10") == 180
+     15 | E       assert 200 == 180
+     16 |
+     17 | tests/test_cart.py:58: AssertionError
    abstained: no-rule-matched
    why: No known failure signature matched. This log alone does not establish whether the failure is caused by a product defect, the test itself, or the environment. Rerun history and code review may provide additional evidence, though neither is guaranteed to resolve it.
 
@@ -172,6 +181,11 @@ Summary: {
   UNVERIFIED: 1
 }
 ```
+
+A failure that a rule decided shows the one line that decided it, even when the
+rule's verdict is `UNVERIFIED`. A failure that no rule decided shows its evidence
+lines instead, numbered as in the original log: at most 20, then how many more
+there are. `--json` always has all of them.
 
 The project also ships with `fixtures/jest-sample.log`,
 `fixtures/playwright-sample.log`, and `fixtures/github-actions-pytest.log`.

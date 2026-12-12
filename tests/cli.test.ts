@@ -13,6 +13,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { cleanLog } from "../src/log-cleaning.js";
 
 // End-to-end: runs the real CLI in a child process, so argument parsing,
 // exit codes and stdout shape are tested exactly as a CI step would see them.
@@ -428,6 +429,120 @@ test("JSON contract: history ingest/show/report keep their documented fields", (
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// Text output, evidence of failures without a verdict: the block under "evidence lines:".
+function evidenceBlocks(stdout: string): string[][] {
+  const blocks: string[][] = [];
+  const lines = stdout.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i] !== "   evidence lines:") continue;
+    const block: string[] = [];
+    while (lines[i + 1]?.startsWith("     ")) block.push(lines[++i].slice(5));
+    blocks.push(block);
+  }
+  return blocks;
+}
+
+test("text output shows a failure's evidence lines when it has no verdict, numbered as in the original log", () => {
+  // The GitHub Actions copy has timestamps and \r\n, so the shown text is the cleaned
+  // line, and its number is the line's number in the file as downloaded.
+  const fixture = "fixtures/github-actions-pytest.log";
+  const logLines = cleanLog(readFileSync(fixture, "utf8")).split("\n");
+  const { code, stdout } = cli("analyze", fixture);
+  assert.equal(code, 0);
+  const blocks = evidenceBlocks(stdout);
+  assert.equal(blocks.length, 1);
+  const segments = JSON.parse(cli("analyze", fixture, "--json").stdout).results.find(
+    (r: { verdict: string }) => r.verdict === "UNVERIFIED",
+  ).segments;
+  const expected = segments.reduce(
+    (n: number, s: { startLine: number; endLine: number }) => n + s.endLine - s.startLine + 1,
+    0,
+  );
+  assert.equal(blocks[0].length, expected);
+  for (const shown of blocks[0]) {
+    const [, number, text = ""] = /^\s*(\d+) \|(?: (.*))?$/.exec(shown) ?? [];
+    assert.ok(number, `numbered line: ${shown}`);
+    assert.equal(text, logLines[Number(number) - 1], `line ${number}`);
+  }
+});
+
+test("text output shows at most 20 evidence lines, then how many more --json has", () => {
+  const fixture = "fixtures/real-excerpts/pytest-separators-captured-output.log";
+  const result = JSON.parse(cli("analyze", fixture, "--json").stdout).results[0];
+  const total = result.segments.reduce(
+    (n: number, s: { startLine: number; endLine: number }) => n + s.endLine - s.startLine + 1,
+    0,
+  );
+  assert.ok(total > 20, "the fixture has more than 20 evidence lines");
+  const [block] = evidenceBlocks(cli("analyze", fixture).stdout);
+  assert.equal(block.length, 21);
+  assert.equal(block[20], `... ${total - 20} more line(s) (see --json)`);
+});
+
+test("a failure with a verdict keeps its one evidence line, with no evidence block", () => {
+  const { stdout } = cli("analyze", "fixtures/pytest-sample.log");
+  const block = stdout.split("\n\n")[1];
+  assert.equal(
+    block,
+    [
+      "🟡 ENVIRONMENT_SIGNAL_DETECTED  (signature-match: exact, via rule)",
+      "   test: test_fetch_user_retries",
+      "   lines: 2-9 (complete, pytest-failures-section, call)",
+      "   evidence (line 7): E       requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "   why: The connection was reset mid-request (E       requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))). This is a network signature — it can occur for several different reasons, and the log alone does not establish which one, or whether the test is actually intermittent. Treat this as a lead to check, not a confirmed diagnosis.",
+    ].join("\n"),
+  );
+  assert.equal(evidenceBlocks(stdout).length, 1, "only the UNVERIFIED failure gets a block");
+});
+
+test("an UNVERIFIED failure decided by a rule keeps its one evidence line, with no evidence block", () => {
+  const dir = mkdtempSync(join(tmpdir(), "flaky-finder-cli-"));
+  try {
+    const rules = join(dir, "rules.json");
+    writeFileSync(
+      rules,
+      JSON.stringify({
+        rules: [
+          {
+            id: "team-cart-assertion",
+            category: "assertion",
+            verdict: "UNVERIFIED",
+            matchStrength: "exact",
+            pattern: "assert 200 == 180",
+          },
+        ],
+      }),
+    );
+    const { code, stdout } = cliWithEnv({ FLAKY_FINDER_RULES_FILE: rules }, "analyze", "fixtures/pytest-sample.log");
+    assert.equal(code, 0);
+    const block = stdout.split("\n\n").find((b) => b.includes("test: test_discount_calculation")) ?? "";
+    assert.match(block, /^⚪ UNVERIFIED .*via custom rule team-cart-assertion\)/);
+    assert.match(block, /\n {3}evidence \(line 15\): E {7}assert 200 == 180\n/);
+    assert.match(block, /\n {3}abstained: rule-abstained\n/);
+    assert.deepEqual(evidenceBlocks(stdout), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("each evidence segment's text has exactly one line per line of its span", () => {
+  // The text output numbers segment lines from startLine, so this must hold for the
+  // numbers to point at the right log lines.
+  for (const fixture of LOG_FIXTURES) {
+    for (const result of JSON.parse(cli("analyze", fixture, "--json").stdout).results) {
+      for (const s of result.segments ?? []) {
+        assert.equal(s.text.split("\n").length, s.endLine - s.startLine + 1, `${fixture} ${s.startLine}-${s.endLine}`);
+      }
+    }
+  }
+});
+
+test("the unrecognized-log-format observation gets no evidence block: it is not a failure", () => {
+  const { stdout } = cli("analyze", "fixtures/real-excerpts/unknown-format-shell-script.log");
+  assert.match(stdout, /test: unrecognized-log-format/);
+  assert.deepEqual(evidenceBlocks(stdout), []);
 });
 
 test("--json writes only JSON to stdout; warnings and errors go to stderr", () => {
