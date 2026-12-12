@@ -185,6 +185,12 @@ as for the file; only `input` in the `--json` output is `-`:
 cat ci.log | npm run cli -- analyze -
 ```
 
+Piping the output into a command that stops early, such as `head`, ends
+flaky-finder quietly with exit code 0. Other output errors still fail with
+exit code 1. Only standard output is handled this way: with `2>&1 | head`, a
+message written to standard error after `head` stops can still end with an
+error.
+
 Running `flaky-finder <file>` without the word `analyze` still works. Run
 `flaky-finder --help` to see every command, and `flaky-finder --version` to
 see the version. An unknown or misspelled flag is treated as an error (exit

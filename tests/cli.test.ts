@@ -1,7 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import {
+  closeSync,
+  existsSync,
+  mkdtempSync,
+  openSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -177,6 +186,62 @@ test("- never opens a file named -, even when one exists", () => {
     assert.equal(JSON.parse(stdout).results[0].framework, "pytest");
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// Closed stdout: the reading end of the pipe is closed before the child writes
+// anything, as `| head` does after its first lines, so every write fails with EPIPE.
+function runWithClosedStdout(args: string[]): Promise<{ code: number | null; stderr: string }> {
+  return new Promise((done, fail) => {
+    const child = spawn(process.execPath, args, {
+      stdio: ["ignore", "pipe", "pipe"],
+      env: { ...process.env, FLAKY_FINDER_API_KEY: "", FLAKY_FINDER_RULES_FILE: "" },
+    });
+    child.stdout.destroy();
+    let stderr = "";
+    child.stderr.on("data", (chunk) => (stderr += chunk));
+    child.on("error", fail);
+    child.on("close", (code) => done({ code, stderr }));
+  });
+}
+
+test("closed-stdout check: a plain Node script that writes after start-up gets EPIPE", async () => {
+  // Shows the method really triggers EPIPE, so the CLI tests below are not passing
+  // only because nothing was ever written.
+  const { code, stderr } = await runWithClosedStdout([
+    "-e",
+    "setTimeout(() => { for (let i = 0; i < 10; i++) process.stdout.write('line\\n'); }, 200);",
+  ]);
+  assert.equal(code, 1);
+  assert.match(stderr, /Error: write EPIPE/);
+});
+
+test("a closed stdout (as with | head) ends analyze quietly with exit 0", async () => {
+  for (const args of [
+    ["analyze", "fixtures/pytest-sample.log"],
+    ["analyze", "fixtures/playwright-sample.log"],
+    ["analyze", "fixtures/pytest-sample.log", "--json"],
+    ["--help"],
+  ]) {
+    const { code, stderr } = await runWithClosedStdout(["--import", "tsx", "src/cli.ts", ...args]);
+    assert.equal(code, 0, `${args.join(" ")}: ${stderr}`);
+    assert.doesNotMatch(stderr, /EPIPE|Unhandled 'error' event|\n\s+at /, args.join(" "));
+  }
+});
+
+test("a stdout error other than EPIPE still fails (exit 1)", { skip: !existsSync("/dev/full") }, () => {
+  // /dev/full fails every write with ENOSPC (Linux).
+  const full = openSync("/dev/full", "w");
+  try {
+    const result = spawnSync(
+      process.execPath,
+      ["--import", "tsx", "src/cli.ts", "analyze", "fixtures/pytest-sample.log"],
+      { stdio: ["ignore", full, "pipe"], encoding: "utf8", env: { ...process.env, FLAKY_FINDER_API_KEY: "" } },
+    );
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /ENOSPC/);
+  } finally {
+    closeSync(full);
   }
 });
 

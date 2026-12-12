@@ -251,7 +251,17 @@ async function runHistory(argv: string[]): Promise<void> {
   history.runHistoryCommand(argv);
 }
 
+// A reader that stops early (`flaky-finder ... | head`) closes the pipe, and the next
+// write fails with EPIPE. That is not an analysis failure, so the CLI stops quietly
+// with exit 0. Any other stdout error is rethrown and fails as before.
+function exitQuietlyOnEpipe(err: NodeJS.ErrnoException): void {
+  if (err.code === "EPIPE") process.exit(0);
+  throw err;
+}
+
 async function main(): Promise<void> {
+  // Before anything is written, so every command and output path is covered.
+  process.stdout.on("error", exitQuietlyOnEpipe);
   const argv = process.argv.slice(2);
   const [first, ...rest] = argv;
 
