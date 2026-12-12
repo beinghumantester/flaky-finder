@@ -21,7 +21,7 @@ const VERDICT_ICON: Record<AnalysisResult["verdict"], string> = {
 };
 
 const USAGE = `Usage:
-  flaky-finder analyze <ci-log-file> [--json]
+  flaky-finder analyze <ci-log-file> [--json]    (use - to read the log from stdin)
   flaky-finder <ci-log-file> [--json]            (same as analyze)
   flaky-finder history <ingest|show|report> ...  (see: flaky-finder history --help)
   flaky-finder --help | --version
@@ -41,6 +41,12 @@ function readVersion(): string {
   // Resolves to the package root from both src/ (tsx) and dist/ (built).
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
   return pkg.version;
+}
+
+async function readStdin(): Promise<string> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of process.stdin) chunks.push(chunk as Buffer);
+  return Buffer.concat(chunks).toString("utf8");
 }
 
 function usageError(message: string): never {
@@ -86,11 +92,13 @@ async function runAnalyze(argv: string[]): Promise<void> {
     }
   }
 
+  // `-` means stdin, read in full before analysis. The bytes are decoded the same way
+  // as a file's, so both give the same analysis; only `input` records which was used.
   let raw: string;
   try {
-    raw = readFileSync(file, "utf8");
+    raw = file === "-" ? await readStdin() : readFileSync(file, "utf8");
   } catch (err) {
-    console.error(`Could not read ${file}: ${(err as Error).message}`);
+    console.error(`Could not read ${file === "-" ? "stdin" : file}: ${(err as Error).message}`);
     process.exit(1);
   }
 

@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 // End-to-end: runs the real CLI in a child process, so argument parsing,
 // exit codes and stdout shape are tested exactly as a CI step would see them.
@@ -95,6 +95,89 @@ test("a missing log file exits 1 with a readable message", () => {
   const { code, stderr } = cli("analyze", "does-not-exist.log");
   assert.equal(code, 1);
   assert.match(stderr, /Could not read does-not-exist\.log/);
+});
+
+// `-` reads the log from stdin. Every log fixture is analyzed both ways, and the whole
+// JSON document must be the same except `input`, which records what was given.
+const LOG_FIXTURES = [
+  ...readdirSync("fixtures")
+    .filter((f) => f.endsWith(".log"))
+    .map((f) => join("fixtures", f)),
+  ...readdirSync(join("fixtures", "real-excerpts"))
+    .filter((f) => f.endsWith(".log"))
+    .map((f) => join("fixtures", "real-excerpts", f)),
+];
+
+// Absolute paths, so the CLI can also run from another working directory.
+const CLI_PATH = resolve("src/cli.ts");
+
+function cliStdin(input: string | Buffer, args: string[], cwd?: string) {
+  const result = spawnSync(process.execPath, ["--import", import.meta.resolve("tsx"), CLI_PATH, ...args], {
+    input,
+    cwd,
+    encoding: "utf8",
+    env: { ...process.env, FLAKY_FINDER_API_KEY: "", FLAKY_FINDER_RULES_FILE: "" },
+  });
+  return { code: result.status, stdout: result.stdout, stderr: result.stderr };
+}
+
+test("analyze - reads stdin and gives the same JSON as the file, except input", () => {
+  assert.ok(LOG_FIXTURES.length >= 10, "expected the fixture logs to be found");
+  for (const fixture of LOG_FIXTURES) {
+    const fromFile = cli("analyze", fixture, "--json");
+    const fromStdin = cliStdin(readFileSync(fixture), ["analyze", "-", "--json"]);
+    assert.equal(fromFile.code, 0, fixture);
+    assert.equal(fromStdin.code, 0, fixture);
+    assert.equal(fromStdin.stderr, fromFile.stderr, fixture);
+    const fileJson = JSON.parse(fromFile.stdout);
+    const stdinJson = JSON.parse(fromStdin.stdout);
+    assert.equal(fileJson.input, fixture);
+    assert.equal(stdinJson.input, "-");
+    assert.deepEqual({ ...stdinJson, input: fixture }, fileJson, fixture);
+  }
+});
+
+test("analyze - text output matches the file's, except the name in the first line", () => {
+  const fixture = "fixtures/pytest-sample.log";
+  const fromFile = cli("analyze", fixture);
+  const fromStdin = cliStdin(readFileSync(fixture), ["analyze", "-"]);
+  assert.equal(fromStdin.code, 0);
+  assert.match(fromStdin.stdout, /^Parsed 2 failure\(s\) from -\n/);
+  assert.equal(fromStdin.stdout.replace(/ from -\n/, ` from ${fixture}\n`), fromFile.stdout);
+});
+
+test("a bare - works like analyze -", () => {
+  const input = readFileSync("fixtures/jest-sample.log");
+  const bare = cliStdin(input, ["-", "--json"]);
+  const explicit = cliStdin(input, ["analyze", "-", "--json"]);
+  assert.equal(bare.code, 0);
+  assert.equal(bare.stdout, explicit.stdout);
+});
+
+test("empty stdin is analyzed like an empty file, without crashing", () => {
+  const dir = mkdtempSync(join(tmpdir(), "flaky-finder-cli-"));
+  try {
+    const empty = join(dir, "empty.log");
+    writeFileSync(empty, "");
+    const fromFile = cli("analyze", empty, "--json");
+    const fromStdin = cliStdin("", ["analyze", "-", "--json"]);
+    assert.equal(fromStdin.code, 0);
+    assert.deepEqual({ ...JSON.parse(fromStdin.stdout), input: empty }, JSON.parse(fromFile.stdout));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("- never opens a file named -, even when one exists", () => {
+  const dir = mkdtempSync(join(tmpdir(), "flaky-finder-cli-"));
+  try {
+    writeFileSync(join(dir, "-"), readFileSync("fixtures/jest-sample.log"));
+    const { code, stdout } = cliStdin(readFileSync("fixtures/pytest-sample.log"), ["analyze", "-", "--json"], dir);
+    assert.equal(code, 0);
+    assert.equal(JSON.parse(stdout).results[0].framework, "pytest");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("history ingest/show/report --json round-trip through a throwaway database", () => {

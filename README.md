@@ -178,6 +178,13 @@ The project also ships with `fixtures/jest-sample.log`,
 The last one is the pytest sample exactly as GitHub Actions serves it, with
 timestamps, ANSI colors and Windows style line endings.
 
+Use `-` as the file name to read the log from stdin. The analysis is the same
+as for the file; only `input` in the `--json` output is `-`:
+
+```bash
+cat ci.log | npm run cli -- analyze -
+```
+
 Running `flaky-finder <file>` without the word `analyze` still works. Run
 `flaky-finder --help` to see every command, and `flaky-finder --version` to
 see the version. An unknown or misspelled flag is treated as an error (exit
