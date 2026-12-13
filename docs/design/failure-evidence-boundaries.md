@@ -634,7 +634,26 @@ Known re-report structures:
      match if equal, or if one is absolute and the other relative and the absolute
      one ends with `/` plus the relative one. The relative one must include a
      folder, so a bare file name never matches. Two absolute paths, or two
-     relative ones, must be equal. A missing path is unknown and never matches;
+     relative ones, must be equal. A missing path is unknown and never matches.
+     **Project display name (added 2026-12-13, after the holdout),** in one
+     direction only: the failure block's file also matches when it is the
+     summary entry's file with a project name before it. The block's file must
+     end with a space plus the entry's file, the text before that space must
+     not be blank, and the entry's file must be relative and include a folder.
+     Jest prints a project's `displayName` before the path on a run's `FAIL`
+     line but not in the summary: `getResultHeader` adds it only when given the
+     project config, which `DefaultReporter` passes and `SummaryReporter` does
+     not (read in jestjs/jest's source on `main`, not in the versions that
+     produced the logs). This is an observed compatibility rule, not a
+     guarantee for every reporter. It was written after 3 mattermost holdout
+     logs showed it (`FAIL channels src/…` in the run, `FAIL src/…` in the
+     summary); strapi also prints a name, but has no summary. The stored file
+     is not changed, because nothing in the line shows where a name ends.
+     **Known limitation:** the rule assumes the text before the space is a
+     display name, and the two paths alone cannot prove it. A path with a
+     space, such as a run file `some directory/src/a.test.ts` and a summary
+     file `directory/src/a.test.ts`, is read the same way; the same run, name
+     and identical text are still required;
   3. **identical text,** after cleaning, with no further normalization.
 
   One candidate: the entry is merged into it (`duplicate-failure-block`). None:

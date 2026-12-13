@@ -541,3 +541,52 @@ written **after seeing these holdout logs**, so the holdout no longer measures i
    needs a new, independently selected and labelled holdout.
 
 Run records are kept outside the repository, because they contain log text.
+
+### 2026-12-13: Jest summary entries without a project display name, regression check
+
+Recorded after the change. No threshold, label or scoring change. The change answers
+the second holdout finding ("Repeats reported as failures"): in 3 mattermost logs a
+run's `FAIL` line shows the Jest project's display name before the path
+(`FAIL channels src/…`), and the summary's does not (`FAIL src/…`), so no summary
+entry merged into its failure. The rule is in the design doc, "Duplicate removal",
+"Jest summary", "Project display name"
+([failure-evidence-boundaries.md](design/failure-evidence-boundaries.md)). It was
+written **after seeing these holdout logs**, so the holdout no longer measures it.
+
+1. **Change:** `c2d67d5` tests and design, `54ad57d` implementation. In the summary
+   merge only, and in one direction, a failure's file also matches a summary entry's
+   when it ends with a space plus the entry's relative path (with a folder), and the
+   text before it is not blank. Same run, same name and identical text are still
+   required. Extraction, stored file names and labels are unchanged.
+2. **Regression check on the development set**, at `54ad57d`: the 49 `--json`
+   outputs are byte-identical to the run at `867eae9`, with the same exit codes,
+   empty stderr, and the same score (precision 47/47, recall 47/47, evidence
+   47/47). Its only log with a display name, strapi, has no summary.
+3. **Regression check on the used holdout**, at `54ad57d`, on the same 24 logs and
+   labels. Only the 3 mattermost outputs differ from the run at `867eae9`; the
+   other 21 are byte-identical, exit codes are the same, and stderr is empty. All
+   18 summary entries merge into their failures; no correct, missed or invented
+   result changed. **This is not an independent validation:** the holdout informed
+   the change.
+
+   | Measure | Before (`867eae9`) | Now (`54ad57d`) | Threshold |
+   | --- | --- | --- | --- |
+   | Extraction precision | 540/572 (94.4%) | 540/554 (97.5%) | ≥ 95% |
+   | Extraction recall | 540/546 (98.9%) | 540/546 (98.9%) | ≥ 90% |
+   | Evidence attribution | 540/540 (100%) | 540/540 (100%) | ≥ 95% |
+   | Duplicate handling | 757/779 (97.2%) | 775/779 (99.5%) | ≥ 95% |
+   | Jest precision | 481/505 (95.2%) | 481/487 (98.8%) | — |
+
+4. **Known limitation:** the rule assumes the text before the space is a display
+   name; a path that itself contains a space cannot be told apart.
+5. **Still open, existing findings, not caused by this change:** 6 missed and 8
+   invented immich Playwright failures (the `[maintenance] ›` prefix); 2 invented
+   twenty summary pieces; 4 prettier replacement-character entries reported as
+   failures.
+6. **What this shows.** Every threshold now reads "meets" on this holdout, but the
+   holdout informed this change and the two before it (Jest title-line form, Nx
+   stream prefix). These are regression results on known examples. They do not
+   show that the extractor meets the MVP criteria on new logs; that needs a new,
+   independently selected and labelled holdout.
+
+Run records are kept outside the repository, because they contain log text.
