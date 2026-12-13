@@ -484,3 +484,60 @@ written **after seeing these holdout logs**, so the holdout no longer measures i
    about new logs needs a new, independently selected and labelled holdout.
 
 Run records are kept outside the repository, because they contain log text.
+
+### 2026-12-13: Jest behind an Nx stream prefix, regression check
+
+Recorded after the change. No threshold, label or scoring change. The change answers
+the rest of the first holdout finding ("Jest logs not recognized"): in the 3 twenty
+logs, every line of the test step (`nx affected --outputStyle=stream`) starts with a
+coloured project name, so no Jest marker was at the start of a line. The rule is in
+the design doc, section "Jest", "Nx stream prefix"
+([failure-evidence-boundaries.md](design/failure-evidence-boundaries.md)). It was
+written **after seeing these holdout logs**, so the holdout no longer measures it.
+
+1. **Change:** `5ea2b5f` tests and design, `867eae9` implementation. Only the exact
+   raw form is a prefix: bold, a bright colour (90 to 97), the project name, `:`,
+   the colour and bold resets, then one space. It is detected on the raw line; the
+   Jest extractor reads markers on the cleaned line without it. Cleaning, evidence
+   text, the scorer, pytest and Playwright are unchanged.
+2. **Regression check on the development set**, at `867eae9`: the 49 `--json`
+   outputs are byte-identical to the run at `6b68e47`, with the same exit codes,
+   empty stderr, and the same score (precision 47/47, recall 47/47, evidence
+   47/47). None of these logs has the prefix.
+3. **Regression check on the used holdout**, at `867eae9`, on the same 24 logs and
+   labels. Only the 3 twenty outputs differ from the run at `6b68e47`; the other 21
+   are byte-identical, exit codes are the same, and stderr is empty. **This is not
+   an independent validation:** the holdout informed the change.
+
+   | Measure | Before (`6b68e47`) | Now (`867eae9`) | Threshold |
+   | --- | --- | --- | --- |
+   | Extraction precision | 537/567 (94.7%) | 540/572 (94.4%) | ≥ 95%, below |
+   | Extraction recall | 537/546 (98.4%) | 540/546 (98.9%) | ≥ 90% |
+   | Evidence attribution | 537/537 (100%) | 540/540 (100%) | ≥ 95% |
+   | Duplicate handling | 757/779 (97.2%) | 757/779 (97.2%) | ≥ 95% |
+   | Jest recall | 478/481 (99.4%) | 481/481 (100%) | ≥ 85% |
+   | Jest precision | 478/500 (95.6%) | 481/505 (95.2%) | — |
+
+4. **twentyhq/twenty:** the 3 missed failures are found, each starting and ending
+   exactly on its labelled lines, with all evidence lines covered; the evidence text
+   keeps the prefix and the original line numbers. One new diagnostic,
+   `jest-console-block`, marks a real `● Console` block that is now readable.
+5. **Known limitation, new:** in all 3 logs the `Summary of all failing tests` part
+   is chopped into pieces of a few characters, with colour codes split across lines
+   (cause unknown). It is not reconstructed. Two pieces are read as malformed
+   summary entries (`MCP role`, and a name made of a cut colour code) that match no
+   label, so they are scored as **invented**. This is why precision fell from
+   537/567 to 540/572: false positives went from 30 to 32. The cut colour code also
+   reaches the text output as is; text rendering is not changed here.
+6. **Still open, existing findings, not caused by this change:** 6 missed and 8
+   invented immich Playwright failures (the `[maintenance] ›` project prefix); 18
+   mattermost repeats and the 4 prettier replacement-character entries reported as
+   failures (22 duplicates).
+7. **What this shows.** The 3 twenty logs are now read as intended. The other 21
+   holdout outputs and all 49 development outputs remain byte-identical to their
+   previous runs. It does not show general Nx or Jest support: the prefix was
+   observed only in these 3 logs, in one colour, and other Nx output styles were
+   not checked. Jest recall of 481/481 is on a used holdout; a claim about new logs
+   needs a new, independently selected and labelled holdout.
+
+Run records are kept outside the repository, because they contain log text.
