@@ -422,3 +422,65 @@ code change.
 3. **Criterion "GitHub Actions"** ("One working example writes the result to the job
    summary") is met by this example. Still open: the extraction thresholds, which the
    holdout did not meet.
+
+### 2026-12-13: Jest title-line form, regression check
+
+Recorded after the change. No threshold, label or scoring change. The change answers
+the first holdout finding ("Jest logs not recognized") for 5 of its 8 logs: 2 babel
+and 3 prettier logs print a failure as a `FAIL` line, the test's title at column 0
+with its parts joined by ` > `, and an indented body, with no `●` line. The rule is
+in the design doc, section "Jest", "Title-line form"
+([failure-evidence-boundaries.md](design/failure-evidence-boundaries.md)). It was
+written **after seeing these holdout logs**, so the holdout no longer measures it.
+
+1. **Change:** `2ad1635` tests and design, `6b68e47` extractor. The new form reuses
+   the existing failure model, run and file tracking, and summary merge.
+2. **Regression check on the development set**, at `6b68e47`, with the same run
+   script as before: the 49 `--json` outputs are byte-identical to the 2026-12-12
+   run, with the same exit codes, empty stderr, and the same score (precision
+   47/47, recall 47/47, evidence 47/47). None of these logs has the title-line form.
+3. **Regression check on the used holdout**, at `6b68e47`, on the same 24 logs and
+   labels as the holdout run. Only the 5 changed logs' outputs differ; the other 19
+   are byte-identical, exit codes are the same, and stderr is empty. **This is not
+   an independent validation:** the holdout informed the change.
+
+   | Measure | Holdout run (`4cd2bf2`) | Now (`6b68e47`) | Threshold |
+   | --- | --- | --- | --- |
+   | Extraction precision | 80/106 (75.5%) | 537/567 (94.7%) | ≥ 95%, below |
+   | Extraction recall | 80/546 (14.7%) | 537/546 (98.4%) | ≥ 90% |
+   | Evidence attribution | 80/80 (100%) | 537/537 (100%) | ≥ 95% |
+   | Duplicate handling | 761/779 (97.7%) | 757/779 (97.2%) | ≥ 95% |
+   | Jest recall | 21/481 (4.4%) | 478/481 (99.4%) | ≥ 85% |
+   | Jest precision | 21/39 (53.8%) | 478/500 (95.6%) | — |
+   | Playwright | unchanged | unchanged | — |
+
+   Jest precision is now above 95%; overall precision is still below it.
+
+4. **Per repository**, changed rows only:
+
+   | Repository | Found | Missed | Wrongly extracted |
+   | --- | --- | --- | --- |
+   | babel/babel | 8 (was 3) | 0 (was 5) | 0 |
+   | prettier/prettier | 452 (was 0) | 0 (was 452) | 4 repeats |
+
+   All 457 newly found failures start on their labelled line. In 152 the label ends
+   1 or 2 lines later, on a trailing blank line or on Jest's whole-file snapshot
+   count (`› N snapshots failed.`), which the rule leaves out; the labels are not
+   consistent on this (4 others stop before that line), and no evidence line falls
+   there. Labels were not changed.
+5. **Known limitation, new:** in 4 prettier summary entries (2 logs) the summary
+   prints replacement characters where the failure printed `🇯🇵`, so the text differs
+   and the existing exact-match rule keeps each as a separate failure. This lowered
+   duplicate handling from 761 to 757. Matching was not loosened, because a false
+   merge can hide a real failure.
+6. **Still open, existing findings, not caused by this change:** 18 mattermost
+   repeats reported as failures; 8 invented and 6 missed immich Playwright failures
+   (the `[maintenance] ›` project prefix); 3 twenty Jest failures in logs still not
+   recognized (a `twenty-server:` prefix on each line).
+7. **What this shows.** The 5 affected logs are now extracted as intended. The
+   other 19 holdout outputs and all 49 development outputs remain byte-identical to
+   their previous runs. It does not show general Jest support: the form was
+   observed only in these 5 logs, and other reporters were not checked. A claim
+   about new logs needs a new, independently selected and labelled holdout.
+
+Run records are kept outside the repository, because they contain log text.

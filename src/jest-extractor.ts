@@ -30,6 +30,14 @@ const PROGRESS_RE = /^\.{2,}(?![./])/;
 // The time Jest adds after a slow test file on its FAIL line, as in `FAIL a.test.ts (5.787 s)`.
 // Only this observed form, anchored at the end; it is not part of the file's path.
 const FAIL_DURATION_RE = / \(\d+(?:\.\d+)? s\)$/;
+// The title-line form (design doc, "Title-line form"): a FAIL line, then the test's
+// title at column 0 with its parts joined by " > ", then a body indented with spaces.
+// Observed in babel and prettier CI logs; which reporter prints it is not known.
+const TITLE_SEPARATOR = " > ";
+// Lines that are never a title, even with " > ": Jest's file-level snapshot lines.
+const SNAPSHOT_SUMMARY_RE = /^Snapshot Summary/;
+// ` › 1 snapshot failed.`: a count for the whole file. It ends a failure, never starts one.
+const SNAPSHOT_COUNT_RE = /^ ?›/;
 
 type FileContext = "none" | "fail" | "pass";
 
@@ -83,6 +91,53 @@ export function extractJest(
   let suppressedFrom: number | null = null;
   // A log ending with a newline has no line after it: split gives an empty last element.
   const lastLine = lines.length > 0 && lines[lines.length - 1] === "" ? lines.length - 1 : lines.length;
+
+  /** FAIL, PASS, Test Suites:, the summary heading or ##[: the lines that end a section. */
+  const isSectionMarker = (line: string): boolean =>
+    FAIL_RE.test(line) ||
+    PASS_RE.test(line) ||
+    SUITES_RE.test(line) ||
+    SUMMARY_RE.test(line) ||
+    ACTIONS_MARKER_RE.test(line);
+
+  /** Column 0, contains " > ", and is not a marker. Position and body are checked separately. */
+  const isTitleShape = (line: string): boolean =>
+    /^\S/.test(line) &&
+    line.includes(TITLE_SEPARATOR) &&
+    !isSectionMarker(line) &&
+    !BULLET_RE.test(line) &&
+    !SNAPSHOT_SUMMARY_RE.test(line) &&
+    !SNAPSHOT_COUNT_RE.test(line);
+
+  /**
+   * A FAIL section (to the next section marker) is read in the title-line form only when
+   * the line directly after its FAIL line is title-shaped and the section has no ● line
+   * anywhere. A section with a ● line keeps the bullet rules, so the forms never mix.
+   */
+  const isTitleSection = (failIndex: number): boolean => {
+    const first = failIndex + 1;
+    if (first >= lines.length || inAnnotation(first) || !isTitleShape(lines[first].trimEnd())) return false;
+    for (let j = first; j < lines.length; j++) {
+      if (inAnnotation(j)) continue;
+      const l = lines[j].trimEnd();
+      if (isSectionMarker(l)) break;
+      if (BULLET_RE.test(l)) return false;
+    }
+    return true;
+  };
+
+  /** The line after a title is its body: it starts with a space and is not blank or a marker. */
+  const isBodyLine = (index: number): boolean => {
+    if (index >= lines.length || inAnnotation(index)) return false;
+    const l = lines[index].trimEnd();
+    return (
+      l.startsWith(" ") && l.trim() !== "" && !isSectionMarker(l) && !BULLET_RE.test(l) && !SNAPSHOT_COUNT_RE.test(l)
+    );
+  };
+
+  // The 0-based index of the FAIL line of the section being read in the title-line form,
+  // or null when the current section (if any) uses the bullet rules.
+  let titleSectionFail: number | null = null;
 
   /** Ends suppression; `lastExcluded` is the 1-based last line of the excluded range. */
   const endSuppression = (lastExcluded: number): void => {
@@ -155,6 +210,7 @@ export function extractJest(
       if (j < lines.length && !inAnnotation(j) && failureBulletName(lines[j]) !== null) {
         endSuppression(i);
         closeBlock(i, "complete");
+        titleSectionFail = null;
         context = "fail";
         currentFile = pathMatch[1];
         diagnostics.push({
@@ -174,6 +230,38 @@ export function extractJest(
       SUMMARY_RE.test(line) ||
       ACTIONS_MARKER_RE.test(line) ||
       bullet !== null;
+
+    // Inside a title-line section, a non-blank line that does not start with a space ends
+    // the open failure, and starts the next one only if it is a title in the right
+    // position with a body. The snapshot count ends a failure too. Indented lines are body.
+    if (!isMarker && titleSectionFail !== null && suppressedFrom === null && !inAnnotation(i)) {
+      if (SNAPSHOT_COUNT_RE.test(line)) {
+        closeBlock(i, "complete");
+      } else if (line !== "" && !line.startsWith(" ")) {
+        closeBlock(i, "complete");
+        const directlyAfterFail = i === titleSectionFail + 1;
+        if (isTitleShape(line) && (directlyAfterFail || lines[i - 1].trim() === "")) {
+          if (isBodyLine(i + 1)) {
+            block = {
+              start: directlyAfterFail ? titleSectionFail : i,
+              name: line,
+              method: inSummary ? "jest-summary-entry" : "jest-fail-block",
+              file: currentFile,
+              run,
+            };
+          } else {
+            diagnostics.push({
+              code: "jest-title-without-body",
+              message:
+                "A test title under a FAIL line is not followed by an indented body on the next line, so it is not treated as a failure.",
+              line: i + 1,
+              text: line,
+            });
+          }
+        }
+      }
+      continue;
+    }
     if (!isMarker) continue;
 
     // The `##[` line that starts the annotation already closed any open block and reset
@@ -207,6 +295,7 @@ export function extractJest(
 
     closeBlock(i, "complete");
     block = null;
+    titleSectionFail = null;
 
     if (bullet === null) {
       const failMatch = FAIL_RE.exec(line);
@@ -214,6 +303,7 @@ export function extractJest(
         context = "fail";
         // Used for FAIL lines in runs and in the summary alike, so both get the same path.
         currentFile = failMatch[1].trim().replace(FAIL_DURATION_RE, "");
+        if (isTitleSection(i)) titleSectionFail = i;
       } else if (PASS_RE.test(line)) {
         // The summary lists only failing files, so a PASS line means a new run has
         // started and summary mode is over.
