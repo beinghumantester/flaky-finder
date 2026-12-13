@@ -84,3 +84,29 @@ export function annotationContinuationSpans(raw: string): LineSpan[] {
   close();
   return spans;
 }
+
+// An observed Nx stream prefix (`nx ... --outputStyle=stream`): a coloured project name
+// at the start of each line of a task's output. Only this exact raw form, with its colour
+// codes, after an optional byte order mark and CI timestamp: bold, a bright colour (90 to
+// 97), the name, ":", the colour and bold resets, then one space. Rules in
+// docs/design/failure-evidence-boundaries.md, section "Jest", "Nx stream prefix".
+const NX_STREAM_PREFIX_RE =
+  // eslint-disable-next-line no-control-regex
+  /^\ufeff?(?:\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z )?\x1b\[1m\x1b\[9[0-7]m([\w@./-]+):\x1b\[39m\x1b\[22m /;
+
+/**
+ * One entry per line, split exactly as `cleanLog(raw).split("\n")` is (CRLF read as LF,
+ * the empty element after a final newline kept), so index i is line i + 1. An entry is
+ * the prefix as it reads after cleaning (the name, ":" and a space), or undefined. It
+ * reads the raw log, where the colour codes still exist, and changes no line; it records
+ * text, never an offset into the raw line.
+ */
+export function nxStreamPrefixes(raw: string): (string | undefined)[] {
+  return raw
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .map((line) => {
+      const m = NX_STREAM_PREFIX_RE.exec(line);
+      return m ? `${m[1]}: ` : undefined;
+    });
+}

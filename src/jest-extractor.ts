@@ -66,11 +66,21 @@ function failureBulletName(line: string): string | null {
  * (log-cleaning.ts, annotationContinuationSpans). A `FAIL`, `PASS` or `●` line there is
  * text of the annotation, often an assertion message quoting a nested Jest run, printed
  * without the indentation that would otherwise mark it as nested. It is never a marker.
+ *
+ * `nxPrefixes`: per line, the Nx stream prefix as it reads after cleaning, or undefined
+ * (log-cleaning.ts, nxStreamPrefixes). Markers, blank lines and indentation are read on
+ * a view of each cleaned line without its prefix; evidence text keeps the cleaned line.
  */
 export function extractJest(
-  lines: string[],
+  cleanedLines: string[],
   annotationSpans: LineSpan[] = [],
+  nxPrefixes: (string | undefined)[] = [],
 ): { failures: Failure[]; diagnostics: Diagnostic[] } {
+  // The marker view. Only text the cleaned line really starts with is skipped.
+  const lines = cleanedLines.map((l, i) => {
+    const p = nxPrefixes[i];
+    return p !== undefined && l.startsWith(p) ? l.slice(p.length) : l;
+  });
   const failures: Failure[] = [];
   const inAnnotation = (i: number) => annotationSpans.some((s) => s.startLine <= i + 1 && i + 1 <= s.endLine);
   const diagnostics: Diagnostic[] = [];
@@ -162,7 +172,8 @@ export function extractJest(
     const segment: EvidenceSegment = {
       startLine: current.start + 1,
       endLine: end,
-      text: lines.slice(current.start, end).join("\n"),
+      // Evidence is the cleaned lines, prefix included, not the marker view.
+      text: cleanedLines.slice(current.start, end).join("\n"),
     };
     failures.push({
       testName: current.name,

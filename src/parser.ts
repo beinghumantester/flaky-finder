@@ -1,5 +1,5 @@
 import type { ExtractionResult, Failure } from "./types.js";
-import { annotationContinuationSpans, cleanLog } from "./log-cleaning.js";
+import { annotationContinuationSpans, cleanLog, nxStreamPrefixes } from "./log-cleaning.js";
 import { extractJest } from "./jest-extractor.js";
 import { extractPlaywright } from "./playwright-extractor.js";
 import { extractPytest } from "./pytest-extractor.js";
@@ -20,8 +20,9 @@ export function extractFailures(input: string): ExtractionResult {
   const raw = cleanLog(input);
   const lines = raw.split("\n");
   const pytest = extractPytest(lines);
-  // Only the Jest extractor reads annotation spans; pytest and Playwright are unchanged.
-  const jest = extractJest(lines, annotationContinuationSpans(input));
+  // Only the Jest extractor reads annotation spans and Nx stream prefixes; pytest and
+  // Playwright are unchanged.
+  const jest = extractJest(lines, annotationContinuationSpans(input), nxStreamPrefixes(input));
   const playwright = extractPlaywright(lines);
   const { failures, diagnostics } = mergeObservations(
     [...pytest.failures, ...jest.failures, ...playwright.failures],
