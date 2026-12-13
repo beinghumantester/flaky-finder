@@ -526,6 +526,46 @@ line endings, then byte order marks, then color codes, then timestamps.
   - **Known limitation:** a title-like line directly after an unrecognised
     column-0 line is not extracted, because it fails the position rule. No
     diagnostic is emitted.
+- **Nx stream prefix (added 2026-12-13, after the holdout):** in 3 twenty holdout
+  logs every line of the test step starts with a coloured project name, so no Jest
+  marker was at the start of a line and the logs were unrecognised (3 failures
+  missed). The step runs `nx affected --outputStyle=stream`. Nx's command
+  reference describes `stream-without-prefixes` as removing "the project name
+  prefix", so the prefix is **an observed Nx stream prefix**, inferred, not a
+  documented guarantee for `stream`. This rule was written **after seeing those
+  holdout logs**. **Evidence:** 3,508 prefixed lines in the 3 logs, all
+  `twenty-server` in `ESC[92m`; the coloured form appears in none of the other 89
+  logs (development set, other holdout logs, fixtures).
+  - **Prefix:** only this exact form, read on the raw line before cleaning: at
+    the start of the line (after a byte order mark and a CI timestamp, if
+    present), `ESC[1m`, `ESC[9Nm` with N from 0 to 7 (a bright colour; only 2 was
+    observed), a non-empty project name of letters, digits and `_ @ . / -`, `:`,
+    `ESC[39m`, `ESC[22m`, then exactly one space. Plain `name:` text with a
+    space, another colour code, a missing reset, or the form anywhere but the
+    line start is not a prefix.
+  - **Marker view**, in this order:
+    1. `nxStreamPrefixes` reads the **raw** log, where the colour codes still
+       exist, and returns one entry per original line (CRLF read as LF, the
+       same line split as cleaning): the prefix **text** as it reads after
+       cleaning, `name:` and a space, or nothing. It records no offset into the
+       raw line, and it changes no line.
+    2. Cleaning runs as before; its output does not change.
+    3. The parser passes the entries to the Jest extractor only.
+    4. The Jest extractor builds a marker view of each **cleaned** line: when
+       the cleaned line starts with that text, the view is the cleaned line
+       without it; otherwise it is the cleaned line. Markers, blank lines and
+       indentation are read on the view.
+    5. Evidence text, spans and line numbers come from the cleaned lines,
+       prefix included, unchanged.
+  - **Scope:** Jest only. Cleaning, the scorer, pytest and Playwright are
+    unchanged, so which lines count as blank in scoring does not change.
+  - **Known limitations:** the same prefix without colours, and other Nx output
+    styles, are not recognised. In all 3 logs the `Summary of all failing tests`
+    part is chopped into pieces of a few characters, with colour codes split
+    across lines (cause unknown); it is not reconstructed, and today's rules can
+    read a piece as a malformed summary entry that matches no failure (2 in these
+    logs, scored as invented). A `FAIL` line ending in `(6.756 s, 5107 MB heap
+    size)` keeps that text in its file path; the duration rule is unchanged.
 
 ### Playwright
 
