@@ -138,6 +138,26 @@ export function sameJestFile(a: string | undefined, b: string | undefined): bool
   return rel.includes("/") && abs.endsWith("/" + rel);
 }
 
+/**
+ * The file check of the summary merge only, in one direction: `runFile` is the failure
+ * block's, `summaryFile` the summary entry's. `sameJestFile`, or a run file that is the
+ * summary file with a project display name before it: it ends with a space plus the
+ * summary file, the text before that space is not blank, and the summary file is
+ * relative and includes a folder. Jest prints a project's displayName on a run's FAIL
+ * line but not in "Summary of all failing tests" (design doc, "Duplicate removal").
+ * The text before the space is assumed to be a display name; a path with a space cannot
+ * be told apart. Neither file is changed.
+ */
+export function summaryFileMatchesRunFile(runFile: string | undefined, summaryFile: string | undefined): boolean {
+  if (sameJestFile(runFile, summaryFile)) return true;
+  if (runFile === undefined || summaryFile === undefined) return false;
+  const run = runFile.replace(/\\/g, "/");
+  const summary = summaryFile.replace(/\\/g, "/");
+  if (isAbsolutePath(summary) || !summary.includes("/")) return false;
+  if (!run.endsWith(" " + summary)) return false;
+  return run.slice(0, run.length - summary.length - 1).trim() !== "";
+}
+
 /** A path starting at "/" or at a Windows drive (`C:/`), after "\\" is read as "/". */
 function isAbsolutePath(path: string): boolean {
   return /^(?:\/|[A-Za-z]:\/)/.test(path);
@@ -148,7 +168,7 @@ function isAbsolutePath(path: string): boolean {
  * under the same file. `testName` alone does not identify which earlier failure that is —
  * two files can describe the same scenario with the same title (review of 6796940, P1),
  * and a retried run prints byte-identical blocks — so a candidate needs the same run
- * (`jestRun`), the same file (`sameJestFile`) and identical content, compared exactly as
+ * (`jestRun`), the same file (`summaryFileMatchesRunFile`) and identical content, compared exactly as
  * `identical` does with no further normalization. Exactly one candidate: the entry is a
  * repeat. None: it is kept. Several: it is kept, nothing is chosen, and the diagnostic
  * names every candidate. An entry kept here that is still byte-identical to another kept
@@ -163,7 +183,7 @@ function mergeJestSummaryEntries(failures: Failure[], diagnostics: Diagnostic[])
             (k) =>
               k.extraction?.method === "jest-fail-block" &&
               k.jestRun === f.jestRun &&
-              sameJestFile(k.suiteFile, f.suiteFile) &&
+              summaryFileMatchesRunFile(k.suiteFile, f.suiteFile) &&
               identical({ ...k, suiteFile: f.suiteFile }, f),
           )
         : [];
