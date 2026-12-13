@@ -464,6 +464,68 @@ line endings, then byte order marks, then color codes, then timestamps.
   - **Accepted risk:** a test that prints unindented text starting with `..` after
     a blank line, inside its own failure body, ends the block early. None of the 49
     logs has this; the diagnostic makes each case visible.
+- **Title-line form (added 2026-12-13, after the holdout):** 5 holdout logs (2
+  babel, 3 prettier) print failures with no `●` line, so they were unrecognised
+  and 457 failures were missed. A `FAIL <file>` line is followed at column 0 by
+  the test's title, its parts joined by ` > `, then an indented body. This rule
+  was written **after seeing those holdout logs**, so the holdout no longer
+  measures it. **Evidence:** observed in all 5 logs; not observed in the 49
+  development logs, the other holdout logs or the fixtures (87 logs, 16 with
+  `FAIL` lines); not checked against other Jest reporters or output formats.
+  Which reporter prints it is not known.
+  - **Section:** from a `FAIL` line to the next `FAIL` or `PASS` line,
+    `Test Suites:`, `Summary of all failing tests` or `##[` marker. These are
+    the existing Jest markers, recognised exactly as above: the same
+    indentation rules, a `##[` marker only at the start of a line, and no
+    marker inside an annotation span (see "Annotation text"). This form adds
+    no new marker matching. If the
+    section contains a `●` line **anywhere**, including after a title-like
+    line, the rules above apply to the whole section and no title line is
+    read there. The two forms never mix in one section. The same section
+    boundaries are used by both forms.
+  - **Title:** all three must hold, outside annotation spans:
+    1. **Position:** the line directly after the `FAIL` line (no blank line
+       between); or, only when that line passed the shape rule, a later line
+       directly after a blank line. A section whose first line after `FAIL`
+       is blank or is not title-shaped has no titles at all.
+    2. **Shape:** it starts at column 0, contains ` > `, and is not a marker
+       (`FAIL`, `PASS`, `Test Suites:`, `Summary of all failing tests`, `##[`,
+       `Snapshot Summary`, or `›` after at most 1 space). The marker list only
+       guards; position and shape decide.
+    3. **Body:** the **very next** line starts with a space. A tab, an
+       unindented line or a blank line fails this. Observed: the bodies of
+       all 914 entries are indented by 4 or more spaces; 1 leading space is
+       accepted, tabs are not.
+  - **Name and file:** the test name is the title line as printed. The file
+    comes from the `FAIL` line, with the duration removed, as for `●`.
+  - **Start:** a failure whose title is directly after the `FAIL` line starts
+    at the `FAIL` line, as the labels do. Every other failure starts at its
+    title line, including when the first title failed the body rule, so a
+    rejected title's lines are never part of a failure.
+  - **End:** before the next non-blank line that does not start with a space,
+    or before a marker (`› N snapshot(s) failed.` included), with trailing
+    blank lines dropped. The snapshot count is for the whole file, so it is
+    never part of a failure and never starts one. A column-0 line without
+    ` > `, such as `Snapshot Summary`, ends the failure, and the lines after it
+    belong to no failure.
+  - **Boundary:** `complete` when a line or marker ends it, `truncated` when
+    the log ends first, as for `●`.
+  - **Same failure model:** failures get the same fields and methods
+    (`jest-fail-block`, `jest-summary-entry`), runs and file as `●` failures,
+    and go through the same merge step. Only recognition differs.
+  - **Diagnostic:** `jest-title-without-body`, with the title's line number,
+    only for a line that passes position and shape but fails the body rule.
+    Other column-0 lines are ignored without a diagnostic.
+  - **Summary entries:** merged by the existing rule under "Duplicate removal"
+    (same run, same file, same name, byte-identical text). In the 5 logs, 453
+    of 457 summary entries match exactly one failure. **Known limitation:** in
+    4 prettier entries (2 logs) the run prints `🇯🇵` and the summary prints
+    replacement characters, so the text differs and each is kept as a separate
+    failure: 4 extra observations. Matching is not loosened for them, because
+    a false merge can hide a real failure.
+  - **Known limitation:** a title-like line directly after an unrecognised
+    column-0 line is not extracted, because it fails the position rule. No
+    diagnostic is emitted.
 
 ### Playwright
 
