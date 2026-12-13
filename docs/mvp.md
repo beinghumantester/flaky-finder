@@ -590,3 +590,73 @@ written **after seeing these holdout logs**, so the holdout no longer measures i
    independently selected and labelled holdout.
 
 Run records are kept outside the repository, because they contain log text.
+
+### 2026-12-13: immich Playwright project name, a labelling error
+
+Recorded after an investigation. **No code, threshold, label or scoring change.** It
+answers the third holdout finding ("Playwright project name"): on 2 immich logs no
+failure matched, giving 6 missed and 8 invented. The cause is in the labels, not in
+the extractor.
+
+1. **What the prefix is.** `[maintenance] ›` is the Playwright project name. The job
+   runs `playwright test --project=maintenance`. Playwright's `formatTestTitle` puts
+   the project name before the file location when the project has a name (in
+   `packages/playwright/src/reporters/base.ts`, `microsoft/playwright` at
+   `50b9a9c`). In these logs, the prefix appears as `[maintenance] ›`. The source
+   read there showed `>` as the separator, not `›`; why they differ was not
+   established, and the conclusion does not depend on it. In both logs the prefix
+   appears the same way in all 4 numbered failure headers and in all 4 lines of the
+   final `failed` and `flaky` lists. It is not part of the file path.
+2. **The extractor keeps it, on purpose.** The project is part of a test's
+   identity: the same test can fail in one project and pass in another, so removing
+   the name could merge separate results. The extractor keeps it in every Playwright
+   log, and the development labels include it (for example
+   `[firefox] › tests/…`), where all 7 Playwright failures match. **This is not an
+   extractor defect.**
+3. **The labels break their own rule.** The holdout's labelling rule, in the label
+   sheet and in the `_comment` of `evaluation/labels/holdout-failure-labels.json`,
+   is that a Playwright `testName` is `[project] › <file:line:col> › <title>` as in
+   the summary list, with the `[project] ›` part only when the log prints one. The
+   16 immich labels (8 per log) leave it out. They are 6 certain failures, 2
+   ambiguous (`flaky`) observations of one test, and 8 repeat entries from the
+   summary lists (6 certain, 2 ambiguous). Immich is the only holdout Playwright log
+   that prints a project, so no other label is affected.
+4. **The official result is unchanged.** It is the score against the committed labels,
+   as in "2026-12-13: Jest summary entries without a project display name", at
+   `54ad57d`: precision 540/554 (97.5%), recall 540/546 (98.9%), evidence 540/540
+   (100%), duplicate handling 775/779 (99.5%), Playwright recall 59/65.
+5. **Diagnostic rescoring, method.** To measure the effect, the same holdout outputs
+   from `54ad57d` were scored again with a copy of the labels in which only those 16
+   `testName` values start with `[maintenance] ›` and a space. Nothing else changed:
+   same outputs, scorer, logs and other labels. **The copy was used only for this
+   rescoring; it was not committed and does not replace the committed labels.**
+6. **Diagnostic result,** separate from the official one:
+
+   | Measure | Official (committed labels) | Diagnostic (copy) | Threshold |
+   | --- | --- | --- | --- |
+   | Extraction precision | 540/554 (97.5%) | 546/552 (98.9%) | ≥ 95% |
+   | Extraction recall | 540/546 (98.9%) | 546/546 (100%) | ≥ 90% |
+   | Evidence attribution | 540/540 (100%) | 546/546 (100%) | ≥ 95% |
+   | Duplicate handling | 775/779 (99.5%) | 775/779 (99.5%) | ≥ 95% |
+   | Playwright recall | 59/65 | 65/65 | ≥ 85% |
+
+   The 6 certain failures match their labels one to one, by label id. In each, the
+   start line is exact and the end is one line earlier (start +0, end −1), because
+   the labelled `endLine` is a blank line before the next header; evidence coverage
+   is complete. The 2 ambiguous observations are left out, as for any ambiguous
+   label, and no longer count as invented. What remains is 2 invented twenty summary
+   pieces and 4 prettier entries reported as failures.
+7. **Where the omission came from.** It is already in the earliest local labelling
+   file for these logs, the Playwright batch CSV that the label sheet and the JSON
+   were built from. In that file the test name starts at the file path, which is also
+   the content of its "Header name / test file" column. That suggests the name was
+   built from the file path rather than copied from the summary line. **This is an
+   inference:** how that CSV was produced is not recorded.
+8. **Decision.** The labels and the extractor stay as they are. The official score
+   stays the official score; the diagnostic figure explains it and does not replace
+   it.
+9. **For the next holdout.** Before the labels are frozen, an automated check compares
+   every Playwright `testName` with the matching line in the raw log's summary list
+   and reports any difference. As with every result since the holdout was used, none
+   of this is an independent validation; that still needs a new, independently
+   selected and labelled holdout.
