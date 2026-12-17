@@ -1,0 +1,7002 @@
+[
+ {
+  "position": 1,
+  "full_name": "public-apis/public-apis",
+  "stars": 504630,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 2,
+  "full_name": "EbookFoundation/free-programming-books",
+  "stars": 403731,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 3,
+  "full_name": "donnemartin/system-design-primer",
+  "stars": 380279,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 4,
+  "full_name": "vinta/awesome-python",
+  "stars": 339846,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 5,
+  "full_name": "practical-tutorials/project-based-learning",
+  "stars": 291468,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 6,
+  "full_name": "NousResearch/hermes-agent",
+  "stars": 271449,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 7,
+  "full_name": "TheAlgorithms/Python",
+  "stars": 226796,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 8,
+  "full_name": "yt-dlp/yt-dlp",
+  "stars": 215168,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 9,
+  "full_name": "anthropics/skills",
+  "stars": 207648,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 10,
+  "full_name": "microsoft/markitdown",
+  "stars": 201395,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 11,
+  "full_name": "521xueweihan/HelloGitHub",
+  "stars": 194886,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 12,
+  "full_name": "Significant-Gravitas/AutoGPT",
+  "stars": 188489,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 13,
+  "full_name": "huggingface/transformers",
+  "stars": 169785,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 14,
+  "full_name": "AUTOMATIC1111/stable-diffusion-webui",
+  "stars": 165436,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 15,
+  "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "stars": 163210,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 16,
+  "full_name": "langgenius/dify",
+  "stars": 162966,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 17,
+  "full_name": "Graphify-Labs/graphify",
+  "stars": 160471,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 18,
+  "full_name": "langflow-ai/langflow",
+  "stars": 157251,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 19,
+  "full_name": "github/spec-kit",
+  "stars": 155406,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 20,
+  "full_name": "Comfy-Org/ComfyUI",
+  "stars": 151143,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 21,
+  "full_name": "langchain-ai/langchain",
+  "stars": 150736,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 22,
+  "full_name": "harry0703/MoneyPrinterTurbo",
+  "stars": 149023,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 23,
+  "full_name": "Shubhamsaboo/awesome-llm-apps",
+  "stars": 147945,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 24,
+  "full_name": "ytdl-org/youtube-dl",
+  "stars": 141758,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 25,
+  "full_name": "krahets/hello-algo",
+  "stars": 133254,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 26,
+  "full_name": "debpalash/VoiceStudio",
+  "stars": 126750,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 27,
+  "full_name": "browser-use/browser-use",
+  "stars": 123360,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 28,
+  "full_name": "sherlock-project/sherlock",
+  "stars": 122701,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 29,
+  "full_name": "Panniantong/Agent-Reach",
+  "stars": 120008,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 30,
+  "full_name": "openai/whisper",
+  "stars": 114640,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 31,
+  "full_name": "D4Vinci/Scrapling",
+  "stars": 109265,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 32,
+  "full_name": "pytorch/pytorch",
+  "stars": 105966,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 33,
+  "full_name": "fastapi/fastapi",
+  "stars": 105362,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 34,
+  "full_name": "deepseek-ai/DeepSeek-V3",
+  "stars": 105024,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 35,
+  "full_name": "karpathy/autoresearch",
+  "stars": 102155,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 36,
+  "full_name": "hacksider/Deep-Live-Cam",
+  "stars": 99501,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 37,
+  "full_name": "vllm-project/vllm",
+  "stars": 98786,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 38,
+  "full_name": "nvbn/thefuck",
+  "stars": 98227,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 39,
+  "full_name": "3b1b/manim",
+  "stars": 97687,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 40,
+  "full_name": "odysseus-dev/odysseus",
+  "stars": 96409,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 41,
+  "full_name": "PaddlePaddle/PaddleOCR",
+  "stars": 94348,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 42,
+  "full_name": "home-assistant/core",
+  "stars": 92841,
+  "language": "Python",
+  "excluded": true
+ },
+ {
+  "position": 43,
+  "full_name": "django/django",
+  "stars": 91311,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 44,
+  "full_name": "datawhalechina/hello-agents",
+  "stars": 89852,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 45,
+  "full_name": "unclecode/crawl4ai",
+  "stars": 88936,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 46,
+  "full_name": "666ghj/MiroFish",
+  "stars": 88162,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 47,
+  "full_name": "OpenMontageInc/OpenMontage",
+  "stars": 87341,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 48,
+  "full_name": "bregman-arie/devops-exercises",
+  "stars": 87159,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 49,
+  "full_name": "bytedance/deer-flow",
+  "stars": 86405,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 50,
+  "full_name": "opendatalab/MinerU",
+  "stars": 85148,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 51,
+  "full_name": "fighting41love/funNLP",
+  "stars": 85017,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 52,
+  "full_name": "hugohe3/ppt-master",
+  "stars": 84328,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 53,
+  "full_name": "mvanhorn/last30days-skill",
+  "stars": 84024,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 54,
+  "full_name": "unslothai/unsloth",
+  "stars": 83785,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 55,
+  "full_name": "swisskyrepo/PayloadsAllTheThings",
+  "stars": 83467,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 56,
+  "full_name": "rohitg00/ai-engineering-from-scratch",
+  "stars": 83156,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 57,
+  "full_name": "d2l-ai/d2l-zh",
+  "stars": 82991,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 58,
+  "full_name": "Z4nzu/hackingtool",
+  "stars": 82656,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 59,
+  "full_name": "headroomlabs-ai/headroom",
+  "stars": 82014,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 60,
+  "full_name": "abi/screenshot-to-code",
+  "stars": 81780,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 61,
+  "full_name": "shareAI-lab/learn-claude-code",
+  "stars": 81638,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 62,
+  "full_name": "ComposioHQ/awesome-claude-skills",
+  "stars": 81567,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 63,
+  "full_name": "Asabeneh/30-Days-Of-Python",
+  "stars": 80615,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 64,
+  "full_name": "usestrix/strix",
+  "stars": 80222,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 65,
+  "full_name": "blader/humanizer",
+  "stars": 80174,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 66,
+  "full_name": "Alishahryar1/free-claude-code",
+  "stars": 79272,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 67,
+  "full_name": "python/cpython",
+  "stars": 77936,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 68,
+  "full_name": "tensorflow/models",
+  "stars": 77624,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 69,
+  "full_name": "ZhuLinsen/daily_stock_analysis",
+  "stars": 77280,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 70,
+  "full_name": "jingyaogong/minimind",
+  "stars": 76778,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 71,
+  "full_name": "hiyouga/LlamaFactory",
+  "stars": 76540,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 72,
+  "full_name": "openbq-org/OpenBB",
+  "stars": 76324,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 73,
+  "full_name": "apache/superset",
+  "stars": 75908,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 74,
+  "full_name": "ai-job-search-dev/ai-job-search",
+  "stars": 75791,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 75,
+  "full_name": "josephmisiti/awesome-machine-learning",
+  "stars": 75011,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 76,
+  "full_name": "pallets/flask",
+  "stars": 74616,
+  "language": "Python",
+  "excluded": true
+ },
+ {
+  "position": 77,
+  "full_name": "asgeirtj/system_prompts_leaks",
+  "stars": 74602,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 78,
+  "full_name": "HKUDS/CLI-Anything",
+  "stars": 73122,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 79,
+  "full_name": "hindsightai/hindsight",
+  "stars": 72392,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 80,
+  "full_name": "docling-project/docling",
+  "stars": 71915,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 81,
+  "full_name": "binary-husky/gpt_academic",
+  "stars": 71775,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 82,
+  "full_name": "ansible/ansible",
+  "stars": 71713,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 83,
+  "full_name": "FoundationAgents/MetaGPT",
+  "stars": 71636,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 84,
+  "full_name": "mem0ai/mem0",
+  "stars": 70429,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 85,
+  "full_name": "scikit-learn/scikit-learn",
+  "stars": 68499,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 86,
+  "full_name": "labmlai/annotated_deep_learning_paper_implementations",
+  "stars": 67855,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 87,
+  "full_name": "xtekky/gpt4free",
+  "stars": 67192,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 88,
+  "full_name": "HKUDS/DeepTutor",
+  "stars": 67183,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 89,
+  "full_name": "ayghri/i-have-adhd",
+  "stars": 66299,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 90,
+  "full_name": "scrapy/scrapy",
+  "stars": 65880,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 91,
+  "full_name": "karpathy/nanoGPT",
+  "stars": 65557,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 92,
+  "full_name": "virattt/ai-hedge-fund",
+  "stars": 65101,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 93,
+  "full_name": "BerriAI/litellm",
+  "stars": 65026,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 94,
+  "full_name": "bilibili/GPT-SoVITS",
+  "stars": 64577,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 95,
+  "full_name": "Gathin23/cleanyourtv",
+  "stars": 64573,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 96,
+  "full_name": "keras-team/keras",
+  "stars": 64486,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 97,
+  "full_name": "commaai/openpilot",
+  "stars": 64393,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 98,
+  "full_name": "ultralytics/ultralytics",
+  "stars": 64222,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 99,
+  "full_name": "jamiepine/voicebox",
+  "stars": 62744,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 100,
+  "full_name": "pathwaycom/pathway",
+  "stars": 61889,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 101,
+  "full_name": "crewAIInc/crewAI",
+  "stars": 61821,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 102,
+  "full_name": "bojieli/ai-agent-book",
+  "stars": 61440,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 103,
+  "full_name": "karpathy/nanochat",
+  "stars": 61290,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 104,
+  "full_name": "MemPalace/mempalace",
+  "stars": 60928,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 105,
+  "full_name": "Imbad0202/academic-research-skills",
+  "stars": 60652,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 106,
+  "full_name": "K-Dense-AI/scientific-agent-skills",
+  "stars": 60444,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 107,
+  "full_name": "CorentinJ/Real-Time-Voice-Cloning",
+  "stars": 60273,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 108,
+  "full_name": "hesreallyhim/awesome-claude-code",
+  "stars": 59955,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 109,
+  "full_name": "meta-llama/llama",
+  "stars": 59670,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 110,
+  "full_name": "FoundationAgents/OpenManus",
+  "stars": 59101,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 111,
+  "full_name": "pathwaycom/serviette",
+  "stars": 58596,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 112,
+  "full_name": "ultralytics/yolov5",
+  "stars": 58376,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 113,
+  "full_name": "Textualize/rich",
+  "stars": 58123,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 114,
+  "full_name": "freqtrade/freqtrade",
+  "stars": 57902,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 115,
+  "full_name": "microsoft/VibeVoice",
+  "stars": 57823,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 116,
+  "full_name": "zylon-ai/private-gpt",
+  "stars": 57680,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 117,
+  "full_name": "deepfakes/faceswap",
+  "stars": 57652,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 118,
+  "full_name": "Zie619/n8n-workflows",
+  "stars": 57455,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 119,
+  "full_name": "Yuan1z0825/nature-skills",
+  "stars": 57080,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 120,
+  "full_name": "ageitgey/face_recognition",
+  "stars": 56929,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 121,
+  "full_name": "soimort/you-get",
+  "stars": 56841,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 122,
+  "full_name": "bmad-code-org/BMAD-METHOD",
+  "stars": 56627,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 123,
+  "full_name": "odoo/odoo",
+  "stars": 56475,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 124,
+  "full_name": "psf/requests",
+  "stars": 54838,
+  "language": "Python",
+  "excluded": true
+ },
+ {
+  "position": 125,
+  "full_name": "lllyasviel/Fooocus",
+  "stars": 54104,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 126,
+  "full_name": "run-llama/llama_index",
+  "stars": 53246,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 127,
+  "full_name": "xai-org/grok-1",
+  "stars": 52266,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 128,
+  "full_name": "roboflow/supervision",
+  "stars": 52041,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 129,
+  "full_name": "charlax/professional-programming",
+  "stars": 51734,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 130,
+  "full_name": "sickn33/agentic-awesome-skills",
+  "stars": 51437,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 131,
+  "full_name": "microsoft/qlib",
+  "stars": 51043,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 132,
+  "full_name": "pandas-dev/pandas",
+  "stars": 50759,
+  "language": "Python",
+  "excluded": true
+ },
+ {
+  "position": 133,
+  "full_name": "HKUDS/nanobot",
+  "stars": 50736,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 134,
+  "full_name": "Aider-AI/aider",
+  "stars": 50455,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 135,
+  "full_name": "anthropics/claude-plugins-official",
+  "stars": 49785,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 136,
+  "full_name": "hiroi-sora/Umi-OCR",
+  "stars": 49416,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 137,
+  "full_name": "paperless-ngx/paperless-ngx",
+  "stars": 49253,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 138,
+  "full_name": "shiyu-coder/Kronos",
+  "stars": 48923,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 139,
+  "full_name": "exo-explore/exo",
+  "stars": 48802,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 140,
+  "full_name": "SimplifyJobs/Summer2027-Internships",
+  "stars": 48622,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 141,
+  "full_name": "AstrBotDevs/AstrBot",
+  "stars": 48360,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 142,
+  "full_name": "zhayujie/CowAgent",
+  "stars": 48330,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 143,
+  "full_name": "luongnv89/claude-howto",
+  "stars": 48009,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 144,
+  "full_name": "apache/airflow",
+  "stars": 47917,
+  "language": "Python",
+  "excluded": true
+ },
+ {
+  "position": 145,
+  "full_name": "oobabooga/textgen",
+  "stars": 47761,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 146,
+  "full_name": "minimaxir/big-list-of-naughty-strings",
+  "stars": 47719,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 147,
+  "full_name": "9001/copyparty",
+  "stars": 47619,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 148,
+  "full_name": "mitmproxy/mitmproxy",
+  "stars": 47601,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 149,
+  "full_name": "ifixai-ai/iFixAi",
+  "stars": 47505,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 150,
+  "full_name": "streamlit/streamlit",
+  "stars": 46744,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 151,
+  "full_name": "vnpy/vnpy",
+  "stars": 46730,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 152,
+  "full_name": "coqui-ai/TTS",
+  "stars": 46340,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 153,
+  "full_name": "langchain-ai/langgraph",
+  "stars": 46265,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 154,
+  "full_name": "ziishaned/learn-regex",
+  "stars": 46024,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 155,
+  "full_name": "getsentry/sentry",
+  "stars": 45988,
+  "language": "Python",
+  "excluded": true
+ },
+ {
+  "position": 156,
+  "full_name": "ccxt/ccxt",
+  "stars": 45209,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 157,
+  "full_name": "ray-project/ray",
+  "stars": 44518,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 158,
+  "full_name": "gradio-app/gradio",
+  "stars": 44300,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 159,
+  "full_name": "OpenBMB/VoxCPM",
+  "stars": 44056,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 160,
+  "full_name": "ManimCommunity/manim",
+  "stars": 43993,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 161,
+  "full_name": "volcengine/OpenViking",
+  "stars": 43610,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 162,
+  "full_name": "wshobson/agents",
+  "stars": 43542,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 163,
+  "full_name": "agno-agi/agno",
+  "stars": 43487,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 164,
+  "full_name": "deepspeedai/DeepSpeed",
+  "stars": 43433,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 165,
+  "full_name": "faif/python-patterns",
+  "stars": 43138,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 166,
+  "full_name": "666ghj/BettaFish",
+  "stars": 42905,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 167,
+  "full_name": "mingrammer/diagrams",
+  "stars": 42856,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 168,
+  "full_name": "apachecn/ailearning",
+  "stars": 42649,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 169,
+  "full_name": "psf/black",
+  "stars": 42291,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 170,
+  "full_name": "frappe/erpnext",
+  "stars": 42128,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 171,
+  "full_name": "soxoj/maigret",
+  "stars": 41921,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 172,
+  "full_name": "chubin/cheat.sh",
+  "stars": 41915,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 173,
+  "full_name": "anthropics/financial-services",
+  "stars": 41827,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 174,
+  "full_name": "PostHog/posthog",
+  "stars": 41541,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 175,
+  "full_name": "hpcaitech/ColossalAI",
+  "stars": 41427,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 176,
+  "full_name": "ashishpatel26/500-AI-Agents-Projects",
+  "stars": 41309,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 177,
+  "full_name": "datalab-to/marker",
+  "stars": 41248,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 178,
+  "full_name": "VectifyAI/PageIndex",
+  "stars": 41198,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 179,
+  "full_name": "HKUDS/LightRAG",
+  "stars": 41151,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 180,
+  "full_name": "zai-org/ChatGLM-6B",
+  "stars": 40802,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 181,
+  "full_name": "searxng/searxng",
+  "stars": 40488,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 182,
+  "full_name": "alchaincyf/nuwa-skill",
+  "stars": 40368,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 183,
+  "full_name": "virgiliojr94/book-to-skill",
+  "stars": 40291,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 184,
+  "full_name": "2noise/ChatTTS",
+  "stars": 40066,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 185,
+  "full_name": "HKUDS/Vibe-Trading",
+  "stars": 40018,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 186,
+  "full_name": "sgl-project/sglang",
+  "stars": 39786,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 187,
+  "full_name": "google/langextract",
+  "stars": 39696,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 188,
+  "full_name": "RVC-Project/Retrieval-based-Voice-Conversion-WebUI",
+  "stars": 39608,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 189,
+  "full_name": "floodsung/Deep-Learning-Papers-Reading-Roadmap",
+  "stars": 39598,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 190,
+  "full_name": "lm-sys/FastChat",
+  "stars": 39554,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 191,
+  "full_name": "stanfordnlp/dspy",
+  "stars": 39505,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 192,
+  "full_name": "sqlmapproject/sqlmap",
+  "stars": 39222,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 193,
+  "full_name": "gto76/python-cheatsheet",
+  "stars": 39106,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 194,
+  "full_name": "PDFMathTranslate/PDFMathTranslate",
+  "stars": 39006,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 195,
+  "full_name": "httpie/cli",
+  "stars": 38761,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 196,
+  "full_name": "agentscope-ai/QwenPaw",
+  "stars": 38756,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 197,
+  "full_name": "ahujasid/mcp-for-blender",
+  "stars": 38731,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 198,
+  "full_name": "chatchat-space/Langchain-Chatchat",
+  "stars": 38728,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 199,
+  "full_name": "blakeblackshear/frigate",
+  "stars": 38559,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 200,
+  "full_name": "khoj-ai/khoj",
+  "stars": 38439,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 201,
+  "full_name": "myshell-ai/OpenVoice",
+  "stars": 38435,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 202,
+  "full_name": "mouredev/Hello-Python",
+  "stars": 38250,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 203,
+  "full_name": "xinntao/Real-ESRGAN",
+  "stars": 38117,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 204,
+  "full_name": "elementalsouls/Claude-BugHunter",
+  "stars": 38035,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 205,
+  "full_name": "anthropics/knowledge-work-plugins",
+  "stars": 38013,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 206,
+  "full_name": "Textualize/textual",
+  "stars": 37963,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 207,
+  "full_name": "TencentARC/GFPGAN",
+  "stars": 37722,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 208,
+  "full_name": "agentscope-ai/agentscope",
+  "stars": 37501,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 209,
+  "full_name": "mukul975/Anthropic-Cybersecurity-Skills",
+  "stars": 37495,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 210,
+  "full_name": "huggingface/pytorch-image-models",
+  "stars": 37351,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 211,
+  "full_name": "LAION-AI/Open-Assistant",
+  "stars": 37339,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 212,
+  "full_name": "0voice/interview_internal_reference",
+  "stars": 37233,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 213,
+  "full_name": "satwikkansal/wtfpython",
+  "stars": 37169,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 214,
+  "full_name": "microsoft/graphrag",
+  "stars": 37023,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 215,
+  "full_name": "babysor/MockingBird",
+  "stars": 36850,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 216,
+  "full_name": "jax-ml/jax",
+  "stars": 36769,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 217,
+  "full_name": "MetaCubeX/mihomo",
+  "stars": 36600,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 218,
+  "full_name": "hankcs/HanLP",
+  "stars": 36553,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 219,
+  "full_name": "dgtlmoon/changedetection.io",
+  "stars": 36375,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 220,
+  "full_name": "NandhaKishorM/laya",
+  "stars": 36327,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 221,
+  "full_name": "google-research/timesfm",
+  "stars": 36295,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 222,
+  "full_name": "kovidgoyal/kitty",
+  "stars": 36145,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 223,
+  "full_name": "CloakHQ/CloakBrowser",
+  "stars": 35839,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 224,
+  "full_name": "XingangPan/DragGAN",
+  "stars": 35816,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 225,
+  "full_name": "AgriciDaniel/claude-seo",
+  "stars": 35672,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 226,
+  "full_name": "ocrmypdf/OCRmyPDF",
+  "stars": 35561,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 227,
+  "full_name": "geekcomputers/Python",
+  "stars": 35546,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 228,
+  "full_name": "fxsjy/jieba",
+  "stars": 35270,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 229,
+  "full_name": "huggingface/diffusers",
+  "stars": 35097,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 230,
+  "full_name": "facebookresearch/detectron2",
+  "stars": 35030,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 231,
+  "full_name": "davila7/claude-code-templates",
+  "stars": 34982,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 232,
+  "full_name": "OpenBMB/ChatDev",
+  "stars": 34963,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 233,
+  "full_name": "python-poetry/poetry",
+  "stars": 34303,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 234,
+  "full_name": "tinygrad/tinygrad",
+  "stars": 34210,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 235,
+  "full_name": "lllyasviel/ControlNet",
+  "stars": 34177,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 236,
+  "full_name": "explosion/spaCy",
+  "stars": 34141,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 237,
+  "full_name": "fishaudio/fish-speech",
+  "stars": 34141,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 238,
+  "full_name": "nicolargo/glances",
+  "stars": 34105,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 239,
+  "full_name": "topoteretes/cognee",
+  "stars": 33982,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 240,
+  "full_name": "chenfei-wu/TaskMatrix",
+  "stars": 33857,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 241,
+  "full_name": "0xAX/linux-insides",
+  "stars": 33821,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 242,
+  "full_name": "onyx-dot-app/onyx",
+  "stars": 33775,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 243,
+  "full_name": "numpy/numpy",
+  "stars": 33640,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 244,
+  "full_name": "Pythagora-io/gpt-pilot",
+  "stars": 33621,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 245,
+  "full_name": "baidu/Unlimited-OCR",
+  "stars": 33552,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 246,
+  "full_name": "eriklindernoren/ML-From-Scratch",
+  "stars": 33524,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 247,
+  "full_name": "getzep/graphiti",
+  "stars": 33518,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 248,
+  "full_name": "XX-net/XX-Net",
+  "stars": 33490,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 249,
+  "full_name": "shadowsocks/shadowsocks",
+  "stars": 33480,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 250,
+  "full_name": "certbot/certbot",
+  "stars": 33384,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 251,
+  "full_name": "hsliuping/TradingAgents-CN",
+  "stars": 33301,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 252,
+  "full_name": "tirth8205/code-review-graph",
+  "stars": 33154,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 253,
+  "full_name": "ScrapeGraphAI/Scrapegraph-ai",
+  "stars": 33134,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 254,
+  "full_name": "open-mmlab/mmdetection",
+  "stars": 33065,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 255,
+  "full_name": "feder-cr/Jobs_Applier_AI_Agent",
+  "stars": 32841,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 256,
+  "full_name": "FujiwaraChoki/MoneyPrinterV2",
+  "stars": 32713,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 257,
+  "full_name": "yunjey/pytorch-tutorial",
+  "stars": 32537,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 258,
+  "full_name": "openai/openai-python",
+  "stars": 32356,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 259,
+  "full_name": "browser-use/video-use",
+  "stars": 32305,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 260,
+  "full_name": "oraios/serena",
+  "stars": 32175,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 261,
+  "full_name": "jumpserver/jumpserver",
+  "stars": 32130,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 262,
+  "full_name": "stanford-oval/storm",
+  "stars": 32049,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 263,
+  "full_name": "donnemartin/interactive-coding-challenges",
+  "stars": 32001,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 264,
+  "full_name": "langchain-ai/deepagents",
+  "stars": 31983,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 265,
+  "full_name": "StevenBlack/hosts",
+  "stars": 31600,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 266,
+  "full_name": "Lightning-AI/pytorch-lightning",
+  "stars": 31513,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 267,
+  "full_name": "tqdm/tqdm",
+  "stars": 31402,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 268,
+  "full_name": "wilsonfreitas/awesome-quant",
+  "stars": 31246,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 269,
+  "full_name": "alirezarezvani/claude-skills",
+  "stars": 31226,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 270,
+  "full_name": "openai/openai-agents-python",
+  "stars": 31195,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 271,
+  "full_name": "assafelovic/gpt-researcher",
+  "stars": 31162,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 272,
+  "full_name": "AtsushiSakai/PythonRobotics",
+  "stars": 31102,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 273,
+  "full_name": "facefusion/facefusion",
+  "stars": 31102,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 274,
+  "full_name": "ATH-MaaS/Pixelle-Video",
+  "stars": 30888,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 275,
+  "full_name": "huggingface/smolagents",
+  "stars": 30800,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 276,
+  "full_name": "521xueweihan/GitHub520",
+  "stars": 30578,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 277,
+  "full_name": "trailofbits/algo",
+  "stars": 30511,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 278,
+  "full_name": "harvard-edge/cs249r_book",
+  "stars": 30463,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 279,
+  "full_name": "Genesis-Embodied-AI/genesis-world",
+  "stars": 30421,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 280,
+  "full_name": "deepinsight/insightface",
+  "stars": 30418,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 281,
+  "full_name": "guillaumemeyer/watermarks-remover",
+  "stars": 30396,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 282,
+  "full_name": "encode/django-rest-framework",
+  "stars": 30268,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 283,
+  "full_name": "subframe7536/maple-font",
+  "stars": 30243,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 284,
+  "full_name": "JaidedAI/EasyOCR",
+  "stars": 30221,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 285,
+  "full_name": "tatsu-lab/stanford_alpaca",
+  "stars": 30208,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 286,
+  "full_name": "d2l-ai/d2l-en",
+  "stars": 30192,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 287,
+  "full_name": "hpcaitech/Open-Sora",
+  "stars": 29981,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 288,
+  "full_name": "pydantic/pydantic",
+  "stars": 29978,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 289,
+  "full_name": "python-telegram-bot/python-telegram-bot",
+  "stars": 29650,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 290,
+  "full_name": "NVIDIA/SkillSpector",
+  "stars": 29609,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 291,
+  "full_name": "srbhr/Resume-Matcher",
+  "stars": 29589,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 292,
+  "full_name": "openai/skills",
+  "stars": 29552,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 293,
+  "full_name": "huggingface/lerobot",
+  "stars": 29431,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 294,
+  "full_name": "donnemartin/data-science-ipython-notebooks",
+  "stars": 29412,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 295,
+  "full_name": "celery/celery",
+  "stars": 29363,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 296,
+  "full_name": "mlflow/mlflow",
+  "stars": 29213,
+  "language": "Python",
+  "excluded": true
+ },
+ {
+  "position": 297,
+  "full_name": "ArchiveBox/ArchiveBox",
+  "stars": 29206,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 298,
+  "full_name": "reflex-dev/reflex",
+  "stars": 29092,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 299,
+  "full_name": "PrefectHQ/fastmcp",
+  "stars": 28972,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 300,
+  "full_name": "Ebazhanov/linkedin-skill-assessments-quizzes",
+  "stars": 28887,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 301,
+  "full_name": "walter201230/Python",
+  "stars": 28825,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 302,
+  "full_name": "resemble-ai/chatterbox",
+  "stars": 28727,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 303,
+  "full_name": "earthtojake/text-to-cad",
+  "stars": 28658,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 304,
+  "full_name": "deezer/spleeter",
+  "stars": 28564,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 305,
+  "full_name": "ungoogled-software/ungoogled-chromium",
+  "stars": 28494,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 306,
+  "full_name": "google-research/harness2",
+  "stars": 28427,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 307,
+  "full_name": "locustio/locust",
+  "stars": 28341,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 308,
+  "full_name": "google/python-fire",
+  "stars": 28241,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 309,
+  "full_name": "agentskills/agentskills",
+  "stars": 28108,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 310,
+  "full_name": "deepseek-ai/DeepInfer",
+  "stars": 28021,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 311,
+  "full_name": "emmabostian/developer-portfolios",
+  "stars": 27994,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 312,
+  "full_name": "microsoft/cascadia-code",
+  "stars": 27980,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 313,
+  "full_name": "QwenLM/Qwen3",
+  "stars": 27814,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 314,
+  "full_name": "Fosowl/agenticSeek",
+  "stars": 27745,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 315,
+  "full_name": "Anjok07/ultimatevocalremovergui",
+  "stars": 27733,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 316,
+  "full_name": "squidfunk/mkdocs-material",
+  "stars": 27677,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 317,
+  "full_name": "karpathy/llm-council",
+  "stars": 27591,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 318,
+  "full_name": "lxgw/LxgwWenKai",
+  "stars": 27514,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 319,
+  "full_name": "SYSTRAN/faster-whisper",
+  "stars": 27478,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 320,
+  "full_name": "Stability-AI/generative-models",
+  "stars": 27360,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 321,
+  "full_name": "OpenBMB/MiniCPM-V",
+  "stars": 27252,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 322,
+  "full_name": "deepset-ai/haystack",
+  "stars": 27216,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 323,
+  "full_name": "spotDL/spotify-downloader",
+  "stars": 27151,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 324,
+  "full_name": "titanwings/distilly",
+  "stars": 27143,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 325,
+  "full_name": "google/elephant-goldfish-model",
+  "stars": 27006,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 326,
+  "full_name": "zai-org/Open-AutoGLM",
+  "stars": 26762,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 327,
+  "full_name": "m-bain/whisperX",
+  "stars": 26760,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 328,
+  "full_name": "kovidgoyal/calibre",
+  "stars": 26714,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 329,
+  "full_name": "goauthentik/authentik",
+  "stars": 26663,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 330,
+  "full_name": "Guovin/iptv-api",
+  "stars": 26622,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 331,
+  "full_name": "huggingface/open-r1",
+  "stars": 26499,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 332,
+  "full_name": "WZMIAOMIAO/deep-learning-for-image-processing",
+  "stars": 26477,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 333,
+  "full_name": "zulip/zulip",
+  "stars": 26442,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 334,
+  "full_name": "littlecodersh/ItChat",
+  "stars": 26424,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 335,
+  "full_name": "ranaroussi/yfinance",
+  "stars": 26159,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 336,
+  "full_name": "danielgatis/rembg",
+  "stars": 26141,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 337,
+  "full_name": "black-forest-labs/flux",
+  "stars": 26107,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 338,
+  "full_name": "google/skills",
+  "stars": 26035,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 339,
+  "full_name": "Cinnamon/kotaemon",
+  "stars": 25966,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 340,
+  "full_name": "microsoft/JARVIS",
+  "stars": 25903,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 341,
+  "full_name": "ycm-core/YouCompleteMe",
+  "stars": 25873,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 342,
+  "full_name": "HKUDS/RAG-Anything",
+  "stars": 25645,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 343,
+  "full_name": "jundot/omlx",
+  "stars": 25633,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 344,
+  "full_name": "XiaoYouChR/Ghost-Downloader-3",
+  "stars": 25617,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 345,
+  "full_name": "lucidrains/vit-pytorch",
+  "stars": 25599,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 346,
+  "full_name": "keon/algorithms",
+  "stars": 25596,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 347,
+  "full_name": "matterport/Mask_RCNN",
+  "stars": 25583,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 348,
+  "full_name": "index-tts/index-tts",
+  "stars": 25556,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 349,
+  "full_name": "Vision-CAIR/MiniGPT-4",
+  "stars": 25533,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 350,
+  "full_name": "smicallef/spiderfoot",
+  "stars": 25520,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 351,
+  "full_name": "jbiaojerry/ebook-treasure-chest",
+  "stars": 25490,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 352,
+  "full_name": "Dao-AILab/flash-attention",
+  "stars": 25431,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 353,
+  "full_name": "junyanz/pytorch-CycleGAN-and-pix2pix",
+  "stars": 25291,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 354,
+  "full_name": "cookiecutter/cookiecutter",
+  "stars": 25196,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 355,
+  "full_name": "modelcontextprotocol/python-sdk",
+  "stars": 25143,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 356,
+  "full_name": "haotian-liu/LLaVA",
+  "stars": 25104,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 357,
+  "full_name": "karpathy/minGPT",
+  "stars": 25100,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 358,
+  "full_name": "browser-use/jev-ultrafast",
+  "stars": 25044,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 359,
+  "full_name": "pypa/pipenv",
+  "stars": 25015,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 360,
+  "full_name": "op7418/Humanizer-zh",
+  "stars": 24892,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 361,
+  "full_name": "QwenAudio/CosyVoice",
+  "stars": 24733,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 362,
+  "full_name": "graphdeco-inria/gaussian-splatting",
+  "stars": 24716,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 363,
+  "full_name": "verl-project/verl",
+  "stars": 24550,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 364,
+  "full_name": "plotly/dash",
+  "stars": 24539,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 365,
+  "full_name": "deepseek-ai/DeepSeek-Coder",
+  "stars": 24425,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 366,
+  "full_name": "langbot-app/LangBot",
+  "stars": 24339,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 367,
+  "full_name": "PrefectHQ/prefect",
+  "stars": 24324,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 368,
+  "full_name": "deepseek-ai/DeepSeek-OCR",
+  "stars": 24247,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 369,
+  "full_name": "Delgan/loguru",
+  "stars": 24191,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 370,
+  "full_name": "pyg-team/pytorch_geometric",
+  "stars": 24179,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 371,
+  "full_name": "pytorch/examples",
+  "stars": 24124,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 372,
+  "full_name": "latent-spaces/brag",
+  "stars": 24119,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 373,
+  "full_name": "Vonng/ddia",
+  "stars": 24055,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 374,
+  "full_name": "zhouxiaoka/autoclip",
+  "stars": 24042,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 375,
+  "full_name": "marimo-team/marimo",
+  "stars": 24027,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 376,
+  "full_name": "SuperClaude-Org/SuperClaude_Framework",
+  "stars": 24000,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 377,
+  "full_name": "sinaptik-ai/pandas-ai",
+  "stars": 23995,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 378,
+  "full_name": "mementum/backtrader",
+  "stars": 23909,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 379,
+  "full_name": "jhao104/proxy_pool",
+  "stars": 23827,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 380,
+  "full_name": "serengil/deepface",
+  "stars": 23793,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 381,
+  "full_name": "KKKKhazix/khazix-skills",
+  "stars": 23712,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 382,
+  "full_name": "akfamily/akshare",
+  "stars": 23705,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 383,
+  "full_name": "Skyvern-AI/skyvern",
+  "stars": 23665,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 384,
+  "full_name": "saleor/saleor",
+  "stars": 23658,
+  "language": "Python",
+  "excluded": true
+ },
+ {
+  "position": 385,
+  "full_name": "HKUDS/AI-Trader",
+  "stars": 23581,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 386,
+  "full_name": "matplotlib/matplotlib",
+  "stars": 23564,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 387,
+  "full_name": "bradautomates/claude-video",
+  "stars": 23502,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 388,
+  "full_name": "chidiwilliams/buzz",
+  "stars": 23455,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 389,
+  "full_name": "mlc-ai/mlc-llm",
+  "stars": 23443,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 390,
+  "full_name": "andrewyng/openworker",
+  "stars": 23427,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 391,
+  "full_name": "1Panel-dev/MaxKB",
+  "stars": 23303,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 392,
+  "full_name": "2025Emma/vibe-coding-cn",
+  "stars": 23271,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 393,
+  "full_name": "img2threejs/img2threejs",
+  "stars": 23166,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 394,
+  "full_name": "magic-wormhole/magic-wormhole",
+  "stars": 23160,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 395,
+  "full_name": "wangzheng0822/algo",
+  "stars": 23105,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 396,
+  "full_name": "sebastianruder/NLP-progress",
+  "stars": 22951,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 397,
+  "full_name": "experientiallabs/experiential",
+  "stars": 22889,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 398,
+  "full_name": "google/adk-python",
+  "stars": 22643,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 399,
+  "full_name": "Free-TV/IPTV",
+  "stars": 22635,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 400,
+  "full_name": "mkdocs/mkdocs",
+  "stars": 22601,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 401,
+  "full_name": "airbytehq/airbyte",
+  "stars": 22521,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 402,
+  "full_name": "MobSF/Mobile-Security-Framework-MobSF",
+  "stars": 22514,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 403,
+  "full_name": "anthropics/claude-quickstarts",
+  "stars": 22498,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 404,
+  "full_name": "XiaoMi/ha_xiaomi_home",
+  "stars": 22432,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 405,
+  "full_name": "yoheinakajima/babyagi",
+  "stars": 22365,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 406,
+  "full_name": "wistbean/learn_python3_spider",
+  "stars": 22353,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 407,
+  "full_name": "openai/swarm",
+  "stars": 22297,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 408,
+  "full_name": "microsoft/unilm",
+  "stars": 22257,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 409,
+  "full_name": "MLEveryday/100-Days-Of-ML-Code",
+  "stars": 22242,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 410,
+  "full_name": "huggingface/datasets",
+  "stars": 22238,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 411,
+  "full_name": "Usagi-org/ai-goofish-monitor",
+  "stars": 22199,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 412,
+  "full_name": "PromtEngineer/localGPT",
+  "stars": 22185,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 413,
+  "full_name": "tornadoweb/tornado",
+  "stars": 22182,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 414,
+  "full_name": "QwenLM/Qwen",
+  "stars": 22168,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 415,
+  "full_name": "anderspitman/awesome-tunneling",
+  "stars": 22130,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 416,
+  "full_name": "netbox-community/netbox",
+  "stars": 22087,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 417,
+  "full_name": "recommenders-team/recommenders",
+  "stars": 22036,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 418,
+  "full_name": "huggingface/peft",
+  "stars": 22009,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 419,
+  "full_name": "chriskiehl/Gooey",
+  "stars": 21901,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 420,
+  "full_name": "Evil0ctal/Douyin_TikTok_Download_API",
+  "stars": 21893,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 421,
+  "full_name": "jina-ai/serve",
+  "stars": 21846,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 422,
+  "full_name": "onnx/onnx",
+  "stars": 21843,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 423,
+  "full_name": "Zeyi-Lin/HivisionIDPhotos",
+  "stars": 21842,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 424,
+  "full_name": "hummingbot/hummingbot",
+  "stars": 21731,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 425,
+  "full_name": "datalab-to/surya",
+  "stars": 21679,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 426,
+  "full_name": "pydantic/pydantic-ai",
+  "stars": 21674,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 427,
+  "full_name": "open-jarvis/OpenJarvis",
+  "stars": 21639,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 428,
+  "full_name": "w-okada/voice-changer",
+  "stars": 21600,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 429,
+  "full_name": "LiLittleCat/awesome-free-chatgpt",
+  "stars": 21421,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 430,
+  "full_name": "RasaHQ/rasa",
+  "stars": 21416,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 431,
+  "full_name": "modelscope/FunASR",
+  "stars": 21291,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 432,
+  "full_name": "SWE-agent/SWE-agent",
+  "stars": 20973,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 433,
+  "full_name": "mikf/gallery-dl",
+  "stars": 20870,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 434,
+  "full_name": "DrewThomasson/ebook2audiobook",
+  "stars": 20825,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 435,
+  "full_name": "wanshuiyin/Auto-claude-code-research-in-sleep",
+  "stars": 20803,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 436,
+  "full_name": "python/mypy",
+  "stars": 20761,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 437,
+  "full_name": "wagtail/wagtail",
+  "stars": 20735,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 438,
+  "full_name": "astral-sh/ty",
+  "stars": 20663,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 439,
+  "full_name": "fastapi/typer",
+  "stars": 20652,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 440,
+  "full_name": "openai/gpt-oss",
+  "stars": 20608,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 441,
+  "full_name": "teng-lin/notebooklm-py",
+  "stars": 20580,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 442,
+  "full_name": "meta/prophet",
+  "stars": 20548,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 443,
+  "full_name": "eosphoros-ai/DB-GPT",
+  "stars": 20408,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 444,
+  "full_name": "quantopian/zipline",
+  "stars": 20319,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 445,
+  "full_name": "confident-ai/deepeval",
+  "stars": 20219,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 446,
+  "full_name": "Alibaba-NLP/DeepResearch",
+  "stars": 20214,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 447,
+  "full_name": "camel-ai/owl",
+  "stars": 20202,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 448,
+  "full_name": "rsms/inter",
+  "stars": 20182,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 449,
+  "full_name": "agent0ai/agent-zero",
+  "stars": 20113,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 450,
+  "full_name": "jianchang512/pyvideotrans",
+  "stars": 20065,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 451,
+  "full_name": "kaixindelele/ChatPaper",
+  "stars": 20062,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 452,
+  "full_name": "ActivityWatch/activitywatch",
+  "stars": 20058,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 453,
+  "full_name": "NVIDIA/auto-ontology",
+  "stars": 20042,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 454,
+  "full_name": "mxrch/GHunt",
+  "stars": 20024,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 455,
+  "full_name": "tanweai/pua",
+  "stars": 19991,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 456,
+  "full_name": "huggingface/trl",
+  "stars": 19987,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 457,
+  "full_name": "nginx-proxy/nginx-proxy",
+  "stars": 19958,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 458,
+  "full_name": "RunaCapital/awesome-oss-alternatives",
+  "stars": 19956,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 459,
+  "full_name": "Jack-Cherish/python-spider",
+  "stars": 19889,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 460,
+  "full_name": "microsoft/SkillOpt",
+  "stars": 19889,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 461,
+  "full_name": "openai/evals",
+  "stars": 19889,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 462,
+  "full_name": "rocketride-org/rocketride-server",
+  "stars": 19877,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 463,
+  "full_name": "allenai/olmocr",
+  "stars": 19874,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 464,
+  "full_name": "stas00/ml-engineering",
+  "stars": 19860,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 465,
+  "full_name": "openai/tiktoken",
+  "stars": 19828,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 466,
+  "full_name": "nesquena/hermes-webui",
+  "stars": 19824,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 467,
+  "full_name": "kvcache-ai/ktransformers",
+  "stars": 19775,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 468,
+  "full_name": "KlingAIResearch/LivePortrait",
+  "stars": 19753,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 469,
+  "full_name": "Wan-Video/Wan2.2",
+  "stars": 19711,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 470,
+  "full_name": "Robbyant/lingbot-map",
+  "stars": 19620,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 471,
+  "full_name": "Huanshere/VideoLingo",
+  "stars": 19611,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 472,
+  "full_name": "joke2k/faker",
+  "stars": 19547,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 473,
+  "full_name": "stitionai/devika",
+  "stars": 19544,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 474,
+  "full_name": "browser-use/browser-harness",
+  "stars": 19468,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 475,
+  "full_name": "Avaiga/taipy",
+  "stars": 19460,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 476,
+  "full_name": "nari-labs/dia",
+  "stars": 19446,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 477,
+  "full_name": "bbfamily/abu",
+  "stars": 19393,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 478,
+  "full_name": "huggingface/sentence-transformers",
+  "stars": 19374,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 479,
+  "full_name": "lss233/kirara-ai",
+  "stars": 19367,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 480,
+  "full_name": "MustardChef/WSABuilds",
+  "stars": 19349,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 481,
+  "full_name": "dortania/OpenCore-Legacy-Patcher",
+  "stars": 19257,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 482,
+  "full_name": "fail2ban/fail2ban",
+  "stars": 19250,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 483,
+  "full_name": "microsoft/agent-lightning",
+  "stars": 19099,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 484,
+  "full_name": "bobeff/open-source-games",
+  "stars": 19067,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 485,
+  "full_name": "state-spaces/mamba",
+  "stars": 19048,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 486,
+  "full_name": "kivy/kivy",
+  "stars": 19032,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 487,
+  "full_name": "google/artemis",
+  "stars": 19024,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 488,
+  "full_name": "plotly/plotly.py",
+  "stars": 18982,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 489,
+  "full_name": "ymcui/Chinese-LLaMA-Alpaca",
+  "stars": 18915,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 490,
+  "full_name": "fastapi/sqlmodel",
+  "stars": 18864,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 491,
+  "full_name": "NVIDIA-NeMo/Speech",
+  "stars": 18837,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 492,
+  "full_name": "spotify/luigi",
+  "stars": 18808,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 493,
+  "full_name": "miloyip/game-programmer",
+  "stars": 18774,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 494,
+  "full_name": "NVIDIA/Megatron-LM",
+  "stars": 18738,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 495,
+  "full_name": "JuneYaooo/rea-video",
+  "stars": 18717,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 496,
+  "full_name": "trekhleb/learn-python",
+  "stars": 18688,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 497,
+  "full_name": "pyscript/pyscript",
+  "stars": 18670,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 498,
+  "full_name": "sanic-org/sanic",
+  "stars": 18636,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 499,
+  "full_name": "laramies/theHarvester",
+  "stars": 18635,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 500,
+  "full_name": "Diolinux/PhotoGIMP",
+  "stars": 18617,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 501,
+  "full_name": "AsyncFuncAI/deepwiki-open",
+  "stars": 18599,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 502,
+  "full_name": "Canner/WrenAI",
+  "stars": 18541,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 503,
+  "full_name": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+  "stars": 18520,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 504,
+  "full_name": "MemoriLabs/Memori",
+  "stars": 18516,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 505,
+  "full_name": "InstaPy/InstaPy",
+  "stars": 18491,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 506,
+  "full_name": "xming521/WeClone",
+  "stars": 18478,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 507,
+  "full_name": "emcie-co/parlant",
+  "stars": 18415,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 508,
+  "full_name": "arc53/DocsGPT",
+  "stars": 18412,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 509,
+  "full_name": "Tracer-Cloud/opensre",
+  "stars": 18372,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 510,
+  "full_name": "sczhou/CodeFormer",
+  "stars": 18289,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 511,
+  "full_name": "k2-fsa/OmniVoice",
+  "stars": 18201,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 512,
+  "full_name": "rendercv/rendercv",
+  "stars": 18129,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 513,
+  "full_name": "camel-ai/camel",
+  "stars": 18112,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 514,
+  "full_name": "pytorch/vision",
+  "stars": 18070,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 515,
+  "full_name": "caronc/apprise",
+  "stars": 18061,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 516,
+  "full_name": "FlashML-org/FreeToken",
+  "stars": 17983,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 517,
+  "full_name": "LibreTranslate/LibreTranslate",
+  "stars": 17972,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 518,
+  "full_name": "apple-aiml-research/ml-stable-diffusion",
+  "stars": 17963,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 519,
+  "full_name": "pallets/click",
+  "stars": 17876,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 520,
+  "full_name": "microsoft/mcp-for-beginners",
+  "stars": 17858,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 521,
+  "full_name": "deepseek-ai/Janus",
+  "stars": 17775,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 522,
+  "full_name": "Mikubill/sd-webui-controlnet",
+  "stars": 17772,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 523,
+  "full_name": "pipecat-ai/pipecat",
+  "stars": 17771,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 524,
+  "full_name": "TransformerOptimus/SuperAGI",
+  "stars": 17766,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 525,
+  "full_name": "microsoft/data-formulator",
+  "stars": 17765,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 526,
+  "full_name": "Wan-Video/Wan2.1",
+  "stars": 17626,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 527,
+  "full_name": "flet-dev/flet",
+  "stars": 17621,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 528,
+  "full_name": "elayadesign/ai-design-skills",
+  "stars": 17599,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 529,
+  "full_name": "adobe-fonts/source-han-sans",
+  "stars": 17585,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 530,
+  "full_name": "composio-community/awesome-codex-skills",
+  "stars": 17584,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 531,
+  "full_name": "dreammis/social-auto-upload",
+  "stars": 17496,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 532,
+  "full_name": "MODSetter/SurfSense",
+  "stars": 17491,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 533,
+  "full_name": "Evolink-AI/awesome-gpt-image-2-API-Prompts",
+  "stars": 17477,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 534,
+  "full_name": "ranger/ranger",
+  "stars": 17473,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 535,
+  "full_name": "eriklindernoren/PyTorch-GAN",
+  "stars": 17453,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 536,
+  "full_name": "networkx/networkx",
+  "stars": 17452,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 537,
+  "full_name": "lllyasviel/FramePack",
+  "stars": 17450,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 538,
+  "full_name": "aws/aws-cli",
+  "stars": 17420,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 539,
+  "full_name": "QwenLM/Qwen-Agent",
+  "stars": 17331,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 540,
+  "full_name": "Arindam200/awesome-ai-apps",
+  "stars": 17323,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 541,
+  "full_name": "cvat-ai/cvat",
+  "stars": 17297,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 542,
+  "full_name": "KittenML/KittenTTS",
+  "stars": 17282,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 543,
+  "full_name": "rossant/awesome-math",
+  "stars": 17254,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 544,
+  "full_name": "cft0808/edict",
+  "stars": 17174,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 545,
+  "full_name": "MatrixTM/MHDDoS",
+  "stars": 17154,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 546,
+  "full_name": "AgriciDaniel/claude-obsidian",
+  "stars": 17130,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 547,
+  "full_name": "Comfy-Org/ComfyUI-Manager",
+  "stars": 17089,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 548,
+  "full_name": "The-PR-Agent/pr-agent",
+  "stars": 17044,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 549,
+  "full_name": "wting/autojump",
+  "stars": 16971,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 550,
+  "full_name": "owainlewis/awesome-artificial-intelligence",
+  "stars": 16952,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 551,
+  "full_name": "HKUDS/DeepCode",
+  "stars": 16924,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 552,
+  "full_name": "byJoey/cfnew",
+  "stars": 16921,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 553,
+  "full_name": "QwenLM/Qwen3-Coder",
+  "stars": 16879,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 554,
+  "full_name": "GreyDGL/PentestGPT",
+  "stars": 16877,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 555,
+  "full_name": "exaloop/codon",
+  "stars": 16873,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 556,
+  "full_name": "GeeeekExplorer/nano-vllm",
+  "stars": 16834,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 557,
+  "full_name": "ipython/ipython",
+  "stars": 16823,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 558,
+  "full_name": "openai/baselines",
+  "stars": 16797,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 559,
+  "full_name": "WEIFENG2333/VideoCaptioner",
+  "stars": 16781,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 560,
+  "full_name": "browser-use/web-ui",
+  "stars": 16693,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 561,
+  "full_name": "lukas-blecher/LaTeX-OCR",
+  "stars": 16654,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 562,
+  "full_name": "aio-libs/aiohttp",
+  "stars": 16640,
+  "language": "Python",
+  "excluded": true
+ },
+ {
+  "position": 563,
+  "full_name": "vibrantlabsai/ragas",
+  "stars": 16599,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 564,
+  "full_name": "jaakkopasanen/AutoEq",
+  "stars": 16579,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 565,
+  "full_name": "dagster-io/dagster",
+  "stars": 16543,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 566,
+  "full_name": "piskvorky/gensim",
+  "stars": 16519,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 567,
+  "full_name": "alievk/avatarify-python",
+  "stars": 16500,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 568,
+  "full_name": "FlareSolverr/FlareSolverr",
+  "stars": 16477,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 569,
+  "full_name": "andrewyng/aisuite",
+  "stars": 16474,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 570,
+  "full_name": "paperswithbacktest/awesome-systematic-trading",
+  "stars": 16459,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 571,
+  "full_name": "zauberzeug/nicegui",
+  "stars": 16405,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 572,
+  "full_name": "fortra/impacket",
+  "stars": 16388,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 573,
+  "full_name": "mvt-project/mvt",
+  "stars": 16382,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 574,
+  "full_name": "wkentaro/labelme",
+  "stars": 16369,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 575,
+  "full_name": "kajisho5/ffmpeg-skill",
+  "stars": 16367,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 576,
+  "full_name": "tgbot-collection/YYeTsBot",
+  "stars": 16364,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 577,
+  "full_name": "coderamp-labs/gitingest",
+  "stars": 16328,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 578,
+  "full_name": "ddbourgin/numpy-ml",
+  "stars": 16319,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 579,
+  "full_name": "HKUDS/OpenHarness",
+  "stars": 16314,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 580,
+  "full_name": "modelscope/ms-swift",
+  "stars": 16306,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 581,
+  "full_name": "budtmo/docker-android",
+  "stars": 16291,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 582,
+  "full_name": "Rapptz/discord.py",
+  "stars": 16233,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 583,
+  "full_name": "Kr1s77/awesome-python-login-model",
+  "stars": 16220,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 584,
+  "full_name": "Anionex/banana-slides",
+  "stars": 16214,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 585,
+  "full_name": "raga-ai-hub/RagaAI-Catalyst",
+  "stars": 16194,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 586,
+  "full_name": "Datalux/Osintgram",
+  "stars": 16163,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 587,
+  "full_name": "encode/httpx",
+  "stars": 16083,
+  "language": "Python",
+  "excluded": true
+ },
+ {
+  "position": 588,
+  "full_name": "beetbox/beets",
+  "stars": 16077,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 589,
+  "full_name": "dottxt-ai/outlines",
+  "stars": 16050,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 590,
+  "full_name": "treeverse/dvc",
+  "stars": 16041,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 591,
+  "full_name": "Kanaries/pygwalker",
+  "stars": 16014,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 592,
+  "full_name": "megadose/holehe",
+  "stars": 15995,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 593,
+  "full_name": "peach-mitao/peach",
+  "stars": 15976,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 594,
+  "full_name": "Thysrael/Horizon",
+  "stars": 15921,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 595,
+  "full_name": "ACE-Music/ACE-Step-1.5",
+  "stars": 15907,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 596,
+  "full_name": "saltstack/salt",
+  "stars": 15805,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 597,
+  "full_name": "Tencent-Hunyuan/Hunyuan3D-2",
+  "stars": 15802,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 598,
+  "full_name": "pyecharts/pyecharts",
+  "stars": 15787,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 599,
+  "full_name": "microsoft/pyright",
+  "stars": 15780,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 600,
+  "full_name": "Imbad0202/academic-research-skills-codex",
+  "stars": 15769,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 601,
+  "full_name": "SWivid/F5-TTS",
+  "stars": 15748,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 602,
+  "full_name": "pre-commit/pre-commit",
+  "stars": 15738,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 603,
+  "full_name": "microsoft/RD-Agent",
+  "stars": 15726,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 604,
+  "full_name": "mindverse/Second-Me",
+  "stars": 15722,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 605,
+  "full_name": "ansible/awx",
+  "stars": 15672,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 606,
+  "full_name": "myhhub/stock",
+  "stars": 15655,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 607,
+  "full_name": "andkret/Cookbook",
+  "stars": 15627,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 608,
+  "full_name": "livekit/agents",
+  "stars": 15584,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 609,
+  "full_name": "trustedsec/social-engineer-toolkit",
+  "stars": 15563,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 610,
+  "full_name": "fabric/fabric",
+  "stars": 15542,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 611,
+  "full_name": "waditu/tushare",
+  "stars": 15519,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 612,
+  "full_name": "cockpit-project/cockpit",
+  "stars": 15514,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 613,
+  "full_name": "yusufkaraaslan/Skill_Seekers",
+  "stars": 15501,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 614,
+  "full_name": "mail-in-a-box/mailinabox",
+  "stars": 15490,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 615,
+  "full_name": "alexta69/metube",
+  "stars": 15469,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 616,
+  "full_name": "zai-org/ChatGLM2-6B",
+  "stars": 15465,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 617,
+  "full_name": "bloomberg/memray",
+  "stars": 15458,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 618,
+  "full_name": "edent/SuperTinyIcons",
+  "stars": 15450,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 619,
+  "full_name": "prowler-cloud/prowler",
+  "stars": 15442,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 620,
+  "full_name": "apprenticeharper/DeDRM_tools",
+  "stars": 15437,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 621,
+  "full_name": "cactus-compute/cactus",
+  "stars": 15435,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 622,
+  "full_name": "lra/mackup",
+  "stars": 15367,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 623,
+  "full_name": "jupyter/jupyter",
+  "stars": 15358,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 624,
+  "full_name": "Zulko/moviepy",
+  "stars": 15308,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 625,
+  "full_name": "s0md3v/XSStrike",
+  "stars": 15307,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 626,
+  "full_name": "scipy/scipy",
+  "stars": 15297,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 627,
+  "full_name": "Nuitka/Nuitka",
+  "stars": 15278,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 628,
+  "full_name": "Open-LLM-VTuber/Open-LLM-VTuber",
+  "stars": 15273,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 629,
+  "full_name": "NVIDIA/TensorRT-LLM",
+  "stars": 15258,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 630,
+  "full_name": "e2b-dev/E2B",
+  "stars": 15224,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 631,
+  "full_name": "GaiZhenbiao/ChuanhuChatGPT",
+  "stars": 15209,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 632,
+  "full_name": "codelucas/newspaper",
+  "stars": 15194,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 633,
+  "full_name": "sympy/sympy",
+  "stars": 15186,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 634,
+  "full_name": "microsoft/playwright-python",
+  "stars": 15179,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 635,
+  "full_name": "optuna/optuna",
+  "stars": 15171,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 636,
+  "full_name": "maurosoria/dirsearch",
+  "stars": 15168,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 637,
+  "full_name": "aiming-lab/AutoResearchClaw",
+  "stars": 15076,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 638,
+  "full_name": "QwenLM/Qwen3-TTS",
+  "stars": 15073,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 639,
+  "full_name": "nikopueringer/CorridorKey",
+  "stars": 15064,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 640,
+  "full_name": "wifiphisher/wifiphisher",
+  "stars": 15064,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 641,
+  "full_name": "semantica-agi/semantica",
+  "stars": 15033,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 642,
+  "full_name": "sml2h3/ddddocr",
+  "stars": 15025,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 643,
+  "full_name": "gamedev-skills/awesome-gamedev-agent-skills",
+  "stars": 15011,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 644,
+  "full_name": "google-deepmind/alphafold",
+  "stars": 14979,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 645,
+  "full_name": "pyodide/pyodide",
+  "stars": 14977,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 646,
+  "full_name": "pjialin/py12306",
+  "stars": 14972,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 647,
+  "full_name": "pytest-dev/pytest",
+  "stars": 14957,
+  "language": "Python",
+  "excluded": true
+ },
+ {
+  "position": 648,
+  "full_name": "Physical-Intelligence/openpi",
+  "stars": 14935,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 649,
+  "full_name": "guofei9987/blind_watermark",
+  "stars": 14932,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 650,
+  "full_name": "kyegomez/OpenMythos",
+  "stars": 14928,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 651,
+  "full_name": "powerline/powerline",
+  "stars": 14867,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 652,
+  "full_name": "ShangtongZhang/reinforcement-learning-an-introduction",
+  "stars": 14829,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 653,
+  "full_name": "llmware-ai/llmware",
+  "stars": 14817,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 654,
+  "full_name": "BlinkDL/RWKV-LM",
+  "stars": 14806,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 655,
+  "full_name": "nltk/nltk",
+  "stars": 14780,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 656,
+  "full_name": "HKUSTDial/Supervisor-Skills",
+  "stars": 14778,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 657,
+  "full_name": "SesameAILabs/csm",
+  "stars": 14768,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 658,
+  "full_name": "facebookresearch/vggt",
+  "stars": 14760,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 659,
+  "full_name": "rougier/numpy-100",
+  "stars": 14749,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 660,
+  "full_name": "LlamaChinese/Llama-Chinese",
+  "stars": 14747,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 661,
+  "full_name": "aleju/imgaug",
+  "stars": 14746,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 662,
+  "full_name": "goldmansachs/gs-quant",
+  "stars": 14707,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 663,
+  "full_name": "borisdayma/dalle-mini",
+  "stars": 14705,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 664,
+  "full_name": "hindupuravinash/the-gan-zoo",
+  "stars": 14687,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 665,
+  "full_name": "SFTtech/openage",
+  "stars": 14686,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 666,
+  "full_name": "NevaMind-AI/memU",
+  "stars": 14668,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 667,
+  "full_name": "rommapp/romm",
+  "stars": 14665,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 668,
+  "full_name": "EleutherAI/lm-evaluation-harness",
+  "stars": 14659,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 669,
+  "full_name": "fauxpilot/fauxpilot",
+  "stars": 14630,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 670,
+  "full_name": "lsdefine/GenericAgent",
+  "stars": 14564,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 671,
+  "full_name": "microsoft/TRELLIS",
+  "stars": 14550,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 672,
+  "full_name": "gunthercox/ChatterBot",
+  "stars": 14526,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 673,
+  "full_name": "PaddlePaddle/PaddleDetection",
+  "stars": 14507,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 674,
+  "full_name": "0x4m4/hexstrike-ai",
+  "stars": 14437,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 675,
+  "full_name": "evilsocket/opensnitch",
+  "stars": 14419,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 676,
+  "full_name": "NVlabs/stylegan",
+  "stars": 14409,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 677,
+  "full_name": "marceloprates/prettymaps",
+  "stars": 14402,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 678,
+  "full_name": "flairNLP/flair",
+  "stars": 14401,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 679,
+  "full_name": "idank/explainshell",
+  "stars": 14384,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 680,
+  "full_name": "originalankur/maptoposter",
+  "stars": 14384,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 681,
+  "full_name": "jindongwang/transferlearning",
+  "stars": 14382,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 682,
+  "full_name": "davidsandberg/facenet",
+  "stars": 14368,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 683,
+  "full_name": "OpenByteInc/QuantDinger",
+  "stars": 14361,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 684,
+  "full_name": "mlfoundations/open_clip",
+  "stars": 14331,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 685,
+  "full_name": "FujiwaraChoki/MoneyPrinter",
+  "stars": 14315,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 686,
+  "full_name": "dmlc/dgl",
+  "stars": 14304,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 687,
+  "full_name": "handsomestWei/patent-disclosure-skill",
+  "stars": 14264,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 688,
+  "full_name": "OpenTalker/SadTalker",
+  "stars": 14241,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 689,
+  "full_name": "netease-youdao/QAnything",
+  "stars": 14224,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 690,
+  "full_name": "donnemartin/awesome-aws",
+  "stars": 14204,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 691,
+  "full_name": "petergyang/no-ai-slop",
+  "stars": 14202,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 692,
+  "full_name": "programthink/zhao",
+  "stars": 14192,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 693,
+  "full_name": "567-labs/instructor",
+  "stars": 14187,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 694,
+  "full_name": "geldata/gel",
+  "stars": 14185,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 695,
+  "full_name": "BasedHardware/omi",
+  "stars": 14172,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 696,
+  "full_name": "qazbnm456/awesome-web-security",
+  "stars": 14165,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 697,
+  "full_name": "djl11/ivy",
+  "stars": 14154,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 698,
+  "full_name": "mealie-recipes/mealie",
+  "stars": 14154,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 699,
+  "full_name": "mwaskom/seaborn",
+  "stars": 14147,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 700,
+  "full_name": "DLR-RM/stable-baselines3",
+  "stars": 14124,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 701,
+  "full_name": "YaoFANGUK/video-subtitle-remover",
+  "stars": 14119,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 702,
+  "full_name": "instaloader/instaloader",
+  "stars": 14108,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 703,
+  "full_name": "EverMind-AI/EverOS",
+  "stars": 14093,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 704,
+  "full_name": "ethereum/EIPs",
+  "stars": 14079,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 705,
+  "full_name": "python-pillow/Pillow",
+  "stars": 14071,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 706,
+  "full_name": "multimodal-art-projection/YuE",
+  "stars": 14012,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 707,
+  "full_name": "borgbackup/borg",
+  "stars": 14003,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 708,
+  "full_name": "google/yapf",
+  "stars": 13989,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 709,
+  "full_name": "huggingface/speech-to-speech",
+  "stars": 13974,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 710,
+  "full_name": "dask/dask",
+  "stars": 13973,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 711,
+  "full_name": "microsoft/LoRA",
+  "stars": 13966,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 712,
+  "full_name": "apache/tvm",
+  "stars": 13953,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 713,
+  "full_name": "Gallopsled/pwntools",
+  "stars": 13933,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 714,
+  "full_name": "coleam00/context-engineering-intro",
+  "stars": 13928,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 715,
+  "full_name": "StarTrail-org/LEANN",
+  "stars": 13871,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 716,
+  "full_name": "wangshub/wechat_jump_game",
+  "stars": 13854,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 717,
+  "full_name": "neuml/txtai",
+  "stars": 13843,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 718,
+  "full_name": "PySimpleGUI/PySimpleGUI",
+  "stars": 13833,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 719,
+  "full_name": "psf/requests-html",
+  "stars": 13793,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 720,
+  "full_name": "Lightning-AI/litgpt",
+  "stars": 13788,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 721,
+  "full_name": "Data-Centric-AI-Community/fg-data-profiling",
+  "stars": 13776,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 722,
+  "full_name": "mrexodia/ida-pro-mcp",
+  "stars": 13746,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 723,
+  "full_name": "kangarooking/cangjie-skill",
+  "stars": 13743,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 724,
+  "full_name": "sshuttle/sshuttle",
+  "stars": 13710,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 725,
+  "full_name": "redis/redis-py",
+  "stars": 13672,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 726,
+  "full_name": "xszyou/Fay",
+  "stars": 13671,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 727,
+  "full_name": "microsoft/TRELLIS.2",
+  "stars": 13668,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 728,
+  "full_name": "ytisf/theZoo",
+  "stars": 13660,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 729,
+  "full_name": "datawhalechina/all-in-rag",
+  "stars": 13657,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 730,
+  "full_name": "TomSchimansky/CustomTkinter",
+  "stars": 13649,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 731,
+  "full_name": "cookiecutter/cookiecutter-django",
+  "stars": 13644,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 732,
+  "full_name": "postmanlabs/httpbin",
+  "stars": 13638,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 733,
+  "full_name": "newren/git-filter-repo",
+  "stars": 13625,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 734,
+  "full_name": "zai-org/ChatGLM3",
+  "stars": 13618,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 735,
+  "full_name": "plasma-umass/scalene",
+  "stars": 13581,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 736,
+  "full_name": "searx/searx",
+  "stars": 13568,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 737,
+  "full_name": "moesnow/March7thAssistant",
+  "stars": 13560,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 738,
+  "full_name": "abus-aikorea/voice-pro",
+  "stars": 13545,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 739,
+  "full_name": "modelscope/DiffSynth-Studio",
+  "stars": 13500,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 740,
+  "full_name": "s0md3v/Photon",
+  "stars": 13474,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 741,
+  "full_name": "dbcli/pgcli",
+  "stars": 13466,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 742,
+  "full_name": "HKUDS/ViMax",
+  "stars": 13437,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 743,
+  "full_name": "FareedKhan-dev/train-llm-from-scratch",
+  "stars": 13433,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 744,
+  "full_name": "TencentCloud/Octop",
+  "stars": 13431,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 745,
+  "full_name": "OWASP/mastg",
+  "stars": 13410,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 746,
+  "full_name": "threat9/routersploit",
+  "stars": 13391,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 747,
+  "full_name": "getpelican/pelican",
+  "stars": 13390,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 748,
+  "full_name": "makerspet/oomwoo",
+  "stars": 13382,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 749,
+  "full_name": "EvanLi/Github-Ranking",
+  "stars": 13358,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 750,
+  "full_name": "seleniumbase/SeleniumBase",
+  "stars": 13319,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 751,
+  "full_name": "Rudrabha/Wav2Lip",
+  "stars": 13315,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 752,
+  "full_name": "zai-org/CogVideo",
+  "stars": 13287,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 753,
+  "full_name": "Jiayi-Pan/TinyZero",
+  "stars": 13275,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 754,
+  "full_name": "pytube/pytube",
+  "stars": 13209,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 755,
+  "full_name": "lllyasviel/stable-diffusion-webui-forge",
+  "stars": 13206,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 756,
+  "full_name": "pyinstaller/pyinstaller",
+  "stars": 13178,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 757,
+  "full_name": "thuml/Time-Series-Library",
+  "stars": 13167,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 758,
+  "full_name": "alicevision/Meshroom",
+  "stars": 13163,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 759,
+  "full_name": "Jakeschincariol/instagram-agent-skill",
+  "stars": 13161,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 760,
+  "full_name": "pypa/pipx",
+  "stars": 13130,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 761,
+  "full_name": "MorvanZhou/tutorials",
+  "stars": 13121,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 762,
+  "full_name": "datahub-project/datahub",
+  "stars": 13104,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 763,
+  "full_name": "ShishirPatil/gorilla",
+  "stars": 13104,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 764,
+  "full_name": "ChenLiu-1996/figures4papers",
+  "stars": 13066,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 765,
+  "full_name": "jacobgil/pytorch-grad-cam",
+  "stars": 13030,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 766,
+  "full_name": "simonw/llm",
+  "stars": 13010,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 767,
+  "full_name": "PaddlePaddle/PaddleNLP",
+  "stars": 13007,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 768,
+  "full_name": "PaddlePaddle/PaddleFormers",
+  "stars": 12964,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 769,
+  "full_name": "ultrafunkamsterdam/undetected-chromedriver",
+  "stars": 12929,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 770,
+  "full_name": "Kludex/starlette",
+  "stars": 12920,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 771,
+  "full_name": "Farama-Foundation/Gymnasium",
+  "stars": 12916,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 772,
+  "full_name": "zalandoresearch/fashion-mnist",
+  "stars": 12914,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 773,
+  "full_name": "Tencent-Hunyuan/HunyuanVideo",
+  "stars": 12895,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 774,
+  "full_name": "CursorTouch/Windows-MCP",
+  "stars": 12865,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 775,
+  "full_name": "jiji262/douyin-downloader",
+  "stars": 12854,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 776,
+  "full_name": "ostris/ai-toolkit",
+  "stars": 12847,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 777,
+  "full_name": "datalab-to/chandra",
+  "stars": 12843,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 778,
+  "full_name": "jina-ai/clip-as-service",
+  "stars": 12842,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 779,
+  "full_name": "selierlin/Share-SSR-V2ray",
+  "stars": 12832,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 780,
+  "full_name": "rany2/edge-tts",
+  "stars": 12799,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 781,
+  "full_name": "The-Pocket/PocketFlow-Tutorial-Codebase-Knowledge",
+  "stars": 12797,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 782,
+  "full_name": "axolotl-ai-cloud/axolotl",
+  "stars": 12791,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 783,
+  "full_name": "asweigart/pyautogui",
+  "stars": 12783,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 784,
+  "full_name": "secdev/scapy",
+  "stars": 12736,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 785,
+  "full_name": "MiniMax-AI/MiniMax-H3",
+  "stars": 12725,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 786,
+  "full_name": "PaddlePaddle/PaddleSpeech",
+  "stars": 12703,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 787,
+  "full_name": "Jeffallan/claude-skills",
+  "stars": 12685,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 788,
+  "full_name": "bmaltais/kohya_ss",
+  "stars": 12684,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 789,
+  "full_name": "waydroid/waydroid",
+  "stars": 12683,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 790,
+  "full_name": "sapientinc/HRM",
+  "stars": 12675,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 791,
+  "full_name": "Arize-ai/phoenix",
+  "stars": 12641,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 792,
+  "full_name": "bentoml/OpenLLM",
+  "stars": 12631,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 793,
+  "full_name": "LMCache/LMCache",
+  "stars": 12628,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 794,
+  "full_name": "g1879/DrissionPage",
+  "stars": 12614,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 795,
+  "full_name": "NVIDIA/cosmos",
+  "stars": 12609,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 796,
+  "full_name": "keephq/keep",
+  "stars": 12608,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 797,
+  "full_name": "icloud-photos-downloader/icloud_photos_downloader",
+  "stars": 12601,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 798,
+  "full_name": "dataelement/bisheng",
+  "stars": 12593,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 799,
+  "full_name": "elebumm/RedditVideoMakerBot",
+  "stars": 12574,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 800,
+  "full_name": "kornia/kornia",
+  "stars": 12548,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 801,
+  "full_name": "facebookresearch/sam3",
+  "stars": 12540,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 802,
+  "full_name": "MDX-Tom/gpt-instruct",
+  "stars": 12495,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 803,
+  "full_name": "Manisso/fsociety",
+  "stars": 12486,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 804,
+  "full_name": "simonlin1212/a-stock-data",
+  "stars": 12472,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 805,
+  "full_name": "NVIDIA/personaplex",
+  "stars": 12457,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 806,
+  "full_name": "cupy/cupy",
+  "stars": 12439,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 807,
+  "full_name": "FlagOpen/FlagEmbedding",
+  "stars": 12419,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 808,
+  "full_name": "OpenMOSS/MOSS",
+  "stars": 12404,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 809,
+  "full_name": "dwyl/english-words",
+  "stars": 12367,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 810,
+  "full_name": "sqlalchemy/sqlalchemy",
+  "stars": 12346,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 811,
+  "full_name": "TheR1D/shell_gpt",
+  "stars": 12345,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 812,
+  "full_name": "nerfstudio-project/nerfstudio",
+  "stars": 12325,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 813,
+  "full_name": "guoyww/AnimateDiff",
+  "stars": 12307,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 814,
+  "full_name": "cyrus-and/gdb-dashboard",
+  "stars": 12302,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 815,
+  "full_name": "data-privacy-stack/presidio",
+  "stars": 12297,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 816,
+  "full_name": "jxxghp/MoviePilot",
+  "stars": 12290,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 817,
+  "full_name": "zubair-trabzada/geo-seo-claude",
+  "stars": 12284,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 818,
+  "full_name": "openai/shap-e",
+  "stars": 12273,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 819,
+  "full_name": "dbader/schedule",
+  "stars": 12263,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 820,
+  "full_name": "Embedding/Chinese-Word-Vectors",
+  "stars": 12257,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 821,
+  "full_name": "Tongyi-MAI/Z-Image",
+  "stars": 12252,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 822,
+  "full_name": "bytedance/trae-agent",
+  "stars": 12247,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 823,
+  "full_name": "RUCAIBox/LLMSurvey",
+  "stars": 12241,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 824,
+  "full_name": "PKU-YuanGroup/Open-Sora-Plan",
+  "stars": 12202,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 825,
+  "full_name": "xmu-xiaoma666/External-Attention-pytorch",
+  "stars": 12182,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 826,
+  "full_name": "yizhiyanhua-ai/fireworks-tech-graph",
+  "stars": 12181,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 827,
+  "full_name": "smol-ai/developer",
+  "stars": 12166,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 828,
+  "full_name": "Jakeschincariol/replica-skill",
+  "stars": 12149,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 829,
+  "full_name": "SnailSploit/Claude-Red",
+  "stars": 12128,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 830,
+  "full_name": "OpenBMB/MiniCPM",
+  "stars": 12107,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 831,
+  "full_name": "linyqh/NarratoAI",
+  "stars": 12090,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 832,
+  "full_name": "openai/spinningup",
+  "stars": 12069,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 833,
+  "full_name": "streamlink/streamlink",
+  "stars": 12042,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 834,
+  "full_name": "tadata-org/fastapi_mcp",
+  "stars": 12036,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 835,
+  "full_name": "robotframework/robotframework",
+  "stars": 12017,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 836,
+  "full_name": "coleifer/peewee",
+  "stars": 12016,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 837,
+  "full_name": "dbcli/mycli",
+  "stars": 12013,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 838,
+  "full_name": "tonybeltramelli/pix2code",
+  "stars": 12004,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 839,
+  "full_name": "instantX-research/InstantID",
+  "stars": 11994,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 840,
+  "full_name": "fivetran/great_expectations",
+  "stars": 11984,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 841,
+  "full_name": "Flowseal/tg-ws-proxy",
+  "stars": 11983,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 842,
+  "full_name": "speechbrain/speechbrain",
+  "stars": 11982,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 843,
+  "full_name": "Jack-Cherish/PythonPark",
+  "stars": 11978,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 844,
+  "full_name": "meolu/walle-web",
+  "stars": 11972,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 845,
+  "full_name": "Jakeschincariol/day-trader-skill",
+  "stars": 11958,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 846,
+  "full_name": "BigBodyCobain/Shadowbroker",
+  "stars": 11942,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 847,
+  "full_name": "EmbraceAGI/awesome-chatgpt-zh",
+  "stars": 11934,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 848,
+  "full_name": "lipku/LiveTalking",
+  "stars": 11911,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 849,
+  "full_name": "BeehiveInnovations/pal-mcp-server",
+  "stars": 11909,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 850,
+  "full_name": "offa/android-foss",
+  "stars": 11905,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 851,
+  "full_name": "simonw/datasette",
+  "stars": 11888,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 852,
+  "full_name": "RinDig/icm-architect",
+  "stars": 11865,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 853,
+  "full_name": "pallets/jinja",
+  "stars": 11844,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 854,
+  "full_name": "qubvel-org/segmentation_models.pytorch",
+  "stars": 11836,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 855,
+  "full_name": "pwxcoo/chinese-xinhua",
+  "stars": 11828,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 856,
+  "full_name": "statsmodels/statsmodels",
+  "stars": 11805,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 857,
+  "full_name": "milesial/Pytorch-UNet",
+  "stars": 11802,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 858,
+  "full_name": "Miserlou/Zappa",
+  "stars": 11801,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 859,
+  "full_name": "qutebrowser/qutebrowser",
+  "stars": 11800,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 860,
+  "full_name": "ludwig-ai/ludwig",
+  "stars": 11796,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 861,
+  "full_name": "iam-veeramalla/aws-devops-zero-to-hero",
+  "stars": 11792,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 862,
+  "full_name": "cleanlab/cleanlab",
+  "stars": 11780,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 863,
+  "full_name": "omnigent-ai/omnigent",
+  "stars": 11776,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 864,
+  "full_name": "rougier/scientific-visualization-book",
+  "stars": 11771,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 865,
+  "full_name": "AgriciDaniel/claude-ads",
+  "stars": 11747,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 866,
+  "full_name": "dontbesilent2025/dbskill",
+  "stars": 11738,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 867,
+  "full_name": "SigmaHQ/sigma",
+  "stars": 11700,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 868,
+  "full_name": "Lightricks/LTX-Video",
+  "stars": 11683,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 869,
+  "full_name": "kyutai-labs/moshi",
+  "stars": 11669,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 870,
+  "full_name": "Dod-o/Statistical-Learning-Method_Code",
+  "stars": 11642,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 871,
+  "full_name": "IdreesInc/Monocraft",
+  "stars": 11627,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 872,
+  "full_name": "3b1b/videos",
+  "stars": 11609,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 873,
+  "full_name": "blacklanternsecurity/bbot",
+  "stars": 11599,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 874,
+  "full_name": "github/copilot-cli",
+  "stars": 11563,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 875,
+  "full_name": "kaomei/stickman-video-director",
+  "stars": 11542,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 876,
+  "full_name": "sissbruecker/linkding",
+  "stars": 11518,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 877,
+  "full_name": "huggingface/skills",
+  "stars": 11502,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 878,
+  "full_name": "BitterSecurity/Decepticon",
+  "stars": 11487,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 879,
+  "full_name": "StarTrail-org/PixelRAG",
+  "stars": 11467,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 880,
+  "full_name": "je-suis-tm/quant-trading",
+  "stars": 11461,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 881,
+  "full_name": "QuentinFuxa/WhisperLiveKit",
+  "stars": 11450,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 882,
+  "full_name": "yutiansut/QUANTAXIS",
+  "stars": 11425,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 883,
+  "full_name": "The-Pocket/PocketFlow",
+  "stars": 11403,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 884,
+  "full_name": "bunkerity/bunkerweb",
+  "stars": 11390,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 885,
+  "full_name": "hoya012/deep_learning_object_detection",
+  "stars": 11376,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 886,
+  "full_name": "ihmily/DouyinLiveRecorder",
+  "stars": 11365,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 887,
+  "full_name": "giampaolo/psutil",
+  "stars": 11356,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 888,
+  "full_name": "wandb/wandb",
+  "stars": 11356,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 889,
+  "full_name": "THU-MIG/yolov10",
+  "stars": 11345,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 890,
+  "full_name": "miqdadbadjuber/anti-slop",
+  "stars": 11333,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 891,
+  "full_name": "wsvincent/awesome-django",
+  "stars": 11320,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 892,
+  "full_name": "langchain-ai/open-swe",
+  "stars": 11309,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 893,
+  "full_name": "pymupdf/PyMuPDF",
+  "stars": 11305,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 894,
+  "full_name": "lucidrains/DALLE2-pytorch",
+  "stars": 11298,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 895,
+  "full_name": "pwndbg/pwndbg",
+  "stars": 11294,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 896,
+  "full_name": "microsoft/promptflow",
+  "stars": 11292,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 897,
+  "full_name": "Kludex/uvicorn",
+  "stars": 11291,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 898,
+  "full_name": "TEN-framework/ten-framework",
+  "stars": 11271,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 899,
+  "full_name": "Agents365-ai/drawio-skill",
+  "stars": 11265,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 900,
+  "full_name": "frappe/frappe",
+  "stars": 11247,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 901,
+  "full_name": "Doriandarko/claude-engineer",
+  "stars": 11241,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 902,
+  "full_name": "numba/numba",
+  "stars": 11240,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 903,
+  "full_name": "microsoft/FreeHand",
+  "stars": 11223,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 904,
+  "full_name": "timschneeb/awesome-shizuku",
+  "stars": 11221,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 905,
+  "full_name": "aden-hive/hive",
+  "stars": 11219,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 906,
+  "full_name": "triton-inference-server/server",
+  "stars": 11202,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 907,
+  "full_name": "MakazhanAlpamys/Soup",
+  "stars": 11189,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 908,
+  "full_name": "rushter/MLAlgorithms",
+  "stars": 11188,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 909,
+  "full_name": "tweepy/tweepy",
+  "stars": 11187,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 910,
+  "full_name": "NVlabs/stylegan2",
+  "stars": 11183,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 911,
+  "full_name": "NVIDIA/FastPhotoStyle",
+  "stars": 11179,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 912,
+  "full_name": "QuipNetwork/hashsigs-py",
+  "stars": 11161,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 913,
+  "full_name": "CVHub520/X-AnyLabeling",
+  "stars": 11151,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 914,
+  "full_name": "karpathy/minbpe",
+  "stars": 11131,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 915,
+  "full_name": "AlessandroZ/LaZagne",
+  "stars": 11122,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 916,
+  "full_name": "aboul3la/Sublist3r",
+  "stars": 11108,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 917,
+  "full_name": "vipstone/faceai",
+  "stars": 11100,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 918,
+  "full_name": "kedro-org/kedro",
+  "stars": 11086,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 919,
+  "full_name": "thu-ml/tianshou",
+  "stars": 11078,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 920,
+  "full_name": "ValueCell-ai/valuecell",
+  "stars": 11078,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 921,
+  "full_name": "aws/chalice",
+  "stars": 11059,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 922,
+  "full_name": "kkroening/ffmpeg-python",
+  "stars": 11030,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 923,
+  "full_name": "Acly/krita-ai-diffusion",
+  "stars": 11024,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 924,
+  "full_name": "dabeaz-course/practical-python",
+  "stars": 10977,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 925,
+  "full_name": "SparkAudio/Spark-TTS",
+  "stars": 10968,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 926,
+  "full_name": "skypilot-org/skypilot",
+  "stars": 10967,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 927,
+  "full_name": "jsvine/pdfplumber",
+  "stars": 10964,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 928,
+  "full_name": "lengstrom/fast-style-transfer",
+  "stars": 10953,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 929,
+  "full_name": "injetlee/Python",
+  "stars": 10951,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 930,
+  "full_name": "OpenPipe/ART",
+  "stars": 10938,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 931,
+  "full_name": "SuanmoSuanyangTechnology/MemoryBear",
+  "stars": 10934,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 932,
+  "full_name": "aristocratos/bpytop",
+  "stars": 10931,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 933,
+  "full_name": "xiaoyang111222/cn-math-taxonomy",
+  "stars": 10924,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 934,
+  "full_name": "ethanplusai/sellbird",
+  "stars": 10922,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 935,
+  "full_name": "OffcierCia/DeFi-Developer-Road-Map",
+  "stars": 10912,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 936,
+  "full_name": "snakers4/silero-vad",
+  "stars": 10890,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 937,
+  "full_name": "magic-research/magic-animate",
+  "stars": 10889,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 938,
+  "full_name": "x-hw/amazing-qr",
+  "stars": 10881,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 939,
+  "full_name": "autogluon/autogluon",
+  "stars": 10869,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 940,
+  "full_name": "garinasset/leak-check",
+  "stars": 10868,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 941,
+  "full_name": "cumulo-autumn/StreamDiffusion",
+  "stars": 10845,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 942,
+  "full_name": "gleitz/howdoi",
+  "stars": 10842,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 943,
+  "full_name": "superdesigndev/treg",
+  "stars": 10838,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 944,
+  "full_name": "Yorko/mlcourse.ai",
+  "stars": 10829,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 945,
+  "full_name": "doccano/doccano",
+  "stars": 10828,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 946,
+  "full_name": "tradermonty/claude-trading-skills",
+  "stars": 10826,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 947,
+  "full_name": "ollama/ollama-python",
+  "stars": 10800,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 948,
+  "full_name": "IDEA-Research/GroundingDINO",
+  "stars": 10799,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 949,
+  "full_name": "databrickslabs/dolly",
+  "stars": 10798,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 950,
+  "full_name": "hydra-ecosystem/hydra",
+  "stars": 10798,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 951,
+  "full_name": "Chia-Network/chia-blockchain",
+  "stars": 10797,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 952,
+  "full_name": "shengjidaguai-china/goutoujunshi",
+  "stars": 10791,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 953,
+  "full_name": "google/adk-recipes",
+  "stars": 10788,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 954,
+  "full_name": "pathwaycom/arc-task-gen",
+  "stars": 10788,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 955,
+  "full_name": "vwxyzjn/cleanrl",
+  "stars": 10783,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 956,
+  "full_name": "zyddnys/manga-image-translator",
+  "stars": 10769,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 957,
+  "full_name": "nodejs/node-gyp",
+  "stars": 10753,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 958,
+  "full_name": "bigscience-workshop/petals",
+  "stars": 10750,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 959,
+  "full_name": "Megvii-BaseDetection/YOLOX",
+  "stars": 10750,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 960,
+  "full_name": "jaredpalmer/kev",
+  "stars": 10749,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 961,
+  "full_name": "paralax/awesome-honeypots",
+  "stars": 10736,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 962,
+  "full_name": "benoitc/gunicorn",
+  "stars": 10733,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 963,
+  "full_name": "lucidrains/denoising-diffusion-pytorch",
+  "stars": 10730,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 964,
+  "full_name": "rq/rq",
+  "stars": 10718,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 965,
+  "full_name": "abetlen/llama-cpp-python",
+  "stars": 10714,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 966,
+  "full_name": "taojy123/KeymouseGo",
+  "stars": 10704,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 967,
+  "full_name": "mouredev/hello-sql",
+  "stars": 10683,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 968,
+  "full_name": "django-cms/django-cms",
+  "stars": 10681,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 969,
+  "full_name": "larashero3-dotcom/lieflat-less-ai-tone",
+  "stars": 10668,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 970,
+  "full_name": "ultralytics/yolov3",
+  "stars": 10659,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 971,
+  "full_name": "pcqpcq/open-source-android-apps",
+  "stars": 10655,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 972,
+  "full_name": "prompt-toolkit/python-prompt-toolkit",
+  "stars": 10636,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 973,
+  "full_name": "antoniaci/blackbird",
+  "stars": 10633,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 974,
+  "full_name": "Lightricks/LTX-2",
+  "stars": 10625,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 975,
+  "full_name": "Flagsmith/flagsmith",
+  "stars": 10614,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 976,
+  "full_name": "healthchecks/healthchecks",
+  "stars": 10613,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 977,
+  "full_name": "twitter/the-algorithm-ml",
+  "stars": 10605,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 978,
+  "full_name": "kyutai-labs/pocket-tts",
+  "stars": 10592,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 979,
+  "full_name": "asxez/DockerDesktop-CN",
+  "stars": 10589,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 980,
+  "full_name": "facebookresearch/xformers",
+  "stars": 10589,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 981,
+  "full_name": "polarsource/polar",
+  "stars": 10556,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 982,
+  "full_name": "elder-plinius/OBLITERATUS",
+  "stars": 10549,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 983,
+  "full_name": "amueller/word_cloud",
+  "stars": 10544,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 984,
+  "full_name": "thumbor/thumbor",
+  "stars": 10537,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 985,
+  "full_name": "SWE-agent/mini-swe-agent",
+  "stars": 10536,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 986,
+  "full_name": "vega/altair",
+  "stars": 10534,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 987,
+  "full_name": "mutonby/openshorts",
+  "stars": 10519,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 988,
+  "full_name": "jamwithai/production-agentic-rag-course",
+  "stars": 10506,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 989,
+  "full_name": "lutris/lutris",
+  "stars": 10465,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 990,
+  "full_name": "Jack-Cherish/Machine-Learning",
+  "stars": 10429,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 991,
+  "full_name": "NVIDIA/garak",
+  "stars": 10419,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 992,
+  "full_name": "anbeime/skill",
+  "stars": 10415,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 993,
+  "full_name": "Netflix/metaflow",
+  "stars": 10401,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 994,
+  "full_name": "modin-project/modin",
+  "stars": 10392,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 995,
+  "full_name": "pennersr/django-allauth",
+  "stars": 10389,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 996,
+  "full_name": "rwv/chinese-dos-games",
+  "stars": 10376,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 997,
+  "full_name": "open-mmlab/Amphion",
+  "stars": 10365,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 998,
+  "full_name": "harelba/q",
+  "stars": 10361,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 999,
+  "full_name": "fossasia/visdom",
+  "stars": 10359,
+  "language": "Python",
+  "excluded": false
+ },
+ {
+  "position": 1000,
+  "full_name": "sfyc23/EverydayWechat",
+  "stars": 10358,
+  "language": "Python",
+  "excluded": false
+ }
+]

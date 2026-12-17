@@ -1,0 +1,216 @@
+   1 morluto/rea: none (19 filter-matching regular-CI jobs)
+   2 freeCodeCamp/freeCodeCamp: EXCLUDED
+   3 openclaw/openclaw: none (8 filter-matching regular-CI jobs)
+   4 nilbuild/developer-roadmap: none (0 filter-matching regular-CI jobs)
+   5 affaan-m/ECC: none (2 filter-matching regular-CI jobs)
+   6 deepseek-ai/deepseek-harness: PLAYWRIGHT first=sandbox.yml job='unit tests (darwin parity, macos-latest)' chain=[package.json] check:ci:unit: tsx scripts/run-gates.ts ci-unit => tsx scripts/run-gates.ts ci-unit => (file scripts/run-gates.ts contains 'playwrightInstall = ciPlaywrightInstallGate()\n  const browserTree = playwrightInstall === undefined ? builtTree : [...builtTree, playwrightInstall.id]\n  // The HMR web test') others=[]
+   7 react/react: EXCLUDED as facebook/react
+   8 firecrawl/firecrawl: none (17 filter-matching regular-CI jobs)
+   9 n8n-io/n8n: EXCLUDED
+  10 vuejs/vue: none (4 filter-matching regular-CI jobs)
+  11 DietrichGebert/ponytail: none (3 filter-matching regular-CI jobs)
+  12 trekhleb/javascript-algorithms: JEST first=CI.yml job='test' chain=[package.json] coverage: npm run test -- --coverage => [package.json] test: jest => jest others=[]
+  13 microsoft/vscode: PLAYWRIGHT first=component-fixtures.yml job='Playwright Fixture Tests' chain=pnpm exec playwright test others=['pr.yml']
+  14 CyC2018/CS-Notes: none (0 filter-matching regular-CI jobs)
+  15 stablyai/orca: PLAYWRIGHT first=pr.yml job='e2e -> e2e.yml:e2e' chain=[package.json] test:e2e: pnpm run ensure:electron-runtime && npx playwright test --config tests/playwright.config.ts --project=electron-headless => pnpm run ensure:electron-runtime && npx playwright test --config tests/playwright.config.ts --project=electron-headless others=[]
+  16 twbs/bootstrap: none (1 filter-matching regular-CI jobs)
+  17 clash-verge-rev/clash-verge-rev: none (0 filter-matching regular-CI jobs)
+  18 Snailclimb/JavaGuide: none (1 filter-matching regular-CI jobs)
+  19 anthropics/claude-code: none (1 filter-matching regular-CI jobs)
+  20 airbnb/javascript: none (3 filter-matching regular-CI jobs)
+  21 iptv-org/iptv: none (0 filter-matching regular-CI jobs)
+  22 vercel/next.js: JEST first=build_and_test.yml job='fetch test timings' chain=exec node run-tests.js --timings --write-timings -g 1/1 => (file run-tests.js contains 'jest') others=[]
+  22 vercel/next.js: PLAYWRIGHT first=build_and_test.yml job='fetch test timings' chain=exec node run-tests.js --timings --write-timings -g 1/1 => (file run-tests.js contains "playwright.ts`.\n    const { browserType, launchOptions } = getBrowserLaunch(\n      process.env.BROWSER_NAME || 'chrome',\n      { headless: true } // matches per-test") others=[]
+  23 yangshun/tech-interview-handbook: none (0 filter-matching regular-CI jobs)
+  24 garrytan/gstack: none (5 filter-matching regular-CI jobs)
+  25 excalidraw/excalidraw: none (1 filter-matching regular-CI jobs)
+  26 shadcn-ui/ui: none (4 filter-matching regular-CI jobs)
+  27 Chalarangelo/30-seconds-of-code: none (1 filter-matching regular-CI jobs)
+  28 Leonxlnx/taste-skill: none (0 filter-matching regular-CI jobs)
+  29 earendil-works/pi: none (3 filter-matching regular-CI jobs)
+  30 TauricResearch/TradingAgents: none (0 filter-matching regular-CI jobs)
+  31 addyosmani/agent-skills: none (2 filter-matching regular-CI jobs)
+  32 nodejs/node: none (6 filter-matching regular-CI jobs)
+  33 thedotmack/claude-mem: none (4 filter-matching regular-CI jobs)
+  34 paperclipai/paperclip: none (10 filter-matching regular-CI jobs)
+  35 immich-app/immich: EXCLUDED
+  36 mrdoob/three.js: none (2 filter-matching regular-CI jobs)
+  37 supabase/supabase: EXCLUDED
+  38 nexu-io/open-design: PLAYWRIGHT first=ci.yml job='Playwright critical (${{ matrix.group }})' chain=pnpm -C e2e exec tsx scripts/playwright.ts clean => (file e2e/scripts/playwright.ts contains 'playwright/test') others=[]
+  39 google-gemini/gemini-cli: none (10 filter-matching regular-CI jobs)
+  40 axios/axios: none (8 filter-matching regular-CI jobs)
+  41 tt-a1i/archify: none (3 filter-matching regular-CI jobs)
+  42 react/create-react-app: JEST first=build-and-test.yml job='Integration Tests (${{ matrix.os }}, Node ${{ matr' chain=[package.json] test:integration: jest test/integration => jest test/integration others=[]
+  43 microsoft/playwright: EXCLUDED
+  44 angular/angular: none (4 filter-matching regular-CI jobs)
+  45 heygen-com/hyperframes: none (19 filter-matching regular-CI jobs)
+  46 ant-design/ant-design: none (8 filter-matching regular-CI jobs)
+  47 OpenCut-app/OpenCut: none (0 filter-matching regular-CI jobs)
+  48 mui/material-ui: none (3 filter-matching regular-CI jobs)
+  49 tailwindlabs/tailwindcss: none (1 filter-matching regular-CI jobs)
+  50 pingdotgg/t3code: PLAYWRIGHT first=release.yml job='Release web tests ${{ matrix.shard }}' chain=node apps/web/scripts/verify-built-boot.ts => (file apps/web/scripts/verify-built-boot.ts contains 'playwright";\n\nconst distDir = NodeURL.fileURLToPath(new URL("../dist/", import.meta.url));\nconst origin = "http://t3-boot.test') others=[]
+  51 Stirling-Tools/Stirling-PDF: PLAYWRIGHT first=build-enterprise.yml job='playwright-e2e-enterprise' chain=npx tsx scripts/report-flaky-tests.mts "${{ github.workspace }}/frontend/playwright-report/results-oauth.json" "${{ gith => (file frontend/scripts/report-flaky-tests.mts contains 'playwright/test') others=['build.yml', 'nightly.yml']
+  52 Ebony-Vinyl/dsh-our-free-model: none (2 filter-matching regular-CI jobs)
+  53 microsoft/Web-Dev-For-Beginners: none (0 filter-matching regular-CI jobs)
+  54 Egonex-AI/Understand-Anything: none (0 filter-matching regular-CI jobs)
+  55 puppeteer/puppeteer: JEST first=ci.yml job='Angular Schematics smoke tests on ${{ matrix.os }}' chain=node tools/smoke.mjs -r ${{ matrix.test-runner }} => (file packages/ng-schematics/tools/smoke.mjs contains 'jest') others=[]
+  56 louislam/uptime-kuma: PLAYWRIGHT first=auto-test.yml job='e2e-test' chain=[package.json] test-e2e: playwright test => playwright test others=[]
+  57 OpenHands/OpenHands: PLAYWRIGHT first=ci.yml job='live-e2e' chain=[package.json] test:e2e:live: node --env-file-if-exists=.env tests/e2e/live/scripts/run-live-e2e.mjs => node --env-file-if-exists=.env tests/e2e/live/scripts/run-live-e2e.mjs => (file tests/e2e/live/scripts/run-live-e2e.mjs contains 'playwright", "test') others=['mock-llm-e2e.yml', 'windows-install-e2e.yml']
+  58 ryanmcdermott/clean-code-javascript: none (no .github/workflows directory)
+  59 koala73/worldmonitor: none (9 filter-matching regular-CI jobs)
+  60 cheaper-inference/OmniRoute: JEST first=ci.yml job='PR Test Policy' chain=[package.json] check:test-masking: node scripts/check/check-test-masking.mjs => node scripts/check/check-test-masking.mjs => (file scripts/check/check-test-masking.mjs contains 'jest') others=[]
+  60 cheaper-inference/OmniRoute: PLAYWRIGHT first=ci.yml job='E2E Tests (${{ matrix.shard }}/9)' chain=if FILES=$(node scripts/quality/balance-e2e-shards.mjs "$SHARD" 9); then => (file scripts/quality/balance-e2e-shards.mjs contains 'playwright test') others=[]
+  61 modelcontextprotocol/servers: none (4 filter-matching regular-CI jobs)
+  62 storybookjs/storybook: none (5 filter-matching regular-CI jobs)
+  63 mermaid-js/mermaid: PLAYWRIGHT first=ci.yml job='Platform specs' chain=[package.json] e2e: playwright test --project chromium --project dev => playwright test --project chromium --project dev others=[]
+  64 sveltejs/svelte: none (2 filter-matching regular-CI jobs)
+  65 ChatGPTNextWeb/NextChat: JEST first=test.yml job='test' chain=[package.json] test:ci: node --no-warnings --experimental-vm-modules $(yarn bin jest) --ci => node --no-warnings --experimental-vm-modules $(yarn bin jest) --ci others=[]
+  66 career-ops-hq/career-ops: PLAYWRIGHT first=test.yml job='suite (ubuntu-latest, ${{ matrix.shard }}/2)' chain=node test-all.mjs --quick --shard "${{ matrix.shard }}/2" => (file test-all.mjs contains 'playwright mcp/i.test') others=['tests-on-main.yml']
+  67 cloudflare/security-audit-skill: none (0 filter-matching regular-CI jobs)
+  68 lobehub/lobehub: none (10 filter-matching regular-CI jobs)
+  69 vitejs/vite: none (4 filter-matching regular-CI jobs)
+  70 realworld-apps/realworld: none (0 filter-matching regular-CI jobs)
+  71 ruvnet/ruflo: none (17 filter-matching regular-CI jobs)
+  72 toeverything/AFFiNE: EXCLUDED
+  73 hoppscotch/hoppscotch: none (1 filter-matching regular-CI jobs)
+  74 colbymchenry/codegraph: none (0 filter-matching regular-CI jobs)
+  75 coder/code-server: JEST first=build.yaml job='Run unit tests' chain=[package.json] test:unit: ./ci/dev/test-unit.sh --forceExit --detectOpenHandles => ./ci/dev/test-unit.sh --forceExit --detectOpenHandles => (file ci/dev/test-unit.sh contains 'jest') others=[]
+  75 coder/code-server: PLAYWRIGHT first=build.yaml job='Run e2e tests' chain=[package.json] test:e2e: VSCODE_IPC_HOOK_CLI= ./ci/dev/test-e2e.sh => VSCODE_IPC_HOOK_CLI= ./ci/dev/test-e2e.sh => (file ci/dev/test-e2e.sh contains 'playwright test') others=[]
+  76 anuraghazra/github-readme-stats: JEST first=test.yml job='Perform tests' chain=[package.json] test: node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage => node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage others=[]
+  77 remotion-dev/remotion: none (9 filter-matching regular-CI jobs)
+  78 nestjs/nest: none (0 filter-matching regular-CI jobs)
+  79 FortAwesome/Font-Awesome: none (no .github/workflows directory)
+  80 Fission-AI/OpenSpec: none (2 filter-matching regular-CI jobs)
+  81 Eugeny/tabby: none (0 filter-matching regular-CI jobs)
+  82 typicode/json-server: none (0 filter-matching regular-CI jobs)
+  83 juliangarnier/anime: none (no .github/workflows directory)
+  84 strapi/strapi: EXCLUDED
+  85 hakimel/reveal.js: none (0 filter-matching regular-CI jobs)
+  86 cline/cline: PLAYWRIGHT first=ext-vscode-test-e2e.yml job='e2e' chain=[apps/vscode/package.json] test:e2e: bun run build:production && node src/test/e2e/utils/build.mjs && playwright test => bun run build:production && node src/test/e2e/utils/build.mjs && playwright test others=[]
+  87 code-yeongyu/oh-my-openagent: PLAYWRIGHT first=web-ci.yml job='e2e' chain=[packages/web/package.json] test:e2e: bunx playwright test --config playwright.flag-off.config.ts && bunx playwright test => bunx playwright test --config playwright.flag-off.config.ts && bunx playwright test others=[]
+  88 byoungd/up: none (0 filter-matching regular-CI jobs)
+  89 gorhill/uBlock: none (0 filter-matching regular-CI jobs)
+  90 expressjs/express: none (0 filter-matching regular-CI jobs)
+  91 bilawalsidhu/gods-eye-view: none (0 filter-matching regular-CI jobs)
+  92 Mintplex-Labs/anything-llm: none (0 filter-matching regular-CI jobs)
+  93 apache/echarts: none (0 filter-matching regular-CI jobs)
+  94 chartjs/Chart.js: none (0 filter-matching regular-CI jobs)
+  95 meta/docusaurus: none (8 filter-matching regular-CI jobs)
+  96 leonardomso/33-js-concepts: none (1 filter-matching regular-CI jobs)
+  97 upstash/context7: none (1 filter-matching regular-CI jobs)
+  98 coreyhaines31/marketingskills: none (1 filter-matching regular-CI jobs)
+  99 webpack/webpack: JEST first=test.yml job='unit' chain=[package.json] cover:unit: yarn cover:base --testMatch "<rootDir>/test/unitCases/**/*.unittest.js" --coverage => [package.json] cover:base: node --expose-gc --max-old-space-size=4096 --experimental-vm-modules node_modules/jest-cli/bin/jest --workerIdleMemoryLimit=512MB --logHeapU => node --expose-gc --max-old-space-size=4096 --e others=[]
+ 100 nocodb/nocodb: JEST first=jest-unit-test.yml job='jest-unit-test' chain=[./packages/nocodb/package.json] test: jest --runInBand --forceExit --passWithNoTests => jest --runInBand --forceExit --passWithNoTests others=[]
+ 101 tashfeenahmed/freellmapi: none (1 filter-matching regular-CI jobs)
+ 102 marktext/marktext: PLAYWRIGHT first=e2e.yml job='e2e' chain=[package.json] test:e2e: pnpm --filter marktext test:e2e => [packages/desktop/package.json] test:e2e: playwright test test/e2e => playwright test test/e2e others=['muya-e2e.yml']
+ 103 withastro/astro: PLAYWRIGHT first=ci.yml job='Test (E2E): ${{ matrix.os }} (node@${{ matrix.NODE' chain=[package.json] test:e2e: pnpm run test:e2e:astro && pnpm run test:e2e:alpinejs => [package.json] test:e2e:astro: cd packages/astro && pnpm playwright install firefox && pnpm run test:e2e => [packages/astro/package.json] test:e2e: pnpm test:e2e:chrome && pnpm test:e2e:firefox => [packages/astro/package.json] test:e2e:chrome: play others=[]
+ 104 jgraph/drawio-desktop: none (0 filter-matching regular-CI jobs)
+ 105 sansan0/TrendRadar: none (0 filter-matching regular-CI jobs)
+ 106 makeplane/plane: none (0 filter-matching regular-CI jobs)
+ 107 ChromeDevTools/chrome-devtools-mcp: none (2 filter-matching regular-CI jobs)
+ 108 socketio/socket.io: none (12 filter-matching regular-CI jobs)
+ 109 resume/resume.github.com: none (no .github/workflows directory)
+ 110 twentyhq/twenty: EXCLUDED
+ 111 reduxjs/redux: none (4 filter-matching regular-CI jobs)
+ 112 lodash/lodash: PLAYWRIGHT first=browser-testing.yml job='Modern Browsers Test' chain=npx playwright test others=[]
+ 113 nuxt/nuxt: none (6 filter-matching regular-CI jobs)
+ 114 adam-p/markdown-here: none (no .github/workflows directory)
+ 115 jquery/jquery: none (2 filter-matching regular-CI jobs)
+ 116 agalwood/Motrix: none (4 filter-matching regular-CI jobs)
+ 117 pmndrs/zustand: none (4 filter-matching regular-CI jobs)
+ 118 appwrite/appwrite: PLAYWRIGHT first=console.yml job='Console / E2E / ${{ matrix.name }}' chain=[apps/console/package.json] e2e: playwright test => playwright test others=[]
+ 119 scutan90/DeepLearning-500-questions: none (no .github/workflows directory)
+ 120 h5bp/html5-boilerplate: none (0 filter-matching regular-CI jobs)
+ 121 laurent22/joplin: none (0 filter-matching regular-CI jobs)
+ 122 remix-run/react-router: none (0 filter-matching regular-CI jobs)
+ 123 lyswhut/lx-music-desktop: none (1 filter-matching regular-CI jobs)
+ 124 TryGhost/Ghost: PLAYWRIGHT first=ci.yml job='App acceptance tests (Nx Cloud)' chain=if jq -e '.scripts["test:acceptance"] | test("playwright test")' "$root/package.json" > /dev/null; then others=[]
+ 125 gatsbyjs/gatsby: none (0 filter-matching regular-CI jobs)
+ 126 azl397985856/leetcode: none (0 filter-matching regular-CI jobs)
+ 127 vuejs/core: none (8 filter-matching regular-CI jobs)
+ 128 chinese-poetry/chinese-poetry: none (0 filter-matching regular-CI jobs)
+ 129 CherryHQ/cherry-studio: none (7 filter-matching regular-CI jobs)
+ 130 mozilla/pdf.js: none (3 filter-matching regular-CI jobs)
+ 131 upscayl/upscayl: none (0 filter-matching regular-CI jobs)
+ 132 DavidHDev/react-bits: none (no .github/workflows directory)
+ 133 poteto/hiring-without-whiteboards: none (0 filter-matching regular-CI jobs)
+ 134 expo/expo: JEST first=cli.yml job='install-e2e-debian' chain=[packages/@expo/cli/package.json] test:e2e: jest --config e2e/jest.config.js => jest --config e2e/jest.config.js others=['create-expo-app.yml', 'create-expo-module.yml', 'fingerprint.yml']
+ 134 expo/expo: PLAYWRIGHT first=cli.yml job='playwright-ubuntu' chain=[packages/@expo/cli/package.json] test:playwright: playwright test --config e2e/playwright.config.ts => playwright test --config e2e/playwright.config.ts others=[]
+ 135 KeygraphHQ/shannon: none (0 filter-matching regular-CI jobs)
+ 136 prettier/prettier: EXCLUDED
+ 137 ionic-team/ionic-framework: none (15 filter-matching regular-CI jobs)
+ 138 moeru-ai/airi: none (6 filter-matching regular-CI jobs)
+ 139 serhii-londar/open-source-mac-os-apps: none (0 filter-matching regular-CI jobs)
+ 140 tldraw/tldraw: PLAYWRIGHT first=playwright-dotcom.yml job='End to end tests (dotcom)' chain=[package.json] e2e-dotcom: pnpm --filter dotcom e2e => [apps/dotcom/client/package.json] e2e: rm -rf 'e2e/.auth' && NODE_OPTIONS='--no-strip-types' pnpm exec playwright test --project=chromium-scenarios => rm -rf 'e2e/.auth' && NODE_OPTIONS='--no-strip-types' pnpm exec playwright test --project=chromium-scenarios others=['playwright-mermaid.yml', 'playwright-perf.yml']
+ 141 DefinitelyTyped/DefinitelyTyped: none (1 filter-matching regular-CI jobs)
+ 142 chenglou/pretext: none (0 filter-matching regular-CI jobs)
+ 143 justjavac/wechat-miniapp-radar: none (0 filter-matching regular-CI jobs)
+ 144 cypress-io/cypress: none (0 filter-matching regular-CI jobs)
+ 145 Semantic-Org/Semantic-UI: none (no .github/workflows directory)
+ 146 TanStack/query: none (1 filter-matching regular-CI jobs)
+ 147 calcom/cal.diy: EXCLUDED as calcom/cal.com
+ 148 NARKOZ/hacker-scripts: none (no .github/workflows directory)
+ 149 slidevjs/slidev: PLAYWRIGHT first=smoke.yml job='test' chain=pnpm exec playwright test e2e/smoke.spec.ts others=[]
+ 150 algorithm-visualizer/algorithm-visualizer: none (no .github/workflows directory)
+ 151 bigskysoftware/htmx: none (1 filter-matching regular-CI jobs)
+ 152 abhigyanpatwari/GitNexus: JEST first=ci.yml job='Duplicate test scan' chain=[gitnexus/package.json] test:dupes: node --import tsx tools/test-dupes/test-dupes.ts => node --import tsx tools/test-dupes/test-dupes.ts => (file gitnexus/tools/test-dupes/test-dupes.ts contains 'jest') others=['publish.yml']
+ 152 abhigyanpatwari/GitNexus: PLAYWRIGHT first=ci.yml job='e2e -> ci-e2e.yml:e2e (chromium)' chain=npx playwright test others=['publish.yml']
+ 153 pixijs/pixijs: JEST first=pull-request.yml job='unit' chain=[package.json] test:unit: node ./scripts/test.mts unit => node ./scripts/test.mts unit => (file scripts/test.mts contains 'jest') others=[]
+ 154 usebruno/bruno: PLAYWRIGHT first=flaky-test-detector.yml job='Detect Flaky Tests' chain=[package.json] test:e2e: playwright test --project=default --project=system-pac --project=mock-server => playwright test --project=default --project=system-pac --project=mock-server others=['tests-linux.yml']
+ 155 iamkun/dayjs: JEST first=check.yml job='check -> lint-test.yml:lint-and-test' chain=[package.json] test: cross-env TZ=Pacific/Auckland npm run test-tz && cross-env TZ=Europe/London npm run test-tz && cross-env TZ=America/Whitehorse npm run test- => cross-env TZ=Pacific/Auckland npm run test-tz && cross-env TZ=Europe/London npm run test-tz && cross-env TZ=America/Whitehorse npm run test-tz && npm run test-t others=['release.yml']
+ 156 type-challenges/type-challenges: none (0 filter-matching regular-CI jobs)
+ 157 LibreChat-AI/LibreChat: JEST first=agents-integration-tests.yml job='Integration Tests (MongoDB and Redis)' chain=[packages/api/package.json] test:integration: jest --testPathPatterns="\.integration\.(spec|test)\.ts$" --coverage=false --runInBand --forceExit => jest --testPathPatterns="\.integration\.(spec|test)\.ts$" --coverage=false --runInBand --forceExit others=['backend-windows-nightly.yml', 'cache-integration-tests.yml', 'frontend-review.yml']
+ 157 LibreChat-AI/LibreChat: PLAYWRIGHT first=playwright-mock.yml job='e2e (${{ matrix.name }})' chain=npx playwright test --config="$E2E_CONFIG" --list --reporter=json > /dev/null others=[]
+ 158 moment/moment: none (5 filter-matching regular-CI jobs)
+ 159 prisma/orm: none (7 filter-matching regular-CI jobs)
+ 160 siyuan-note/siyuan: none (3 filter-matching regular-CI jobs)
+ 161 DIYgod/RSSHub: none (3 filter-matching regular-CI jobs)
+ 162 slab/quill: none (6 filter-matching regular-CI jobs)
+ 163 THU-MAIC/OpenMAIC: PLAYWRIGHT first=ci.yml job='E2E Tests (${{ matrix.shard }}/3)' chain=pnpm exec playwright test others=[]
+ 164 typescript-cheatsheets/react: none (0 filter-matching regular-CI jobs)
+ 165 microsoft/monaco-editor: none (0 filter-matching regular-CI jobs)
+ 166 Asabeneh/30-Days-Of-JavaScript: none (no .github/workflows directory)
+ 167 mifi/lossless-cut: none (1 filter-matching regular-CI jobs)
+ 168 serverless/serverless: JEST first=ci-dev-mode.yml job='Test: Dev Mode' chain=[./packages/sf-core/package.json] test:dev-mode: cross-env NODE_OPTIONS="$NODE_OPTIONS --experimental-vm-modules" NODE_NO_WARNINGS=1 jest tests/integration/dev-mode/ --runInBand => cross-env NODE_OPTIONS="$NODE_OPTIONS --experimental-vm-modules" NODE_NO_WARNINGS=1 jest tests/integration/dev-mode/ --runInBand others=['ci-engine.yml', 'ci-framework.yml', 'ci-kafka.yml', 'ci-mcp.yml']
+ 169 LeCoupa/awesome-cheatsheets: none (no .github/workflows directory)
+ 170 reactive-resume/reactive-resume: PLAYWRIGHT first=ci.yml job="Run ${{ matrix.suite == 'Unit' && 'unit' || 'brows" chain=pnpm exec vp exec -- playwright test --workers=${{ vars.USE_BLACKSMITH == 'true' && 4 || 1 }} others=[]
+ 171 RocketChat/Rocket.Chat: PLAYWRIGHT first=ci.yml job='🔨 Test API (CE) -> ci-test-e2e.yml:MongoDB ${{ mat' chain=[./apps/meteor/package.json] test:e2e: playwright test => playwright test others=[]
+ 172 fastapi/full-stack-fastapi-template: PLAYWRIGHT first=playwright.yml job='test-playwright' chain=docker compose run --rm playwright bunx playwright test --fail-on-flaky-tests --trace=retain-on-failure --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal } others=[]
+ 173 payloadcms/payload: EXCLUDED
+ 174 Leaflet/Leaflet: none (3 filter-matching regular-CI jobs)
+ 175 google/zx: none (2 filter-matching regular-CI jobs)
+ 176 Crosstalk-Solutions/project-nomad: none (0 filter-matching regular-CI jobs)
+ 177 jestjs/jest: EXCLUDED
+ 178 react-hook-form/react-hook-form: PLAYWRIGHT first=automation.yml job='playwright-run' chain=[package.json] e2e: playwright test => playwright test others=[]
+ 179 sudheerj/reactjs-interview-questions: none (no .github/workflows directory)
+ 180 NaiboWang/EasySpider: none (no .github/workflows directory)
+ 181 meteor/meteor: none (9 filter-matching regular-CI jobs)
+ 182 AykutSarac/jsoncrack.com: none (0 filter-matching regular-CI jobs)
+ 183 colinhacks/zod: none (1 filter-matching regular-CI jobs)
+ 184 HeyPuter/puter: none (3 filter-matching regular-CI jobs)
+ 185 babel/babel: EXCLUDED
+ 186 yangshun/front-end-interview-handbook: none (no .github/workflows directory)
+ 187 streamich/react-use: JEST first=check-codebase.yml job='Unit tests' chain=[package.json] test: jest --maxWorkers 2 => jest --maxWorkers 2 others=[]
+ 188 gitroomhq/postiz-app: none (0 filter-matching regular-CI jobs)
+ 189 linshenkx/prompt-optimizer: none (2 filter-matching regular-CI jobs)
+ 190 vercel-labs/skills: none (1 filter-matching regular-CI jobs)
+ 191 Unitech/pm2: none (4 filter-matching regular-CI jobs)
+ 192 hmjz100/LinkSwift: none (no .github/workflows directory)
+ 193 saadeghi/daisyui: none (2 filter-matching regular-CI jobs)
+ 194 FuelLabs/fuels-ts: PLAYWRIGHT first=test.yaml job='integration' chain=sh ./scripts/tests-ui.sh => (file scripts/tests-ui.sh contains 'playwright install --with-deps  > /dev/null 2>&1\npnpm exec playwright test') others=[]
+ 195 lfnovo/open-notebook: none (2 filter-matching regular-CI jobs)
+ 196 chatboxai/chatbox: none (no .github/workflows directory)
+ 197 tabler/tabler: none (2 filter-matching regular-CI jobs)
+ 198 goabstract/Awesome-Design-Tools: none (no .github/workflows directory)
+ 199 github/awesome-copilot: none (2 filter-matching regular-CI jobs)
+ 200 nolimits4web/swiper: none (no .github/workflows directory)
+ 201 hexojs/hexo: none (1 filter-matching regular-CI jobs)
+ 202 dcloudio/uni-app: none (no .github/workflows directory)
+ 203 outline/outline: none (2 filter-matching regular-CI jobs)
+ 204 yarnpkg/yarn: none (0 filter-matching regular-CI jobs)
+ 205 remoteintech/remote-jobs: none (0 filter-matching regular-CI jobs)
+ 206 appsmithorg/appsmith: JEST first=external-pr-validation.yml job='ci/unit-rts' chain=[app/client/packages/rts/package.json] test:unit: APPSMITH_API_BASE_URL=http jest -b --colors --no-cache --silent --coverage --collectCoverage=true --coverageDirectory='./' --coverageReporte => APPSMITH_API_BASE_URL=http jest -b --colors --no-cache --silent --coverage --collectCoverage=true --coverageDirectory='./' --coverageRep others=[]
+ 207 Yeachan-Heo/oh-my-claudecode: none (3 filter-matching regular-CI jobs)
+ 208 PatrickJS/awesome-cursorrules: none (1 filter-matching regular-CI jobs)
+ 209 nwjs/nw.js: none (no .github/workflows directory)
+ 210 JCodesMore/ai-website-cloner-template: none (0 filter-matching regular-CI jobs)
