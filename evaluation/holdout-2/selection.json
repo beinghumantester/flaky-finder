@@ -1,0 +1,223 @@
+{
+  "rules": "evaluation/holdout-2/SELECTION.md",
+  "window_start": "2026-12-06T07:57:27Z",
+  "window_end": "2026-12-13T07:57:27Z",
+  "repositories": [
+    {
+      "framework": "pytest",
+      "role": "selected",
+      "order": 1,
+      "list_position": 4,
+      "repository": "vinta/awesome-python",
+      "workflow": "ci.yml"
+    },
+    {
+      "framework": "pytest",
+      "role": "selected",
+      "order": 2,
+      "list_position": 6,
+      "repository": "NousResearch/hermes-agent",
+      "workflow": "ci.yaml"
+    },
+    {
+      "framework": "pytest",
+      "role": "selected",
+      "order": 3,
+      "list_position": 8,
+      "repository": "yt-dlp/yt-dlp",
+      "workflow": "challenge-tests.yml"
+    },
+    {
+      "framework": "pytest",
+      "role": "selected",
+      "order": 4,
+      "list_position": 10,
+      "repository": "microsoft/markitdown",
+      "workflow": "tests.yml"
+    },
+    {
+      "framework": "pytest",
+      "role": "selected",
+      "order": 5,
+      "list_position": 12,
+      "repository": "Significant-Gravitas/AutoGPT",
+      "workflow": "classic-autogpt-ci.yml"
+    },
+    {
+      "framework": "pytest",
+      "role": "selected",
+      "order": 6,
+      "list_position": 13,
+      "repository": "huggingface/transformers",
+      "workflow": "add-model-like.yml"
+    },
+    {
+      "framework": "pytest",
+      "role": "reserve",
+      "order": 1,
+      "list_position": 14,
+      "repository": "AUTOMATIC1111/stable-diffusion-webui",
+      "workflow": "run_tests.yaml"
+    },
+    {
+      "framework": "pytest",
+      "role": "reserve",
+      "order": 2,
+      "list_position": 15,
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "workflow": "tests.yml"
+    },
+    {
+      "framework": "pytest",
+      "role": "reserve",
+      "order": 3,
+      "list_position": 16,
+      "repository": "langgenius/dify",
+      "workflow": "db-compatibility-matrix.yml"
+    },
+    {
+      "framework": "jest",
+      "role": "selected",
+      "order": 1,
+      "list_position": 12,
+      "repository": "trekhleb/javascript-algorithms",
+      "workflow": "CI.yml"
+    },
+    {
+      "framework": "jest",
+      "role": "selected",
+      "order": 2,
+      "list_position": 22,
+      "repository": "vercel/next.js",
+      "workflow": "build_and_test.yml"
+    },
+    {
+      "framework": "jest",
+      "role": "selected",
+      "order": 3,
+      "list_position": 42,
+      "repository": "react/create-react-app",
+      "workflow": "build-and-test.yml"
+    },
+    {
+      "framework": "jest",
+      "role": "selected",
+      "order": 4,
+      "list_position": 65,
+      "repository": "ChatGPTNextWeb/NextChat",
+      "workflow": "test.yml"
+    },
+    {
+      "framework": "jest",
+      "role": "selected",
+      "order": 5,
+      "list_position": 75,
+      "repository": "coder/code-server",
+      "workflow": "build.yaml"
+    },
+    {
+      "framework": "jest",
+      "role": "selected",
+      "order": 6,
+      "list_position": 76,
+      "repository": "anuraghazra/github-readme-stats",
+      "workflow": "test.yml"
+    },
+    {
+      "framework": "jest",
+      "role": "reserve",
+      "order": 1,
+      "list_position": 99,
+      "repository": "webpack/webpack",
+      "workflow": "test.yml"
+    },
+    {
+      "framework": "jest",
+      "role": "reserve",
+      "order": 2,
+      "list_position": 100,
+      "repository": "nocodb/nocodb",
+      "workflow": "jest-unit-test.yml"
+    },
+    {
+      "framework": "jest",
+      "role": "reserve",
+      "order": 3,
+      "list_position": 134,
+      "repository": "expo/expo",
+      "workflow": "cli.yml"
+    },
+    {
+      "framework": "playwright",
+      "role": "selected",
+      "order": 1,
+      "list_position": 13,
+      "repository": "microsoft/vscode",
+      "workflow": "component-fixtures.yml"
+    },
+    {
+      "framework": "playwright",
+      "role": "selected",
+      "order": 2,
+      "list_position": 15,
+      "repository": "stablyai/orca",
+      "workflow": "pr.yml"
+    },
+    {
+      "framework": "playwright",
+      "role": "selected",
+      "order": 3,
+      "list_position": 38,
+      "repository": "nexu-io/open-design",
+      "workflow": "ci.yml"
+    },
+    {
+      "framework": "playwright",
+      "role": "selected",
+      "order": 4,
+      "list_position": 56,
+      "repository": "louislam/uptime-kuma",
+      "workflow": "auto-test.yml"
+    },
+    {
+      "framework": "playwright",
+      "role": "selected",
+      "order": 5,
+      "list_position": 57,
+      "repository": "OpenHands/OpenHands",
+      "workflow": "ci.yml"
+    },
+    {
+      "framework": "playwright",
+      "role": "selected",
+      "order": 6,
+      "list_position": 60,
+      "repository": "cheaper-inference/OmniRoute",
+      "workflow": "ci.yml"
+    },
+    {
+      "framework": "playwright",
+      "role": "reserve",
+      "order": 1,
+      "list_position": 63,
+      "repository": "mermaid-js/mermaid",
+      "workflow": "ci.yml"
+    },
+    {
+      "framework": "playwright",
+      "role": "reserve",
+      "order": 2,
+      "list_position": 86,
+      "repository": "cline/cline",
+      "workflow": "ext-vscode-test-e2e.yml"
+    },
+    {
+      "framework": "playwright",
+      "role": "reserve",
+      "order": 3,
+      "list_position": 87,
+      "repository": "code-yeongyu/oh-my-openagent",
+      "workflow": "web-ci.yml"
+    }
+  ]
+}
