@@ -484,3 +484,44 @@ rejected repositories depended on an input.
 **Unchanged.** The search queries, the snapshot and its order, the exclusions, the job
 filter, the trigger rule, the tie rules, and the numbers of selected and reserve
 repositories.
+
+### 2026-12-17: how the collector applies the rules (before any log was downloaded)
+
+These are **operational interpretations of the rules already frozen above**. The
+sample, the eligibility rules, the window, the order, the caps and the reserve
+conditions are unchanged.
+
+1. **API rate limits.** A rate-limit answer (HTTP 403 or 429 that GitHub marks as a
+   rate limit, primary or secondary) is not a result and not a failed try. It never
+   counts as a missing run, job or log, and never leads to a reserve. The collector
+   records the answer and its rate-limit headers, waits as GitHub says (`retry-after`;
+   otherwise `x-ratelimit-reset` when `x-ratelimit-remaining` is 0), and makes the same
+   call again. If the headers do not say how long to wait, if the wait is over 3,700
+   seconds, or after 5 pauses on one call, it halts and can be resumed by hand. Source:
+   GitHub Docs, "Rate limits for the REST API".
+2. **Interrupted is not stopped.** A collection that was only interrupted (by the user,
+   a restart, or a rate limit) may be resumed in the same folder: saved results are
+   reused, never asked for again, and recorded failed tries still count. It must be the
+   same collector, `selection.json` and `SELECTION.md`, checked by checksum.
+   **An answer is reusable only after its result is saved in the journal.** If the
+   process ends between receiving an answer and saving it, that answer is lost and the
+   request is made again on resume. GitHub may then answer differently, for example
+   with a new `run_attempt` after a rerun; the saved answer is the one that counts, and
+   the record lists every request repeated for this reason. A collection that **stopped** on a failure (reserve
+   rule 3), a ZIP archive or an unexpected answer is never resumed and not used.
+3. **Failed downloads.** Collection rule 8 lists "download failed" as an outcome, and
+   reserve rule 3 says that such a failure stops the collection. Both apply: after the
+   third failed try the outcome and the tries are recorded, then the collection stops.
+   No next job and no reserve is tried.
+4. **Reserves are used in the same run,** right after the repository they replace, so
+   nobody decides it by hand. Each use is recorded with the replaced repository, the
+   reason and the reserve. If some logs are not available and all others are outside the
+   size limits, the recorded reason is the size limits.
+5. **`selection.json`** holds the selected repositories, reserves and window for the
+   collector to read. This file stays the specification; a test checks that the two agree.
+   The collector starts only if it, `selection.json`, this file and everything in
+   `candidates/` are committed and the same as on GitHub's current `master`, and
+   `selection.json` has the checksum written in the collector. The checksums of the three
+   files and git's tree hash of `candidates/` are recorded.
+6. **Operating system.** GitHub's jobs API has no field for it, so it is always recorded
+   as unknown.
