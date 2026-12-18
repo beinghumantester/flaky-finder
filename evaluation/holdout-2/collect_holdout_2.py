@@ -45,6 +45,10 @@ MIN_BYTES, MAX_BYTES = 500, 40_000_000
 RUN_PAGE, JOB_PAGE = 100, 30
 LIST_TRIES, LIST_WAIT = 8, 10  # rule 7
 DOWNLOAD_TRIES, DOWNLOAD_WAIT = 3, 60  # rule 6
+LIST_TIMEOUT = 60  # seconds per listing call
+# Seconds per download try: a 40,000,000-byte log at about 45 KB/s. 120 s stopped the first
+# collection on a 32 MB log (SELECTION.md, dated note of 2026-12-18).
+DOWNLOAD_TIMEOUT = 900
 API_SEARCH_LIMIT = 1000  # rule 1
 ZIP_SIGNATURE = b"PK\x03\x04"
 
@@ -230,7 +234,7 @@ def list_page(journal, path, key, trim):
             raise Stopped(f"listing failed {tries} times: {path}: {journal.failures[path][-1]['error']}")
         if tries:
             time.sleep(LIST_WAIT)
-        resp = request(journal, path, 60)
+        resp = request(journal, path, LIST_TIMEOUT)
         if resp.error is None:
             try:
                 value = [trim(item) for item in json.loads(resp.body)[key]]
@@ -296,7 +300,7 @@ def download(journal, out, framework, repository, job_id):
             raise DownloadFailed(f"download failed {tries} times: {path}: {journal.failures[path][-1]['error']}")
         if tries:
             time.sleep(DOWNLOAD_WAIT)
-        resp = request(journal, path, 120)
+        resp = request(journal, path, DOWNLOAD_TIMEOUT)
         if resp.error is None:
             if resp.body.startswith(ZIP_SIGNATURE):
                 raise Stopped(f"ZIP archive instead of a plain-text log: {path}")
