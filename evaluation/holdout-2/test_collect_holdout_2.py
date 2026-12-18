@@ -63,7 +63,7 @@ class FakeGitHub:
     def __init__(self, repos, jobs=None, logs=None, fail=None):
         self.repos, self.jobs, self.logs = repos, jobs or {}, logs or {}
         self.fail = {k: list(v) for k, v in (fail or {}).items()}
-        self.calls, self.kill_at = [], None
+        self.calls, self.kill_at, self.timeouts = [], None, []
 
     def answer(self, args, status, body, headers=None, stderr=b""):
         lines = [f"{k}: {v}" for k, v in (headers or {}).items()]
@@ -74,6 +74,7 @@ class FakeGitHub:
         assert args[:3] == ["gh", "api", "-i"], args
         path = args[3]
         self.calls.append(path)
+        self.timeouts.append((path, kw["timeout"]))
         if self.kill_at == len(self.calls):
             raise Killed()
         for part, answers in self.fail.items():
@@ -319,6 +320,15 @@ class TestDownloadsAndCaps(Base):
         api = FakeGitHub({"o/a": [run(1)]}, {1: [job(10)]}, fail={"/logs": [E502, TIMEOUT]})
         m = self.complete(api)
         self.assertEqual((self.sleeps, len(m["failed_tries"]), len(m["logs"])), ([60, 60], 2, 1))
+
+    def test_download_try_may_take_900_seconds_listing_calls_60(self):
+        """The first collection stopped on a 32 MB log after 3 tries of 120 s (dated note 2026-12-18)."""
+        api = FakeGitHub({"o/a": [run(1)]}, {1: [job(10)]}, fail={"/logs": [TIMEOUT]})
+        m = self.complete(api)
+        self.assertEqual({t for p, t in api.timeouts if p.endswith("/logs")}, {900})
+        self.assertEqual({t for p, t in api.timeouts if not p.endswith("/logs")}, {60})
+        self.assertEqual([f["error"] for f in m["failed_tries"]], ["timed out after 900 s"])
+        self.assertEqual(len(m["logs"]), 1)
 
     def test_three_failures_are_recorded_then_stop_without_next_job_or_reserve(self):
         api = FakeGitHub({"o/a": [run(1)], "o/r": [run(5)]}, {1: [job(10), job(11)]}, fail={"jobs/10/": [E502] * 9})

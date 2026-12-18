@@ -576,3 +576,22 @@ first written; where this note is more exact, the note applies.
    only one of the two `FAIL` lines printed a project name (3 mattermost logs). The trial also showed that 8 mattermost labels start at the
    `FAIL` line and not at the `●` line, against the first holdout's own labelling rule;
    they stay as they are.
+
+### 2026-12-18: the first collection stopped on a download time limit
+
+1. **What happened.** The first collection, started on 2026-12-18 in
+   `~/Downloads/flaky-finder-holdout-2-2026-12-13/`, stopped at 03:26:45 UTC under
+   "Reserves and shortfall" rule 3. The log of yt-dlp/yt-dlp job 146027763969 (pytest,
+   Selected 3) timed out on all 3 download tries, each limited to 120 seconds. It had
+   kept 3 logs before that (AUTOMATIC1111/stable-diffusion-webui 1, NousResearch/hermes-agent 2).
+2. **Cause.** The job's details and the response headers of its log, read without
+   downloading the log, show a normal answer from GitHub (redirect, then HTTP 200) and a
+   plain-text log of 32,482,986 bytes, inside the 500 to 40,000,000 bytes of rule 6. The
+   120-second limit was a choice in the collector, not a frozen rule, and was too short for
+   a log of that size on this connection.
+3. **Change.** Each download try may now take up to 900 seconds, enough for a
+   40,000,000-byte log at about 45 KB/s. Listing calls keep their 60 seconds. Rule 6
+   (3 tries, 60 seconds apart, the size limits) and every other rule are unchanged.
+4. **The stopped folder** keeps its `COLLECTION-IN-PROGRESS` marker and is not used; no
+   log from it is labelled or scored. The new collection starts in a new, empty folder
+   with the same window, repositories, reserves and order.
