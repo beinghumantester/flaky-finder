@@ -525,3 +525,54 @@ conditions are unchanged.
    files and git's tree hash of `candidates/` are recorded.
 6. **Operating system.** GitHub's jobs API has no field for it, so it is always recorded
    as unknown.
+
+### 2026-12-17: how the label check applies its rules (before any log was downloaded)
+
+A **clarification of label validation**. It changes nothing in the repository selection,
+the collection rules, the scorer or the thresholds. The check's rules above are kept as
+first written; where this note is more exact, the note applies.
+
+1. **Identity.** Rule 1 says that `testName` is exactly the identity printed at
+   `startLine`. The earlier label sets show that only Playwright prints the whole name
+   there. A pytest section prints `TestClass.test_x` and a Jest block only the title; the
+   file is printed elsewhere. So the check compares each part with the place that prints
+   it, and reports each part on its own:
+   - Playwright: `testName` with the whole header, including `[project] ›`, and
+     `headerName` with the title in it;
+   - pytest: `headerName` with the section header, the test part of `testName` with the
+     same header, and the whole `testName` with a short test summary entry;
+   - Jest: `headerName` and the title part of `testName` with the printed title, and the
+     file part with the `FAIL` line above it.
+
+   If the log does not print the file anywhere, the label is `MANUAL_REVIEW_REQUIRED`.
+2. **Repeats that the table does not list,** such as a pytest section printed again or a
+   `##[error]` annotation, are not added to the table. The check reports them with their
+   lines and the log needs manual review.
+3. **Lines known not to be failures:** Jest's `● Console` and `● … Warning`, and
+   pytest-cov's `coverage:` heading. Any other line that looks like a failure and cannot
+   be read is reported.
+4. **Flaky tests, pytest collection errors and Jest suites that failed to run** are always
+   listed as `AMBIGUOUS_FOR_REVIEW`, whatever their label says.
+5. **Resolutions** are written in `label-check-resolutions.json`: finding id, log, type,
+   label ids (exactly the finding's own), resolution (`accepted`, `corrected` or `excluded`)
+   and reason. An `excluded` finding is refused unless each of its labels is now
+   `ambiguous`; a finding about a whole log has no labels and may be excluded with a
+   reason. This replaces the label notes as the place for them, because some findings are
+   about a whole log. The first output of the check is kept unchanged. The report is refused while a finding has
+   no resolution, and no finding changes a score.
+6. **A summary entry with no failure section of the same test in the log** is that test's
+   first report, as `LABELLING.md` says; the check reads it so. "Same test" means the same
+   test name and, for Jest, the same test file, with or without a project name before the
+   path. Only sections the check can read count; a log with sections it cannot read is
+   already sent to manual review. Where a run has no failure section at all, the runner's
+   count is compared with its summary entries only.
+7. **Labelling rules** are in [`LABELLING.md`](LABELLING.md). Rules marked "(new)" there
+   had no earlier decision.
+8. **Trial on used data.** Before this note was committed, the check was run on the
+   development set and the first holdout (49 and 24 logs), whose labels were not changed.
+   It reported all 16 immich labels without their project name, and no other identity
+   mismatch. Two faults in the check were found and corrected: a Playwright title with line
+   breaks ended the list early, and a Jest summary entry was not joined to its section when
+   only one of the two `FAIL` lines printed a project name (3 mattermost logs). The trial also showed that 8 mattermost labels start at the
+   `FAIL` line and not at the `●` line, against the first holdout's own labelling rule;
+   they stay as they are.
